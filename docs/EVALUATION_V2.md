@@ -2,6 +2,8 @@
 
 The October 11 repair release rebuilds all five active testbeds through October 9. It uses the actual raw weekly signals preserved in legacy checkpoints, with a separately frozen current market snapshot. The old results, inputs and dispatches are retained locally in ignored evaluation archives. Historical reconstruction does not establish a historical pre-market commitment.
 
+The current incremental release, `advance_20261023`, extends the repaired history through **October 23** without changing earlier prediction, NAV or trade prefixes. Each pool has **75 NAV observations / 74 return sessions** for A–F, and **11 observations / 10 return sessions** for G from its October 9 anchor. Seven contestants produce 196 participant paths per pool; the original full-season test family remains 5 × 168 = 840 comparisons. G is A's retrained branch, uses an independent observation window and receives no inherited cumulative p value. The [repository snapshot](../README.md#current-repository-snapshot) and [dispatch index](../chronicles/README.md) contain the current results.
+
 Executions require finite positive same-day quotes. Invalid sells retain their positions; invalid buys are rejected. Valuation may carry the last valid close, with stale-mark counts. Price fields are mapped by name and independently checked against the source before formal evaluation. Pool membership is independent of affordability, and tie/exit ordering is deterministic. Decision-close rankings and policy are frozen; Monday feasibility is evaluated at execution.
 
 All engines share an explicit policy signature, including costs, lots, allocation and profile. Taotie uses the standard account's capital ratio and allocation. Ghost retains costs and lots as a separate capital-granularity scenario; neither baseline is forced to reset all weights each week. Turnover means gross buys plus gross sells over starting assets.
@@ -20,7 +22,7 @@ The common operation lock also covers publication recovery. Before refresh or ro
 
 The release remains **daily-bar research**. Complete verified corporate-action, opening direction-limit and capacity metadata are unavailable. Full-day volume is a retrospective tradability proxy. Factors are not guessed into cash dividends. Verified split and dividend-record/payment accounting has a tested, idempotent API; the strict profile rejects incomplete coverage. Large compact controls currently reject event-ledger operation until that executor is separately validated for events.
 
-Use the prepared research environment, which also needs a C++17 compiler and OpenMP runtime for the compact controls:
+The following is the **historical repair invocation**, requiring explicit authorization for a full reconstruction. It is not the routine weekly update command. The prepared research environment also needs a C++17 compiler and OpenMP runtime for compact controls:
 
 ```bash
 python cli.py refresh --end-date 2026-10-09 --evaluation-id repair_release

@@ -822,7 +822,7 @@ class ArenaDataAdapter {
         totalReturnPct: Number(((lastVal - 1.0) * 100).toFixed(2)),
         maxDrawdownPct: Math.abs(Number(minDd.toFixed(2))),
         sharpeRatio: null,
-        nullCourt: "Physical Floor"
+        nullCourt: "N/A · benchmark reference"
       };
     }
 
@@ -836,12 +836,12 @@ class ArenaDataAdapter {
         name: "Ghost Taotie (Capital Granularity Scenario)",
         shortName: "Ghost Taotie",
         isBenchmark: true,
-        tag: "Theoretical Benchmark",
+        tag: "Capital Granularity Scenario",
         curve: curve,
         totalReturnPct: Number(((lastVal - 1.0) * 100).toFixed(2)),
         maxDrawdownPct: Math.abs(Number(minDd.toFixed(2))),
         sharpeRatio: null,
-        nullCourt: "Theoretical Ceiling"
+        nullCourt: "N/A · scenario reference"
       };
     }
 
@@ -861,7 +861,7 @@ class ArenaDataAdapter {
         totalReturnPct: Number(((lastVal - 1.0) * 100).toFixed(2)),
         maxDrawdownPct: Math.abs(Number(minDd.toFixed(2))),
         sharpeRatio: null,
-        nullCourt: "Beta Anchor"
+        nullCourt: "N/A · market reference"
       };
     }
 
@@ -944,7 +944,7 @@ class ArenaDataAdapter {
           data:transform(profile.curve)};
       });
       const benchmarks = [
-        {id:'BENCHMARK_ghost_taotie', name:'Ghost Taotie (100M)', type:'benchmark_ghost', color:window.ArenaColors.semantic().ghost},
+        {id:'BENCHMARK_ghost_taotie', name:'Ghost Taotie (Capital Granularity Scenario)', type:'benchmark_ghost', color:window.ArenaColors.semantic().ghost},
         {id:'BENCHMARK_taotie', name:this.getTaotieShortName(), type:'benchmark_taotie', color:window.ArenaColors.semantic().taotie},
         {id:'BENCHMARK_csi300', name:this.getMarketBenchmarkName(), type:'benchmark_csi300', color:window.ArenaColors.semantic().market}
       ].filter(item => curves[item.id]);
@@ -997,7 +997,7 @@ class ArenaDataAdapter {
       if (hasGhost && ghostTaotieCurve.length > 0) {
         seriesList.push({
           id: "BENCHMARK_ghost_taotie",
-          name: "Ghost Taotie (100M)",
+          name: "Ghost Taotie (Capital Granularity Scenario)",
           type: "benchmark_ghost",
           color: window.ArenaColors.semantic().ghost,
           lineStyle: { type: [8, 4], width: 2.2 },
@@ -1030,7 +1030,7 @@ class ArenaDataAdapter {
       if (hasGhost && ghostDD.length > 0) {
         seriesList.push({
           id: "BENCHMARK_ghost_taotie",
-          name: "Ghost Taotie (100M)",
+          name: "Ghost Taotie (Capital Granularity Scenario)",
           type: "benchmark_ghost",
           color: window.ArenaColors.semantic().ghost,
           lineStyle: { type: [8, 4], width: 2.2 },
@@ -1073,7 +1073,7 @@ class ArenaDataAdapter {
       const zeroBase = dates.map(() => 0.0);
       seriesList.push({
         id: "BENCHMARK_zero_ghost",
-        name: "Ghost Taotie (100M)",
+        name: "Ghost Taotie (Capital Granularity Scenario)",
         type: "benchmark_zero",
         color: window.ArenaColors.semantic().ghost,
         lineStyle: { type: [8, 4], width: 2.2 },

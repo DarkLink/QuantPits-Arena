@@ -1,29 +1,41 @@
-# Recalculated arena dispatches
+# Arena dispatch index
 
-All listed reports use the preserved historical raw signals and the unified repaired daily-bar research engine. The formal controls contain 100,000 random paths per TopK/DropN specification, ten random specifications per pool, plus one deterministic passive reference. Historical versions remain in the local evaluation archive.
+Current results end at **2026-10-23**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
 
-- [README](README.md)
-- [episode_09_the_september_02_breadth_shock_and_rabbit_rampage](episode_09_the_september_02_breadth_shock_and_rabbit_rampage.md)
-- [episode_10_the_apex_strike_and_the_120_milestone](episode_10_the_apex_strike_and_the_120_milestone.md)
-- [episode_11_the_mid_september_turbulence_and_contestant_d_surge](episode_11_the_mid_september_turbulence_and_contestant_d_surge.md)
-- [episode_12_the_mid_autumn_trial_and_apex_resurgence](episode_12_the_mid_autumn_trial_and_apex_resurgence.md)
-- [episode_13_the_three_day_trial](episode_13_the_three_day_trial.md)
-- [episode_14_the_two_day_return](episode_14_the_two_day_return.md)
-- [episode_15_weekly_review](episode_15_weekly_review.md)
-- [episodes_01_08_the_forty_one_day_king](episodes_01_08_the_forty_one_day_king.md)
-- [season_csi1000_20261009](season_csi1000_20261009.md)
-- [season_csi1000_20261016](season_csi1000_20261016.md)
-- [season_csi1000_m1_m2](season_csi1000_m1_m2.md)
-- [season_csi1000_m3](season_csi1000_m3.md)
-- [season_csi300_20261009](season_csi300_20261009.md)
-- [season_csi300_20261016](season_csi300_20261016.md)
-- [season_csi300_m1_m2](season_csi300_m1_m2.md)
-- [season_csi300_m3](season_csi300_m3.md)
-- [season_csi500_20261009](season_csi500_20261009.md)
-- [season_csi500_20261016](season_csi500_20261016.md)
-- [season_csi500_m1_m2](season_csi500_m1_m2.md)
-- [season_csi500_m3](season_csi500_m3.md)
-- [season_csi800_20261009](season_csi800_20261009.md)
-- [season_csi800_20261016](season_csi800_20261016.md)
-- [season_csi800_m1_m2](season_csi800_m1_m2.md)
-- [season_csi800_m3](season_csi800_m3.md)
+## csirun300 weekly episodes
+
+- [Episode 16 — A Split Week, a Second Branch Test](episode_16_weekly_review.md)
+- [Episode 15 — Weekly review through 2026-10-16](episode_15_weekly_review.md)
+- [Episode 14 — Historical weekly review (2026-10-09)](episode_14_the_two_day_return.md)
+- [Episode 13 — Historical weekly review (2026-09-30)](episode_13_the_three_day_trial.md)
+- [Episode 12 — Historical weekly review (2026-09-24)](episode_12_the_mid_autumn_trial_and_apex_resurgence.md)
+- [Episode 11 — Historical weekly review (2026-09-18)](episode_11_the_mid_september_turbulence_and_contestant_d_surge.md)
+- [Episode 10 — Historical weekly review (2026-09-11)](episode_10_the_apex_strike_and_the_120_milestone.md)
+- [Episode 9 — Historical weekly review (2026-09-04)](episode_09_the_september_02_breadth_shock_and_rabbit_rampage.md)
+
+## Other four pools: dated dispatches
+
+- [CSI 300 — Rabbit for the Week, Eagle Overall (2026-10-23)](season_csi300_20261023.md)
+- [CSI 500 — A Positive Index, a Negative Passive Portfolio (2026-10-23)](season_csi500_20261023.md)
+- [CSI 800 — A Delayed Winner, Two Different Clocks (2026-10-23)](season_csi800_20261023.md)
+- [CSI 1000 — An 11.34% Week Is Not the Season Crown (2026-10-23)](season_csi1000_20261023.md)
+- [CSI 300 — Historical weekly review (2026-10-16)](season_csi300_20261016.md)
+- [CSI 500 — Historical weekly review (2026-10-16)](season_csi500_20261016.md)
+- [CSI 800 — Historical weekly review (2026-10-16)](season_csi800_20261016.md)
+- [CSI 1000 — Historical weekly review (2026-10-16)](season_csi1000_20261016.md)
+- [CSI 300 — Historical weekly review (2026-10-09)](season_csi300_20261009.md)
+- [CSI 500 — Historical weekly review (2026-10-09)](season_csi500_20261009.md)
+- [CSI 800 — Historical weekly review (2026-10-09)](season_csi800_20261009.md)
+- [CSI 1000 — Historical weekly review (2026-10-09)](season_csi1000_20261009.md)
+
+## Monthly reports and historical baseline
+
+- [csirun300 — July–August repaired baseline (2026-08-28)](episodes_01_08_the_forty_one_day_king.md)
+- [CSI 300 — September report with separate October appendix (2026-09-30)](season_csi300_m3.md)
+- [CSI 300 — July–August repaired baseline (2026-08-28)](season_csi300_m1_m2.md)
+- [CSI 500 — September report with separate October appendix (2026-09-30)](season_csi500_m3.md)
+- [CSI 500 — July–August repaired baseline (2026-08-28)](season_csi500_m1_m2.md)
+- [CSI 800 — September report with separate October appendix (2026-09-30)](season_csi800_m3.md)
+- [CSI 800 — July–August repaired baseline (2026-08-28)](season_csi800_m1_m2.md)
+- [CSI 1000 — September report with separate October appendix (2026-09-30)](season_csi1000_m3.md)
+- [CSI 1000 — July–August repaired baseline (2026-08-28)](season_csi1000_m1_m2.md)

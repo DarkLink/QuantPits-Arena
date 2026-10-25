@@ -107,7 +107,7 @@ window.MethodologyView = {
         <section class="card methodology-section methodology-section--amber">
           <div class="methodology-section-heading"><span aria-hidden="true">📋</span><h2>Evaluation provenance &amp; research limits</h2></div>
           <div class="methodology-grid">
-            <div class="methodology-panel"><h3>Evaluation provenance</h3><p>Published curves are a retrospective repair replay through ${escape(meta.cutoff || '2026-10-09')}, using the actual raw weekly signals preserved in legacy checkpoints. Current daily-bar market snapshots are frozen separately. Historical dispatches do not establish a pre-market commitment.</p></div>
+            <div class="methodology-panel"><h3>Evaluation provenance</h3><p>Published curves extend through ${escape(meta.cutoff || 'the stated cutoff')} under the repaired daily-bar policy. Reconstructed history uses preserved raw weekly signals; subsequent updates retain earlier NAV and trade history. Market snapshots are frozen separately. A historical replay or completed report does not establish a pre-market commitment.</p></div>
             <div class="methodology-panel"><h3>Daily-bar research limits</h3><p>This release uses a retrospective full-day volume proxy for tradability. Verified corporate-action coverage, opening direction limits and executable capacity are incomplete. Factors alone are not treated as cash-dividend records. The strict execution profile fails its data preflight when required coverage is absent.</p></div>
           </div>
         </section>

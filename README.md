@@ -3,26 +3,42 @@
 > An empirical research testbed comparing anonymous quantitative contestants under shared execution rules, normalized NAV accounting and matched random-ranking controls.
 
 [![Python](https://img.shields.io/badge/python-3-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](#license)
 [![Live Arena](https://img.shields.io/badge/Live%20Arena-arena.quantpits.com-success.svg)](https://arena.quantpits.com/)
 
 ## Current Repository Snapshot
 
-The bundled data cover **2026-07-03 through 2026-10-16** across five parallel testbeds. Each contains **69 evaluated market sessions plus one initial NAV anchor**, for **70 NAV observations**. Full-season paths start at NAV **1.0000** on July 3; later entrants start at NAV **1.0000** on their own observation dates.
+The bundled data cover **2026-07-03 through 2026-10-23** across five parallel testbeds. Each contains **74 evaluated market sessions plus one initial NAV anchor**, for **75 NAV observations**. Full-season paths start at NAV **1.0000** on July 3; later entrants start at NAV **1.0000** on their own observation dates.
 
 Each testbed evaluates **7 anonymous contestants × 28 animal handlers = 196 contestant paths**, alongside two portfolio benchmarks. The original six contestants retain **168 full-season paths** and the declared **840-comparison family across five pools**. CONTESTANT_G contributes **28 separate observation paths beginning October 9**, with no inherited full-season rank or random-control p value. Benchmark records are excluded from the participant total. Its null court contains **10 random TopK/DropN specifications × 100,000 paths, plus one deterministic passive reference**; the five testbeds together contain **5,000,000 random paths plus five references**.
 
-| Testbed | Full-season leader at October 16 | Final NAV | Cumulative return | Latest dispatch |
+| Testbed | Full-season leader at October 23 | NAV at cutoff | Cumulative return | Latest dispatch |
 | :--- | :--- | ---: | ---: | :--- |
-| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.1864 | +18.64% | [Episode 15: Weekly review](chronicles/en/episode_15_weekly_review.md) |
-| CSI 300 full universe (300 stocks) | CONTESTANT_D_rabbit-2 | 1.1806 | +18.06% | [October 16 dispatch](chronicles/en/season_csi300_20261016.md) |
-| CSI 500 | CONTESTANT_B_rabbit-1 | 1.0662 | +6.62% | [October 16 dispatch](chronicles/en/season_csi500_20261016.md) |
-| CSI 800 | CONTESTANT_B_rabbit-2 | 1.1252 | +12.52% | [October 16 dispatch](chronicles/en/season_csi800_20261016.md) |
-| CSI 1000 | CONTESTANT_B_eagle-5-1 | 1.1170 | +11.70% | [October 16 dispatch](chronicles/en/season_csi1000_20261016.md) |
+| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.1812 | +18.12% | [Episode 16: A split week, a second branch test](chronicles/en/episode_16_weekly_review.md) |
+| CSI 300 full universe (300 stocks) | CONTESTANT_B_eagle-5-1 | 1.1709 | +17.09% | [October 23 dispatch](chronicles/en/season_csi300_20261023.md) |
+| CSI 500 | CONTESTANT_B_rabbit-1 | 1.0600 | +6.00% | [October 23 dispatch](chronicles/en/season_csi500_20261023.md) |
+| CSI 800 | CONTESTANT_B_rabbit-2 | 1.1193 | +11.93% | [October 23 dispatch](chronicles/en/season_csi800_20261023.md) |
+| CSI 1000 | CONTESTANT_B_eagle-5-1 | 1.0893 | +8.93% | [October 23 dispatch](chronicles/en/season_csi1000_20261023.md) |
 
 The current release is a retrospective daily-bar repair using preserved historical signals. [Execution, provenance, statistical corrections and remaining data limits](docs/EVALUATION_V2.md) describe the contract.
 
 These are cumulative full-season standings in the repository snapshot. Later entrants use separate observation windows; use the dashboard's Compare page to align starting dates. A monthly or two-day winner can differ from the cumulative leader; the figures do not establish durable forecasting skill.
+
+### Latest Week: October 19–23
+
+Weekly returns use **October 16 close** as their denominator: **5 return sessions, 6 NAV observations**, with the October 16 decision executed on October 19. These results end at October 23 close.
+
+| Testbed | Market index | Taotie | A–F paths positive / 168 | A–F weekly leader | Weekly return |
+| :--- | ---: | ---: | ---: | :--- | ---: |
+| csirun300 | -1.57% | -0.82% | 18 | CONTESTANT_C_eagle-5-1 | +2.99% |
+| CSI 300 full universe | -1.57% | -0.60% | 33 | CONTESTANT_A_rabbit-2 | +1.94% |
+| CSI 500 | +0.62% | -0.37% | 101 | CONTESTANT_D_meerkat-80 | +4.66% |
+| CSI 800 | -0.99% | -0.24% | 70 | CONTESTANT_E_sloth-4 | +5.90% |
+| CSI 1000 | +0.79% | -0.18% | 101 | CONTESTANT_F_eagle-5-1 | +11.34% |
+
+The CSI 1000 and CSI 300 index returns differ by **2.35 percentage points** this week. Positive index returns in CSI 500 and CSI 1000 coexist with negative executable Taotie returns; the index and the constrained full-pool portfolio answer different questions. At this cutoff, **282/840** full-season paths have raw cumulative p < 0.05 and **89/840** have Bonferroni-adjusted p < 0.05. These tests concern cumulative returns, not the five-session weekly winners.
+
+**G is A's retrained branch**, using information through October 9 and the already prepared frozen weights. It inherits A's research portfolio state and signal queues at October 9 close, then runs independently from the October 12 execution. G now has **10 return sessions and 11 NAV observations**. The latest dispatches show both **October 16–23** and **October 9–23** A/G comparisons for the same animals. For example, csirun300 Robot has a weekly G−A difference of **-0.25 pp**, while the difference since the fork remains **+1.07 pp**. A branch can lose the week and still lead over the longer shared window. H and other proposed retraining branches have not entered this release; future activation requires a separately authorized cutoff and execution date. See [participant lifecycle and comparison rules](docs/PARTICIPANT_LIFECYCLE.md).
 
 The flagship's [Episode 13](chronicles/en/episode_13_the_three_day_trial.md) covers September 28–30, and [Episode 14](chronicles/en/episode_14_the_two_day_return.md) covers October 8–9. **September 28 had a rebalance; October 8–9 only valued the same holdings, with zero new trades.** Separate dispatches and settlements do not imply separate rebalances.
 
@@ -39,6 +55,8 @@ python3 -m http.server 8080 --directory web
 Open `http://localhost:8080`. Use the season selector to switch among the five testbeds, then explore the overview, leaderboard, NAV curves, animal comparisons and dispatches.
 
 The bundled frontend datasets require no model inference or Python analytics stack to browse. The browser loads charting, math-rendering and font assets from external CDNs; completely offline browsing requires local copies of those assets. The dashboard reads one complete evaluation bundle for consistent data generation.
+
+The Markdown parser is pinned locally under `web/js/vendor/`, with its distribution license. Browser dependencies must be tracked or included in the pending commit: an ignored local file is absent from the GitHub Pages checkout. For local discussion checks use `localhost`, which is included in the existing Giscus origin configuration.
 
 ## Evaluation Scope and Evidence
 
@@ -83,7 +101,7 @@ After an update and target cutoff have been authorized, use the prepared executi
 conda activate qlib_cupy
 
 # Replace the cutoff with the maintainer-specified date.
-TARGET_DATE=2026-10-09
+TARGET_DATE=YYYY-MM-DD
 
 # Extend only missing prediction dates; preserve existing history.
 for universe in csirun300 csi300 csi500 csi800 csi1000; do
@@ -97,7 +115,7 @@ python cli.py rollforward --end-date "$TARGET_DATE"
 
 `rollforward` advances all missing settlement segments through the authorized cutoff in staging. A same-week extension appends new valuation dates without repeating trades. Verify actual NAV end dates and checkpoint progress rather than relying on the configured horizon. Preserve historical NAV and prediction prefixes; routine maintenance uses the existing checkpoints.
 
-Full five-pool monkey evaluation can take longer than the earlier two-to-three-minute estimate. Use an explicit timeout and monitor progress. The legacy `scripts/infer_all_contestants.py` has a fixed historical cutoff; `infer-update` is the current incremental entry point.
+Run one inference pool at a time, followed by one roll-forward; avoid overlapping inference, evaluation and browser checks. Full five-pool monkey evaluation can take longer than the earlier two-to-three-minute estimate. Use an explicit timeout, bound CPU and memory for the host, monitor actual progress and inspect checkpoints before resuming an interrupted command. The [SOP](docs/SEASON_ROLLFORWARD_SOP.md) describes the resource and recovery checks. The legacy `scripts/infer_all_contestants.py` has a fixed historical cutoff; `infer-update` is the current incremental entry point.
 
 See the [Roll-Forward SOP](docs/SEASON_ROLLFORWARD_SOP.md), [Holiday Execution Review](docs/HOLIDAY_REBALANCE_REVIEW.md) and [Agent Instructions](AGENTS.md) for operational details.
 
@@ -131,7 +149,7 @@ PYTHONPATH=. pytest
 python3 scripts/audit_privacy.py
 ```
 
-For documentation changes, verify dates, figures and links against the current repository exports, then run the privacy audit. The repaired evaluation passes the full regression suite, including independent source-quote mapping, bounded-control reference equivalence, same-week recovery, complete commitment disk round trips and small-p serialization checks. Historical raw signals are checked against the archived originals; all five pool generations and date-matched significance families are verified.
+For documentation changes, verify dates, figures and links against the current repository exports, then run the privacy audit. Frontend release checks include `tests/test_web_deploy_assets.py` and `tests/test_web_release.py`; browser checks should serve a copy containing only tracked files and pending, non-ignored additions. Confirm that latest Markdown files, all five pool datasets and the complete bundle are included together. The repaired evaluation passes the full regression suite, including independent source-quote mapping, bounded-control reference equivalence, same-week recovery, complete commitment disk round trips and small-p serialization checks. Historical raw signals are checked against the archived originals; all five pool generations and date-matched significance families are verified.
 
 ## Disclaimer
 

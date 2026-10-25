@@ -225,7 +225,7 @@ def dispatch(data,start,end,title,language='en',append_october=False):
     for f in ('raw_p','bonferroni_p'): period[f]=period[f].map(ptext);cumulative[f]=cumulative[f].map(ptext)
     zh=language=='zh'
     facts=[
-        f'{start} → {end}: {len(sub)-1} return sessions, {len(sub)} NAV observations including the reporting anchor; {rebalances} scheduled rebalances.',
+        f'{start} → {end}: {len(sub)-1} return sessions, {len(sub)} NAV observations including the reporting anchor; {rebalances} scheduled rebalance'+('s.' if rebalances!=1 else '.'),
         f'Period leader {best.path}: {best.period_pct:+.4f}%; end NAV {best.nav:.6f}.',
         f'Cumulative leader {leader.path}: {leader.cumulative_pct:+.4f}%; end NAV {leader.nav:.6f}.',
         f'{positive}/168 full-season contestant paths gained during this segment; median path return {metrics.period_pct.median():+.4f}%.',
@@ -243,13 +243,13 @@ def dispatch(data,start,end,title,language='en',append_october=False):
             f'累计领先路径原始 p={ptext(leader.raw_p)}，Bonferroni p={ptext(leader.bonferroni_p)}；对应随机规格 N={count:,}。',
             f'本池全季路径截至该日：{raw}/168 原始 p<0.05，{bonf}/168 Bonferroni p<0.05；校正族仍包含全部五池 840 项。']
         if market_ret is not None:facts.insert(4,f'市场指数区间 {market_ret:+.4f}%，期末归一化 NAV {market.loc[end]:.6f}。')
-    intro=(f'本篇在统一修复引擎下事后重放，采用旧快照保存的实际周原始信号，行情为本次冻结的现时日线快照。报告窗口锚点 {start}，截止 {end}。全部收益采用净值比率；收益差为百分点。旧版已在私有归档中保留，新版不构成当年事前发布的承诺。' if zh else
-        f'This dispatch is a retrospective repair replay using the actual raw weekly signals preserved in legacy checkpoints and a frozen current daily-bar snapshot. Reporting anchor: {start}; cutoff: {end}. Period returns are NAV ratios; differences in returns are percentage points. Legacy artifacts are archived separately. This refreshed document is not evidence of a historical pre-market commitment.')
+    intro=(f'本篇采用统一修复版日线引擎与冻结输入；历史重建使用留存的周原始信号，后续增量保留此前净值与成交。报告窗口锚点 {start}，截止 {end}。全部收益采用净值比率；收益差为百分点。历史回放或事后完成的报告不构成执行前已作承诺的证据。' if zh else
+        f'This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed history uses preserved weekly raw signals; subsequent increments retain earlier NAV and trades. Reporting anchor: {start}; cutoff: {end}. Period returns are NAV ratios; differences in returns are percentage points. A historical replay or completed report does not establish a pre-market commitment.')
     text=f'# {title}\n\n{intro}\n\n'+('## ⚡ 战报速读 (TL;DR)' if zh else '## ⚡ TL;DR')+'\n\n'+'\n'.join('- '+f for f in facts)+'\n\n'
     text+=('## 区间与累计排名\n\n区间前十：\n\n' if zh else '## Period and cumulative standings\n\nTop ten for the reporting segment:\n\n')+table(period.head(10)[top_columns])+'\n\n'
     text+=('累计前十（截至本篇截止）：\n\n' if zh else 'Top ten cumulatively through this cutoff:\n\n')+table(cumulative.head(10)[top_columns])+'\n\n'
     text+=('区间后五：\n\n' if zh else 'Bottom five for the segment:\n\n')+table(period.tail(5)[top_columns])+'\n\n'
-    text+=('## 六个匿名模型\n\n每个模型包含全部 28 个动物，不按获胜组合筛选。\n\n' if zh else '## Six anonymous contestants\n\nEach row includes all 28 animals; no selection of winning combinations.\n\n')+table(model)+'\n\n'
+    text+=('## 六个全季参与者 A–F\n\n每个参与者包含全部 28 个动物，不按获胜组合筛选；后入场参与者在下文按独立窗口报告。\n\n' if zh else '## Six full-season contestants: A–F\n\nEach row includes all 28 animals; no selection of winning combinations. Later entrants are reported separately below.\n\n')+table(model)+'\n\n'
     text+=('## 全部动物策略\n\n每行汇总六个全季模型的区间收益；范围体现模型与策略的交互。\n\n' if zh else '## All animal policies\n\nEach row summarizes segment returns across the six full-season contestants; the range describes contestant-policy interaction.\n\n')+table(animals)+'\n\n'
     mechanism=(f'TopK=5/DropN=1 在六模型间的区间收益跨度为 {spread:.4f} 个百分点；仅凭单个优胜路径不能认定集中度有普遍优势。Rabbit 的 DropN 控制每周可替换数量，并不是更高的交易频率。Sloth 的延迟及冷启动现金和 Snail 的暖启动旧信号会同时改变敞口与路径，因此这里只评价完整策略，不将差额归因于纯预测半衰期。Meerkat 分位带与反向 Koala 的表现应结合上表全模型分布阅读。\n\n模型级均值衡量跨动物的一致性，最优行只描述本窗口的实现收益。宽池与窄池的可选集合、费用、整手约束、现金暴露及模型信号截面共同影响结果；这些结果不识别单一宏观原因，也不揭示模型架构。' if zh else
         f'The TopK=5/DropN=1 segment spread across contestants is {spread:.4f} percentage points. A winning concentrated path does not establish a universal concentration advantage. Rabbit DropN changes weekly replacement capacity, not trading frequency. Sloth delay and cold-start cash, and Snail warm-start stale signals, jointly alter exposure and path dependence; these are whole-strategy comparisons, not an identified prediction half-life. Percentile Meerkats and inverted Koala should be read against the full contestant distribution above.\n\nContestant averages describe consistency across animals; the best row describes realized performance in this window. Pool membership, fees, lots, cash exposure and signal cross-sections all contribute to differences across environments. The results do not identify a single macro cause or disclose contestant architecture.')
@@ -289,6 +289,50 @@ def dispatch(data,start,end,title,language='en',append_october=False):
     return text.rstrip()+"\n",dict(leader=leader.path,nav=float(leader.nav),return_pct=float(leader.cumulative_pct),period_leader=best.path,period_return_pct=float(best.period_pct),positive=positive,sessions=len(sub)-1,raw=raw,bonferroni=bonf)
 
 
+def write_dispatch_index(directory, end_date, language='en'):
+    """Index real report filenames; localized episode slugs need not match English."""
+    zh=language=='zh'
+    reports=[]
+    for path in directory.glob('*.md'):
+        if not re.match(r'(?:episode_\d+_|episodes_\d+_|season_csi\d+_)',path.name):
+            continue
+        lines=path.read_text().splitlines()
+        title=next((line[2:].strip() for line in lines if line.startswith('# ')),path.stem)
+        # Weekly episode filenames can contain a date in the Chinese edition.
+        number=re.match(r'episode_(\d+)_',path.name)
+        dated=re.fullmatch(r'season_csi(\d+)_(20\d{6})\.md',path.name)
+        pool=re.match(r'season_csi(\d+)_',path.name)
+        pool_order=-int(pool[1]) if pool else 0
+        # Dates inside localized monthly/baseline slugs do not make them weekly reports.
+        key=(2,int(number[1]),0) if number else (1,dated[2],pool_order) if dated else (0,pool_order,path.name)
+        if title.startswith('season_'):
+            cutoff=re.search(r'through (\d{4}-\d\d-\d\d)',title)
+            label='CSI '+pool[1] if pool else 'csirun300'
+            if number:
+                title=(f'第{int(number[1])}集：历史周报' if zh else f'Episode {int(number[1])} — Historical weekly review')
+            elif '_m3' in path.stem:
+                title=label+('：九月报告与十月独立附录' if zh else ' — September report with separate October appendix')
+            elif '_m1_m2' in path.stem or path.name.startswith('episodes_'):
+                title=label+('：7–8 月修复版基线' if zh else ' — July–August repaired baseline')
+            else:
+                title=label+('：历史周报' if zh else ' — Historical weekly review')
+            if cutoff:title+=f' ({cutoff[1]})'
+        elif dated:
+            title+=f' ({dated[2][:4]}-{dated[2][4:6]}-{dated[2][6:]})'
+        reports.append((key,title,path.name))
+    reports.sort(key=lambda item:item[0],reverse=True)
+    heading='斗技场战报索引' if zh else 'Arena dispatch index'
+    intro=(f'当前结果截止 **{end_date}**。原始全季比较族仍为五池 840 项；后入场参与者采用独立观察窗口。每池十个随机 TopK/DropN 规格、每规格 100,000 条路径，另有一条确定性参考（p 为 N/A）。周收益与累计检验不混用；历史回放不构成事前承诺。' if zh else
+           f'Current results end at **{end_date}**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.')
+    sections=[]
+    for group,label in ((2,'主池周报' if zh else 'csirun300 weekly episodes'),
+                        (1,'其他四池周报' if zh else 'Other four pools: dated dispatches'),
+                        (0,'月度与历史基线' if zh else 'Monthly reports and historical baseline')):
+        links=[f'- [{title}]({name})' for key,title,name in reports if key[0]==group]
+        if links:sections.append(f'## {label}\n\n'+'\n'.join(links))
+    (directory/'README.md').write_text(f'# {heading}\n\n{intro}\n\n'+'\n\n'.join(sections)+'\n')
+
+
 def build_dispatches(root,datasets):
     staged=root/'staging'; summaries={}
     for sid,data in datasets.items():
@@ -301,7 +345,7 @@ def build_dispatches(root,datasets):
                     file=f'chronicles/en/episode_{number:02d}_weekly_review.md',tab_label=f'Episode {number}'))
             else:
                 entries.append(dict(id=f"refresh_{latest_end.replace('-','')}",date=latest_end,
-                    file=f"chronicles/en/{sid}_{latest_end.replace('-','')}.md",tab_label=f"{latest_end} Recalculated"))
+                    file=f"chronicles/en/{sid}_{latest_end.replace('-','')}.md",tab_label=f"{latest_end} Review"))
         calendar=cfg.raw_dict.get('calendar',cfg.raw_dict.get('horizon',{}))
         calendar['end_date']=latest_end
         cfg.end_date=latest_end
@@ -323,7 +367,7 @@ def build_dispatches(root,datasets):
                 prior=[d for d in data['dates'] if d<end]
                 start=prior[-1] if prior else cfg.anchor_date
             name=Path(file).name
-            title=(f'{sid} — repaired baseline through {end}' if end=='2026-08-28' else f'{sid} — repaired dispatch through {end}')
+            title=(f'{cfg.title} — repaired baseline through {end}' if end=='2026-08-28' else f'{cfg.title} — review through {end}')
             if sid=='season_01' and re.fullmatch(r'ep\d+',entry['id']):
                 title=f"Episode {int(entry['id'][2:])} — Weekly review through {end}"
             text,summary=dispatch(data,start,end,title,append_october='_m3' in file)
@@ -340,21 +384,21 @@ def build_dispatches(root,datasets):
             zh_title=f"第{int(entry['id'][2:])}集：周度观察（截止 {end}）" if sid=='season_01' and re.fullmatch(r'ep\d+',entry['id']) else title
             zh,_=dispatch(data,start,end,zh_title,language='zh',append_october='_m3' in file)
             target=staged/'chronicles/zh'/zh_name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(zh)
-            entry.update(title=title,summary=f"Repaired replay: {summary['sessions']} return sessions; {summary['period_leader']} segment {summary['period_return_pct']:+.2f}%. Cumulative leader {summary['leader']} at NAV {summary['nav']:.4f}.",badge='Recalculated',read_time='8 min read')
+            entry.update(title=title,summary=f"{start} to {end}: {summary['sessions']} return sessions; {summary['period_leader']} segment {summary['period_return_pct']:+.2f}%. Cumulative leader {summary['leader']} at NAV {summary['nav']:.4f}.",badge='Recalculated',read_time='8 min read')
         latest_start=data['dates'][-2] if len(data['dates'])>1 else cfg.anchor_date
         _,latest=dispatch(data,latest_start,latest_end,sid)
         summaries[sid]=latest
         d=cfg.raw_dict.setdefault('dispatches',{})
-        d['executive']={'tag':'Repaired Research Release','title':f'{sid}: through {latest_end}',
+        d['executive']={'tag':'Daily-bar Research Update','title':f'{cfg.title}: through {latest_end}',
             'window_label':f'{cfg.anchor_date} ~ {latest_end} · {len(data["nav"])} NAV observations · {len(data["nav"])-1} return sessions',
             'nature_label':'Retrospective repair using preserved historical signals; daily-bar execution research.',
-            'leader_summary':f"{latest['leader']} leads at NAV {latest['nav']:.4f} ({latest['return_pct']:+.2f}%). October segment leader {latest['period_leader']} at {latest['period_return_pct']:+.2f}%."}
-        d['climate']={'tag':'Recalculated Market Review','status_badge':'Released','title':'Recalculated reporting segment',
+            'leader_summary':f"Full-season leader {latest['leader']} at NAV {latest['nav']:.4f} ({latest['return_pct']:+.2f}%). Reporting segment {latest_start} to {latest_end}: {latest['period_leader']} at {latest['period_return_pct']:+.2f}%."}
+        d['climate']={'tag':'Reporting Window Review','status_badge':'Released','title':f'{latest_start} to {latest_end}',
             'summary':f"{latest_start} ~ {latest_end}: {latest['positive']}/168 full-season contestant paths positive. All statistics use the repaired execution policy and 100,000 matched random controls per spec.",
             'bullets':[f"{latest['raw']}/168 full-season paths with raw cumulative p<0.05 in this pool; {latest['bonferroni']}/168 with Bonferroni p<0.05 within the complete 840-item family.",
                 'Past dispatches are retrospectively recalculated; historical pre-market commitment is not established.',
                 'Daily-bar research lacks complete verified corporate actions and opening direction-limit data.'],
-            'decrypt_label':f'All dispatches recalculated through {latest_end}'}
+            'decrypt_label':f'Current results through {latest_end}; earlier dispatches retain their cutoffs'}
         cfg.raw_dict.setdefault('banner',{})['proof_text']='Repaired daily-bar research: 10 random TopK/DropN specs × 100,000 controls per pool, plus one deterministic passive reference. Complete visible family: 840 comparisons.'
         path=staged/'seasons'/sid/'season_config.yaml';path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(yaml.safe_dump(cfg.raw_dict,sort_keys=False,allow_unicode=True))
@@ -363,10 +407,8 @@ def build_dispatches(root,datasets):
         cfg=effective_config(sid)
         path=staged/'seasons'/sid/'season_config.yaml';path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(yaml.safe_dump(cfg.raw_dict,sort_keys=False,allow_unicode=True))
-    text='# Recalculated arena dispatches\n\nAll listed reports use the preserved historical raw signals and the unified repaired daily-bar research engine. The formal controls contain 100,000 random paths per TopK/DropN specification, ten random specifications per pool, plus one deterministic passive reference. Historical versions remain in the local evaluation archive.\n\n'
-    for path in sorted((staged/'chronicles/en').glob('*.md')):text+=f'- [{path.stem}]({path.name})\n'
-    (staged/'chronicles/en/README.md').write_text(text)
-    (staged/'chronicles/zh/README.md').write_text(text.replace('Recalculated arena dispatches','重算后的斗技场战报').replace('chronicles/en','chronicles/zh'))
+    write_dispatch_index(staged/'chronicles/en',latest_end)
+    write_dispatch_index(staged/'chronicles/zh',latest_end,language='zh')
     return summaries
 
 

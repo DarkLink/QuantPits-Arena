@@ -30,11 +30,11 @@ window.DispatchesView = {
     const climate = dispatches?.climate || {
       tag: "🌪️ Market Climate Report",
       status_badge: "Active",
-      title: "Cross-Market Volatility & Execution Dynamics",
-      summary: "Tracking market liquidity, factor dispersion, and execution friction.",
+      title: "Reporting Window & Execution Context",
+      summary: "Read each result over its stated dates and observation window.",
       bullets: [
-        "Active monitoring of cross-sectional return dispersion.",
-        "Zero alpha leakage under cryptographic verification."
+        "Weekly returns and cumulative random-control statistics use different windows.",
+        "Later entrants are compared from a common observation anchor."
       ],
       decrypt_label: "Standard Weekly Cycle"
     };
@@ -64,7 +64,7 @@ window.DispatchesView = {
           </div>
           <h1 class="view-title">Arena Dispatches</h1>
           <p class="view-subtitle" style="max-width: 720px; margin: 0 auto; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
-            Empirical chronicles of quantitative alpha models facing execution zoo frictions, regime shifts, and the Monte Carlo Null Court.
+            Weekly results and cumulative standings across anonymous participants, animal policies and matched random controls. Retrained branches are compared over shared observation windows.
           </p>
         </div>
 
@@ -414,7 +414,7 @@ window.DispatchesView = {
   },
 
   renderEp08En() {
-    return `<div class="card"><h2>Recalculated baseline dispatch</h2><p>The current report belongs to the retrospective repair release. Load the Markdown article for verified results.</p><a href="chronicles/en/episodes_01_08_the_forty_one_day_king.md">Read the current baseline</a></div>`;
+    return `<div class="card"><h2>Historical baseline dispatch</h2><p>This baseline covers the repaired July–August history. Select a dated dispatch for later weekly results.</p><a href="chronicles/en/episodes_01_08_the_forty_one_day_king.md">Read the July–August baseline</a></div>`;
   },
 
   renderEp09Embargoed() {

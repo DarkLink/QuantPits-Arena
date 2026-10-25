@@ -98,7 +98,7 @@ window.DecisionAuditView = {
               <span class="badge badge-warning">Counterfactual Audit</span>
               <span class="badge badge-neutral" style="font-family: monospace;">Multi-Subject Engine</span>
             </div>
-            <p class="view-subtitle">Interactive counterfactual evaluation across historical model selection forks, physical/theoretical benchmarks, and 28 execution containers</p>
+            <p class="view-subtitle">Compare participants and retrained branches over a shared window, alongside executable, capital-scenario and market references across 28 animal policies.</p>
           </div>
           <button class="chart-spec-pill" style="align-self: center;" onclick="if(window.ArenaSpecDrawer) window.ArenaSpecDrawer.toggle();">
             📖 Field Guide Specs

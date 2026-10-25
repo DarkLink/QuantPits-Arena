@@ -115,7 +115,7 @@ window.LandingView = {
           <p style="font-size:0.88rem; color:var(--text-secondary);">
             ${(() => {
               const mBmName = (window.arenaAdapter && window.arenaAdapter.getMarketBenchmarkName) ? window.arenaAdapter.getMarketBenchmarkName() : "Market Benchmark";
-              return hasGhost ? `Triple reference standards: <span data-tooltip-term="taotie">Executable Taotie</span> (capital and round-lot constraints), <span data-tooltip-term="ghost_taotie">Theoretical Ghost Taotie</span> (broad exposure reference), and <span data-tooltip-term="market_benchmark">${mBmName}</span> (external market anchor).` : `Dual reference standards: <span data-tooltip-term="taotie">Taotie</span> (executable universe benchmark under capital &amp; lot frictions) and <span data-tooltip-term="market_benchmark">${mBmName}</span> (external broad market anchor).`;
+              return hasGhost ? `Triple reference standards: <span data-tooltip-term="taotie">Executable Taotie</span> (capital and round-lot constraints), <span data-tooltip-term="ghost_taotie">Ghost Taotie</span> (capital-granularity scenario retaining costs and round lots), and <span data-tooltip-term="market_benchmark">${mBmName}</span> (external market anchor).` : `Dual reference standards: <span data-tooltip-term="taotie">Taotie</span> (executable universe benchmark under capital &amp; lot frictions) and <span data-tooltip-term="market_benchmark">${mBmName}</span> (external broad market anchor).`;
             })()}
           </p>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">

@@ -136,7 +136,7 @@ window.LeaderboardView = {
             <div style="display:flex; gap:20px; flex-wrap:wrap;">
               <span><span class="arena-glossary-term" data-tooltip-term="taotie">Taotie (Executable Universe Benchmark)</span>: <b style="color:var(--accent-positive);">${taotieRet >= 0 ? '+' : ''}${window.formatNumber(taotieRet, 2, '%')}</b></span>
               ${hasGhost ? `
-              <span><span class="arena-glossary-term" data-tooltip-term="ghost_taotie">Ghost Taotie (Theoretical Equal-Weight)</span>: <b style="color:var(--benchmark-ghost);">${ghostRet >= 0 ? '+' : ''}${window.formatNumber(ghostRet, 2, '%')}</b></span>
+              <span><span class="arena-glossary-term" data-tooltip-term="ghost_taotie">Ghost Taotie (Capital Granularity Scenario)</span>: <b style="color:var(--benchmark-ghost);">${ghostRet >= 0 ? '+' : ''}${window.formatNumber(ghostRet, 2, '%')}</b></span>
               ` : ''}
               <span><span class="arena-glossary-term" data-tooltip-term="market">${window.arenaAdapter.getMarketBenchmarkName()} (External Market Anchor)</span>: <b style="color:var(--accent-negative);">${csiRet >= 0 ? '+' : ''}${window.formatNumber(csiRet, 2, '%')}</b></span>
             </div>

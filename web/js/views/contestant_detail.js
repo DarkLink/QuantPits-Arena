@@ -257,8 +257,8 @@ window.ContestantDetailView = {
               <div class="benchmark-pill-group" id="contestant-benchmark-pill-group">
                 <span class="benchmark-pill-label">Benchmarks:</span>
                 ${window.arenaAdapter.hasGhostTaotie() ? `
-                <button type="button" class="benchmark-pill ghost-taotie is-active" data-benchmark="ghost" title="Toggle Ghost Taotie (100M)">
-                  <span class="bm-line-badge"></span> Ghost (100M)
+                <button type="button" class="benchmark-pill ghost-taotie is-active" data-benchmark="ghost" title="Toggle Ghost Taotie (Capital Granularity Scenario)">
+                  <span class="bm-line-badge"></span> Ghost Scenario
                 </button>` : ''}
                 <button type="button" class="benchmark-pill taotie is-active" data-benchmark="taotie" title="Toggle ${window.arenaAdapter.getTaotieDisplayName()}">
                   <span class="bm-line-badge"></span> ${window.arenaAdapter.getTaotieShortName()}

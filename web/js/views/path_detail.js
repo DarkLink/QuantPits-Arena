@@ -3,7 +3,7 @@
  * Deep-dive analysis for a single execution path:
  * - Cumulative NAV with Daily pointwise Monkey Quantiles, Underwater Drawdown, Excess Return vs CSI 300
  * - Parametric monkey null distribution boxplot & empirical p-value
- * - Finite-capital constraint diagnostics (CNY 500k, 100-share minimum lots)
+ * - Standard-account constraint diagnostics and round-lot execution
  */
 
 window.PathDetailView = {
