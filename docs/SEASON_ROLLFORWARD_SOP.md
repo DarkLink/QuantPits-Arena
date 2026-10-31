@@ -29,15 +29,21 @@ python cli.py rollforward --end-date "$TARGET_DATE"
 
 ```bash
 systemd-run --user --scope \
-  -p CPUQuota=800% -p MemoryHigh=23G -p MemoryMax=24G \
-  -p MemorySwapMax=0 -p TasksMax=128 \
-  env CUDA_VISIBLE_DEVICES=-1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-    MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  -p CPUQuota=1600% -p MemoryHigh=40G -p MemoryMax=40G \
+  -p MemorySwapMax=0 -p TasksMax=512 \
+  env CUDA_VISIBLE_DEVICES=-1 ARENA_QLIB_WORKERS=8 \
+    OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 \
   timeout --signal=TERM --kill-after=30s 7200s \
   python cli.py infer-update --universe csirun300 --end-date "$TARGET_DATE"
 ```
 
 同样可给 `rollforward` 加外层限制；保持原生命令及正式研究预算不变。进程/线程上限必须给依赖库留出空间；过低会导致创建工作进程失败。软内存限额触发的持续回收可能使任务长时间停顿，不能只看 CPU 空闲判断挂死。超时后先确认进程已退出，再检查阶段记录与可复用中间产物，使用同一原生命令恢复；不要删除缓存、强制重建或从零重跑历史。磁盘余量不足时先停止推进并审查归档，不能盲删正在使用的快照、权重或对照批次。
+
+上例适用于有足够余量的 32 核、64 GiB 主机：推理使用 8 个特征进程，任务总量限制为 16 核、40 GiB，为系统留出内存和 CPU；小机器须相应下调。`ARENA_QLIB_WORKERS` 仅控制原生推理中的 Qlib 特征进程数，不改变模型、特征规则、日期窗口或已有预测；未设置时保留原有默认值。软上限与硬上限相同可避免在明显低于所需工作集的位置持续回收，同时保留内核硬隔离；硬上限不足会终止本任务，不能将其当作完成。
+
+先核对归档和暂存副本所需空间。已完成归档中的对照批次可在内容哈希一致且没有活跃写入时去重，只合并相同内容的存储，不删除路径或历史；不能把正在续算的文件当作可变硬链接共享。监控使用命令退出、每池完成标记和阶段日志，正常运行时减少模型侧轮询；原始模型日志留在私有区，不反复输出全文。
+
+原生运行目录克隆只对 `monkey/compact/batch_*.npz` 共享同文件系统上的存储。这些批次在续算时写入临时文件并原子替换，旧代次不会被原地改写；检查点、清单、报告及其他文件仍独立复制。不支持硬链接时退回普通复制，容量预检须考虑归档、暂存及发布就绪副本，不能只计算两份副本。该存储规则有独立隔离与发布恢复测试；不得将批次写入改成原地覆盖。
 
 ## 文稿与发布终验
 

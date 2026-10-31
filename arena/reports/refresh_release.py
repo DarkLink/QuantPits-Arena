@@ -14,7 +14,7 @@ from arena.config import REPO_ROOT, RUNS_DIR
 from arena.seasons import SeasonManager
 from arena.evaluation import effective_config, load_replayed, save_json, digest
 from arena.reports.statistics import empirical, adjust
-from arena.state import atomic_write
+from arena.state import atomic_write, clone_run_tree
 
 
 def table(frame):
@@ -83,7 +83,7 @@ def replace_run(root,item):
     target=RUNS_DIR/item['name'];ready=RUNS_DIR/item['ready']
     replacement=root/'staging/runs'/item['name']
     if ready.exists():shutil.rmtree(ready)
-    shutil.copytree(replacement,ready)
+    clone_run_tree(replacement,ready)
     backup=root/'swapped_runs'/item['name']
     backup.parent.mkdir(parents=True,exist_ok=True)
     if backup.exists():raise RuntimeError('Unrecovered publication run backup exists')
@@ -202,6 +202,42 @@ def section_data(data,start,end):
     return sub,metrics,lookup
 
 
+def observation_windows(nav, tested_paths, start, end, contexts):
+    """Describe later entrants over the reporting segment and their entry window."""
+    rows=[]
+    for name in public_paths(nav):
+        if name in tested_paths:
+            continue
+        curve=nav.loc[:end,name].dropna()
+        if len(curve)<2:
+            continue
+        participant,animal=name.rsplit('_',1)
+        context=contexts.get(participant,{})
+        parent=context.get('retrained_from')
+        reference=f'{parent}_{animal}' if parent else None
+        if reference not in nav:
+            reference=next(iter(sorted(p for p in tested_paths if p.rsplit('_',1)[-1]==animal)),None)
+        anchor=curve.index[0]
+        used=set()
+        for label,begin in (('reporting_segment',max(start,anchor)),('since_entry',anchor)):
+            window=curve.loc[begin:end]
+            if len(window)<2 or window.index[0] in used:
+                continue
+            used.add(window.index[0])
+            row=dict(window=label,path=name,anchor=window.index[0],cutoff=end,
+                return_sessions=len(window)-1,return_pct=float((window.iloc[-1]/window.iloc[0]-1)*100),
+                mdd_pct=max(0.,float(-(window/window.cummax()-1).min()*100)))
+            if reference:
+                other=nav.loc[window.index,reference]
+                if other.notna().all():
+                    reference_return=float((other.iloc[-1]/other.iloc[0]-1)*100)
+                    row.update(reference_path=reference,reference_return_pct=reference_return,
+                        reference_mdd_pct=max(0.,float(-(other/other.cummax()-1).min()*100)),
+                        difference_pp=row['return_pct']-reference_return)
+            rows.append(row)
+    return rows
+
+
 def dispatch(data,start,end,title,language='en',append_october=False):
     sub,metrics,lookup=section_data(data,start,end)
     period=metrics.sort_values('period_pct',ascending=False); cumulative=metrics.sort_values('cumulative_pct',ascending=False)
@@ -260,32 +296,23 @@ def dispatch(data,start,end,title,language='en',append_october=False):
     if append_october:
         sub_oct,oct_metrics,_=section_data(data,'2026-09-30','2026-10-09')
         text+=('## 十月独立附录\n\n9月30日收盘至10月9日包含2个收益交易日；周一休市不补调仓。下表单独报告十月区间，未混入九月收益。\n\n' if zh else '## Separate October appendix\n\nSeptember 30 close to October 9 contains two return sessions. The holiday Monday produces no makeup rebalance. October is reported separately from September.\n\n')+table(oct_metrics.sort_values('period_pct',ascending=False).head(10)[top_columns])+'\n'
-    observations=[]
-    for name in public_paths(data['nav']):
-        if name in lookup.index:
-            continue
-        curve=data['nav'].loc[:end,name].dropna()
-        if len(curve)<2:
-            continue
-        anchor=curve.index[0]
-        window=curve.loc[max(start,anchor):end]
-        if len(window)<2:
-            continue
-        row=dict(path=name,anchor=window.index[0],cutoff=end,
-            return_pct=float((window.iloc[-1]/window.iloc[0]-1)*100),
-            mdd_pct=float(-(window/window.cummax()-1).min()*100))
-        animal=name.split('_',2)[2]
-        references=sorted(p for p in lookup.index if p.split('_',2)[2]==animal)
-        if references:
-            reference=references[0]
-            reference_curve=data['nav'].loc[window.index,reference]
-            reference_return=float((reference_curve.iloc[-1]/reference_curve.iloc[0]-1)*100)
-            row.update(reference_path=reference,reference_return_pct=reference_return,
-                       difference_pp=row['return_pct']-reference_return)
-        observations.append(row)
+    contexts={}
+    for manifest in (REPO_ROOT/'manifests/public').glob('*.yaml'):
+        context=yaml.safe_load(manifest.read_text()) or {}
+        contexts[context.get('contestant_id')]=context
+    observations=observation_windows(data['nav'],lookup.index,start,end,contexts)
     if observations:
-        text+=('## 独立观察窗口\n\n以下匿名路径按各自有效观察窗口报告，不进入上面的全季累计排名和 840 项检验。参照路径采用相同动物和完全相同的收盘锚点；差值为观察对象收益减参照收益，单位为百分点。未提供该窗口的随机检验 p 值。\n\n' if zh else
-               '## Separate observation windows\n\nThese anonymous paths are reported over their stated observation windows and are excluded from the full-season cumulative standings and 840-item tests above. Reference paths use the same animal and close anchor; differences are observation returns minus reference returns in percentage points. No random-control p value is assigned to these windows.\n\n')+table(pd.DataFrame(observations))+'\n\n'
+        text+=('## 观察参与者：本期与入场以来的同窗比较\n\n以下路径不进入全季累计排名和 840 项检验。参照对象采用公开声明的来源参与者（如有）、相同动物和完全相同的收盘锚点；差值为观察对象收益减参照收益，单位为百分点。两个窗口分别按净值比率计算，不能当作累计差距本期的变化；没有继承的随机检验 p 值。全部动物完整列出，变体不是独立市场样本。继承的旧信号队列可使延迟动物暂时与来源参与者相同，不能据此识别重训的长期效果。\n\n' if zh else
+               '## Observation participants: reporting and since-entry comparisons\n\nThese paths are excluded from full-season standings and the 840-item tests. The declared source participant is used as the reference when available, with the same animal and identical close anchors. Differences are observation returns minus reference returns in percentage points. Each window uses its own NAV ratio; the segment return difference is not the change in a cumulative gap. No inherited random-control p value is assigned. All animals remain visible, and variants are not independent market samples. Inherited signal queues can leave delayed animals temporarily equal to their source; this does not identify long-term retraining benefits.\n\n')
+        for participant in sorted({r['path'].rsplit('_',1)[0] for r in observations}):
+            context=contexts.get(participant,{})
+            if context.get('retrained_from'):
+                text+=(f"{participant} 是 {context['retrained_from']} 的重训分支。\n\n" if zh else f"{participant} is a retrained branch of {context['retrained_from']}.\n\n")
+        for label in ('reporting_segment','since_entry'):
+            selected=[r for r in observations if r['window']==label]
+            if not selected:continue
+            heading=('本期共同窗口' if label=='reporting_segment' else '入场以来共同窗口') if zh else ('Reporting segment' if label=='reporting_segment' else 'Since entry')
+            text+=f'### {heading}\n\n'+table(pd.DataFrame(selected).drop(columns='window'))+'\n\n'
     return text.rstrip()+"\n",dict(leader=leader.path,nav=float(leader.nav),return_pct=float(leader.cumulative_pct),period_leader=best.path,period_return_pct=float(best.period_pct),positive=positive,sessions=len(sub)-1,raw=raw,bonferroni=bonf)
 
 
@@ -318,7 +345,8 @@ def write_dispatch_index(directory, end_date, language='en'):
                 title=label+('：历史周报' if zh else ' — Historical weekly review')
             if cutoff:title+=f' ({cutoff[1]})'
         elif dated:
-            title+=f' ({dated[2][:4]}-{dated[2][4:6]}-{dated[2][6:]})'
+            date=f'{dated[2][:4]}-{dated[2][4:6]}-{dated[2][6:]}'
+            if date not in title:title+=f' ({date})'
         reports.append((key,title,path.name))
     reports.sort(key=lambda item:item[0],reverse=True)
     heading='斗技场战报索引' if zh else 'Arena dispatch index'

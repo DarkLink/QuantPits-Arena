@@ -15,7 +15,7 @@ from arena.reports.sanitizer import DualTierExporter
 from arena.controls.compact import run_compact, evaluate_batch, pack_inputs
 from arena.controls.monkey import MonkeyColony, CANONICAL_STRATEGY_SPECS
 from arena.portfolio.engine import PortfolioEngine
-from arena.state import atomic_pickle, atomic_write, operation_lock
+from arena.state import atomic_pickle, atomic_write, operation_lock, clone_run_tree
 from arena.reports.statistics import adjust
 
 
@@ -329,9 +329,9 @@ def advance(args):
             if not (legacy/name).exists():shutil.copytree(REPO_ROOT/name,legacy/name)
         for sid in sids:
             source=RUNS_DIR/f'{sid}_run'
-            if not (legacy/'runs'/source.name).exists():shutil.copytree(source,legacy/'runs'/source.name)
+            if not (legacy/'runs'/source.name).exists():clone_run_tree(source,legacy/'runs'/source.name)
             staged=root/'staging/runs'/source.name
-            if not staged.exists():shutil.copytree(source,staged)
+            if not staged.exists():clone_run_tree(source,staged)
             registry=candidate_registry(root)
             auth_store=candidate_cache(root,SeasonManager.get_season_config(sid).universe_code) if generation else None
             cmd_step(argparse.Namespace(season=sid,run_id=None,output=str(root/'staging/runs'),

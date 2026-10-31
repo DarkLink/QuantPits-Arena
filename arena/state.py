@@ -3,8 +3,30 @@ import contextlib
 import fcntl
 import os
 import pickle
+import shutil
 import tempfile
 from pathlib import Path
+
+
+def clone_run_tree(source, destination):
+    """Clone mutable state; share only control batches replaced by atomic rename.
+
+    run_compact never edits these batch archives in place. A subsequent append
+    installs a new inode, leaving prior generations unchanged. Checkpoints,
+    reports, manifests and all other files retain ordinary copy semantics.
+    """
+    def copy_file(src, dst):
+        path=Path(src)
+        if (path.parent.name=='compact' and path.parent.parent.name=='monkey'
+                and path.name.startswith('batch_') and path.suffix=='.npz'
+                and not path.is_symlink()):
+            try:
+                os.link(src,dst)
+                return dst
+            except OSError:
+                pass  # Cross-device or unsupported links retain the copy fallback.
+        return shutil.copy2(src,dst)
+    return shutil.copytree(source,destination,copy_function=copy_file)
 
 
 def atomic_write(path, data):

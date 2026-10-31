@@ -253,7 +253,8 @@ def run_batch_inference(
     import qlib
     qlib_uri = str(Path.home() / ".qlib" / "qlib_data" / "cn_data")
     print(f"[*] 初始化 Qlib 数据源: {qlib_uri}...")
-    qlib.init(provider_uri=qlib_uri, region="cn")
+    from arena.inference.runtime import qlib_resource_options
+    qlib.init(provider_uri=qlib_uri, region="cn", **qlib_resource_options())
     patch_graph_temporal_adapter()
 
     reg = ContestantRegistry()

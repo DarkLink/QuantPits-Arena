@@ -130,7 +130,8 @@ def infer_registered(manifest, market, start, end):
     """Keep member semantics in private configuration and freeze each date route."""
     import qlib
     from arena.inference.batch_infer import fuse_dict, to_date_dict
-    qlib.init(provider_uri=str(QLIB_DATA_URI), region='cn')
+    from arena.inference.runtime import qlib_resource_options
+    qlib.init(provider_uri=str(QLIB_DATA_URI), region='cn', **qlib_resource_options())
     version = select_version(manifest, start)
     if select_version(manifest, end).adapter_config.get('version_id') != version.adapter_config.get('version_id'):
         raise ValueError('Inference range crosses an asset activation; split by version')

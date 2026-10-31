@@ -7,7 +7,7 @@ description: 'Live-aligned csirun300 subset of CSI 300: 246 stocks; 7 anonymous 
 calendar:
   anchor_date: '2026-07-03'
   first_trade_date: '2026-07-06'
-  end_date: '2026-10-23'
+  end_date: '2026-10-30'
   cycle_freq: weekly
 execution:
   initial_cash: 500000.0
@@ -51,31 +51,29 @@ benchmarks:
   colony_size_per_spec: 100000
 dispatches:
   executive:
-    tag: Weekly Research Update
-    title: csirun300 · through October 23
-    window_label: 'A–F: July 3–October 23 · 75 NAV observations / 74 return sessions.
-      G: October 9–23 · 11 observations / 10 return sessions.'
-    nature_label: Repaired daily-bar research; incremental updates preserve earlier
-      NAV and trades. Historical reconstruction does not establish a pre-market commitment.
-    leader_summary: 'Full-season leader CONTESTANT_B_eagle-5-1: NAV 1.1812, +18.12%.
-      Weekly A–F leader CONTESTANT_C_eagle-5-1: +2.99%.'
+    tag: Daily-bar Research Update
+    title: 'csirun300: through 2026-10-30'
+    window_label: 2026-07-03 ~ 2026-10-30 · 80 NAV observations · 79 return sessions
+    nature_label: Retrospective repair using preserved historical signals; daily-bar
+      execution research.
+    leader_summary: 'Full-season leader CONTESTANT_B_eagle-5-1 at NAV 1.1701 (+17.01%).
+      Reporting segment 2026-10-23 to 2026-10-30: CONTESTANT_B_meerkat-10 at +4.32%.'
   climate:
-    tag: This Week · October 19–23
-    status_badge: Updated
-    title: Five sessions, two comparison windows
-    summary: 'October 16 close → October 23 close: index -1.57%, Taotie -0.82%. 18/168
-      A–F paths gained; median -1.38%.'
+    tag: Reporting Window Review
+    status_badge: Released
+    title: 2026-10-23 to 2026-10-30
+    summary: '2026-10-23 ~ 2026-10-30: 88/168 full-season contestant paths positive.
+      All statistics use the repaired execution policy and 100,000 matched random
+      controls per spec.'
     bullets:
-    - 67/168 full-season paths have raw cumulative p<0.05; 27/168 have Bonferroni
-      p<0.05 within the original 840-item family. These are cumulative tests, not
-      weekly tests.
-    - 'G is A’s retrained branch. Robot G−A: -0.25 pp this week; +1.07 pp since October
-      9. All 28 animals appear in the article, over both shared windows; G has no
-      inherited p value.'
-    - 'Daily-bar research: verified corporate-action, opening direction-limit and
-      capacity coverage remains incomplete.'
-    decrypt_label: 'Current cutoff: October 23. Earlier dispatches keep their original
-      dates.'
+    - 72/168 full-season paths with raw cumulative p<0.05 in this pool; 36/168 with
+      Bonferroni p<0.05 within the complete 840-item family.
+    - Past dispatches are retrospectively recalculated; historical pre-market commitment
+      is not established.
+    - Daily-bar research lacks complete verified corporate actions and opening direction-limit
+      data.
+    decrypt_label: Current results through 2026-10-30; earlier dispatches retain their
+      cutoffs
   episodes:
   - id: ep08
     tab_label: '📜 Ep 01–08: The 41-Day King'
@@ -12619,6 +12617,15 @@ dispatches:
       </tbody>
 
       </table>'
+  - id: ep17
+    date: '2026-10-30'
+    file: chronicles/en/episode_17_weekly_review.md
+    tab_label: Episode 17
+    title: Episode 17 — Weekly review through 2026-10-30
+    summary: '2026-10-23 to 2026-10-30: 5 return sessions; CONTESTANT_B_meerkat-10
+      segment +4.32%. Cumulative leader CONTESTANT_B_eagle-5-1 at NAV 1.1701.'
+    badge: Recalculated
+    read_time: 8 min read
 execution_policy:
   profile: daily_bar_research
   greedy_allocation: false

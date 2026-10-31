@@ -1,9 +1,10 @@
 # Arena dispatch index
 
-Current results end at **2026-10-23**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
+Current results end at **2026-10-30**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
 
 ## csirun300 weekly episodes
 
+- [Episode 17 — Weekly review through 2026-10-30](episode_17_weekly_review.md)
 - [Episode 16 — A Split Week, a Second Branch Test](episode_16_weekly_review.md)
 - [Episode 15 — Weekly review through 2026-10-16](episode_15_weekly_review.md)
 - [Episode 14 — Historical weekly review (2026-10-09)](episode_14_the_two_day_return.md)
@@ -15,6 +16,10 @@ Current results end at **2026-10-23**. The original full-season comparison famil
 
 ## Other four pools: dated dispatches
 
+- [CSI300 — review through 2026-10-30](season_csi300_20261030.md)
+- [CSI500 — review through 2026-10-30](season_csi500_20261030.md)
+- [CSI800 — review through 2026-10-30](season_csi800_20261030.md)
+- [CSI1000 — review through 2026-10-30](season_csi1000_20261030.md)
 - [CSI 300 — Rabbit for the Week, Eagle Overall (2026-10-23)](season_csi300_20261023.md)
 - [CSI 500 — A Positive Index, a Negative Passive Portfolio (2026-10-23)](season_csi500_20261023.md)
 - [CSI 800 — A Delayed Winner, Two Different Clocks (2026-10-23)](season_csi800_20261023.md)
