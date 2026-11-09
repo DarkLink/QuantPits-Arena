@@ -232,7 +232,7 @@ window.AnimalsView = {
           <!-- Left: Animal Container Specifications / Sandbox Summary -->
           <div class="card" style="padding: 20px;">
             ${this.comparisonMode === 'single' ? `
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
                 <div>
                   <span class="badge badge-primary" style="margin-bottom: 6px;">${activeAnimal.category}</span>
                   <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0;">${activeAnimal.name}</h3>
@@ -253,7 +253,7 @@ window.AnimalsView = {
                 </div>
               </div>
             ` : `
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
                 <div>
                   <span class="badge badge-success" style="margin-bottom: 6px;">Uncapped Comparison Sandbox</span>
                   <h3 style="font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0;">Multi-Animal Sandbox</h3>

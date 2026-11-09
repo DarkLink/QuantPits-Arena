@@ -3,6 +3,7 @@
 import copy
 import gc
 import io
+import json
 import pickle
 from pathlib import Path
 
@@ -158,10 +159,14 @@ def verify_asof(generation, market, date):
     from arena.contestants.lifecycle import generation_root, candidate_registry, candidate_cache, write_json
     root=generation_root(generation)
     registry=candidate_registry(root)
+    entry_path=root/'entry.json'
+    target=json.loads(entry_path.read_text())['target_id'] if entry_path.exists() else None
     with candidate_cache(root,market).open('rb') as stream:
         cache=pickle.load(stream)
     checks=[]
     for manifest in registry.list_contestants():
+        if target and manifest.contestant_id != target:
+            continue
         if not manifest.observation_start or date<manifest.observation_start:
             continue
         expected=cache[manifest.contestant_id][date]

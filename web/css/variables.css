@@ -26,8 +26,8 @@
 
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
-  --text-muted: #475569;
+  --text-tertiary: #8b9ab0;
+  --text-muted: #8796ac;
   --text-inverse: #06080f;
 
   /* Semantic Brand & Accents (Exact QuantPits Palette) */
@@ -98,8 +98,8 @@
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-tertiary: #64748b;
-  --text-muted: #94a3b8;
+  --text-tertiary: #526379;
+  --text-muted: #5b6b80;
   --text-inverse: #f8fafc;
 
   --brand-cyan: #0369a1;

@@ -238,7 +238,17 @@ def observation_windows(nav, tested_paths, start, end, contexts):
     return rows
 
 
-def dispatch(data,start,end,title,language='en',append_october=False):
+def public_participant_contexts(root=None):
+    directory=Path(root)/'staging/manifests/public' if root is not None else REPO_ROOT/'manifests/public'
+    if not directory.exists():directory=REPO_ROOT/'manifests/public'
+    contexts={}
+    for manifest in directory.glob('*.yaml'):
+        context=yaml.safe_load(manifest.read_text()) or {}
+        contexts[context.get('contestant_id')]=context
+    return contexts
+
+
+def dispatch(data,start,end,title,language='en',append_october=False,contexts=None):
     sub,metrics,lookup=section_data(data,start,end)
     period=metrics.sort_values('period_pct',ascending=False); cumulative=metrics.sort_values('cumulative_pct',ascending=False)
     best,leader=period.iloc[0],cumulative.iloc[0]
@@ -296,10 +306,7 @@ def dispatch(data,start,end,title,language='en',append_october=False):
     if append_october:
         sub_oct,oct_metrics,_=section_data(data,'2026-09-30','2026-10-09')
         text+=('## 十月独立附录\n\n9月30日收盘至10月9日包含2个收益交易日；周一休市不补调仓。下表单独报告十月区间，未混入九月收益。\n\n' if zh else '## Separate October appendix\n\nSeptember 30 close to October 9 contains two return sessions. The holiday Monday produces no makeup rebalance. October is reported separately from September.\n\n')+table(oct_metrics.sort_values('period_pct',ascending=False).head(10)[top_columns])+'\n'
-    contexts={}
-    for manifest in (REPO_ROOT/'manifests/public').glob('*.yaml'):
-        context=yaml.safe_load(manifest.read_text()) or {}
-        contexts[context.get('contestant_id')]=context
+    if contexts is None:contexts=public_participant_contexts()
     observations=observation_windows(data['nav'],lookup.index,start,end,contexts)
     if observations:
         text+=('## 观察参与者：本期与入场以来的同窗比较\n\n以下路径不进入全季累计排名和 840 项检验。参照对象采用公开声明的来源参与者（如有）、相同动物和完全相同的收盘锚点；差值为观察对象收益减参照收益，单位为百分点。两个窗口分别按净值比率计算，不能当作累计差距本期的变化；没有继承的随机检验 p 值。全部动物完整列出，变体不是独立市场样本。继承的旧信号队列可使延迟动物暂时与来源参与者相同，不能据此识别重训的长期效果。\n\n' if zh else
@@ -363,6 +370,7 @@ def write_dispatch_index(directory, end_date, language='en'):
 
 def build_dispatches(root,datasets):
     staged=root/'staging'; summaries={}
+    contexts=public_participant_contexts(root)
     for sid,data in datasets.items():
         cfg=data['cfg']; entries=cfg.raw_dict.setdefault('dispatches',{}).setdefault('episodes',[])
         latest_end=data['dates'][-1]
@@ -398,7 +406,7 @@ def build_dispatches(root,datasets):
             title=(f'{cfg.title} — repaired baseline through {end}' if end=='2026-08-28' else f'{cfg.title} — review through {end}')
             if sid=='season_01' and re.fullmatch(r'ep\d+',entry['id']):
                 title=f"Episode {int(entry['id'][2:])} — Weekly review through {end}"
-            text,summary=dispatch(data,start,end,title,append_october='_m3' in file)
+            text,summary=dispatch(data,start,end,title,append_october='_m3' in file,contexts=contexts)
             target=staged/file;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text)
             web=staged/'web'/file;web.parent.mkdir(parents=True,exist_ok=True);web.write_text(text)
             # Preserve existing Chinese episode file names and create missing counterparts.
@@ -410,11 +418,11 @@ def build_dispatches(root,datasets):
                 matches=list((REPO_ROOT/'chronicles/zh').glob(Path(name).stem+'*.md'))
                 zh_name=matches[0].name if matches else name
             zh_title=f"第{int(entry['id'][2:])}集：周度观察（截止 {end}）" if sid=='season_01' and re.fullmatch(r'ep\d+',entry['id']) else title
-            zh,_=dispatch(data,start,end,zh_title,language='zh',append_october='_m3' in file)
+            zh,_=dispatch(data,start,end,zh_title,language='zh',append_october='_m3' in file,contexts=contexts)
             target=staged/'chronicles/zh'/zh_name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(zh)
             entry.update(title=title,summary=f"{start} to {end}: {summary['sessions']} return sessions; {summary['period_leader']} segment {summary['period_return_pct']:+.2f}%. Cumulative leader {summary['leader']} at NAV {summary['nav']:.4f}.",badge='Recalculated',read_time='8 min read')
         latest_start=data['dates'][-2] if len(data['dates'])>1 else cfg.anchor_date
-        _,latest=dispatch(data,latest_start,latest_end,sid)
+        _,latest=dispatch(data,latest_start,latest_end,sid,contexts=contexts)
         summaries[sid]=latest
         d=cfg.raw_dict.setdefault('dispatches',{})
         d['executive']={'tag':'Daily-bar Research Update','title':f'{cfg.title}: through {latest_end}',
@@ -485,7 +493,8 @@ def publish(root,sids,end_date,count):
         payload=json.loads(content.split(f'window.ARENA_SEASONS_DATA["{sid}"] = ',1)[1].rstrip().rstrip(';'))
         meta=payload['meta']
         index.append(dict(id=sid,title=data['cfg'].title,short_title=data['cfg'].raw_dict.get('short_title',data['cfg'].universe_code),
-            status=data['cfg'].status,badge_type='active',period='2026.07 - 2026.10',anchor_date=data['cfg'].anchor_date,
+            status=data['cfg'].status,badge_type='active',
+            period=f"{data['cfg'].anchor_date[:7].replace('-', '.')} - {end_date[:7].replace('-', '.')}",anchor_date=data['cfg'].anchor_date,
             end_date=end_date,trading_days=len(data['nav']),contestants_count=meta['total_contestants'],animals_count=28,
             description=data['cfg'].description,dispatches_banner=dict(title='Recalculated research dispatches',link='#dispatches',link_text='Read dispatches'),
             methodology=dict(framework_name='Daily-bar repair research',anchor_spec='Preserved historical weekly signals',

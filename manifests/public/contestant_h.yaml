@@ -1,0 +1,20 @@
+contestant_id: CONTESTANT_H
+display_name: CONTESTANT_H
+family: Anonymous
+observation_start: '2026-10-30'
+arena_eligible_from: '2026-10-30'
+statistics_eligible: false
+historical_role: Monthly retrained edition of CONTESTANT_G
+integrity_class: OBSERVATION
+notes: Monthly retraining branch. Retrained from CONTESTANT_G, inheriting its research
+  portfolio and delayed decision history at the 2026-10-30 close, with first simulated
+  execution on 2026-11-02. Own observation NAV starts at 1.0000 at that close; earlier
+  source performance is not inherited. This is a retrospective research replay, not
+  evidence of orders committed before execution. Monthly model revisions continue
+  this participant's own portfolio, fees and NAV; they do not clone the source again
+  or reset performance.
+retrained_from: CONTESTANT_G
+retraining_context:
+  information_cutoff: '2026-10-30'
+  state_anchor: '2026-10-30'
+  first_execution: '2026-11-02'

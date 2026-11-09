@@ -1321,6 +1321,13 @@ class ArenaDataAdapter {
 }
 
 // Global statistical formatting helpers
+// Rebased NAV ratios can differ by a few floating-point rounding steps.
+window.returnSpread = function(leftPct, rightPct) {
+  const difference=leftPct-rightPct;
+  const scale=Math.max(1,Math.abs(1+leftPct/100),Math.abs(1+rightPct/100));
+  return Math.abs(difference)<=400*Number.EPSILON*scale ? 0 : difference;
+};
+
 window.formatNumber = function(value, digits = 2, suffix = '') {
   return Number.isFinite(value) ? value.toFixed(digits) + suffix : 'N/A';
 };

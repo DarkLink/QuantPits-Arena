@@ -258,6 +258,21 @@
   padding: 1rem;
 }
 
+.heatmap-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.heatmap-scroll > .chart-container {
+  min-width: 1120px;
+}
+
+.heatmap-scroll:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 3px;
+}
+
 /* --------------------------------------------------------------------------
    4. Path Detail View
    -------------------------------------------------------------------------- */

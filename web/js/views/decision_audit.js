@@ -64,7 +64,7 @@ window.DecisionAuditView = {
     const activeFork = forks.find(f => (f.id === this.activePreset || f.fork_id === this.activePreset));
 
     // Calculate Head-to-Head delta on active animal
-    const deltaRetAB = profA.totalReturnPct - profB.totalReturnPct;
+    const deltaRetAB = window.returnSpread(profA.totalReturnPct, profB.totalReturnPct);
     const isABetter = deltaRetAB > 0;
     const isTieAB = deltaRetAB === 0;
 
@@ -77,7 +77,7 @@ window.DecisionAuditView = {
       try{
         const row=adapter.getComparisonWindow([this.slotA,this.slotB,this.slotC],animal.id,this.window.start,this.window.end);
         const [left,right,reference]=row.profiles;
-        const spread=left.totalReturnPct-right.totalReturnPct;
+        const spread=window.returnSpread(left.totalReturnPct,right.totalReturnPct);
         if(spread>0)winCountA++;else if(spread<0)winCountB++;
         animalComparisons.push({animalId:animal.id,animalName:animal.name||animal.id,
           category:animal.category||'Execution',retA:left.totalReturnPct,retB:right.totalReturnPct,
@@ -168,8 +168,8 @@ window.DecisionAuditView = {
               </div>
             </div>
             <div class="kpi-card" style="padding: 10px;">
-              <div class="kpi-title" data-tooltip-term="null_court">Null Court</div>
-              <div class="kpi-value" style="font-size: 13px; color: var(--accent-positive);">
+                <div class="kpi-title" data-tooltip-term="null_court">Null Court</div>
+                <div class="kpi-value" style="font-size: 13px; color: var(--text-secondary);">
                 ${profA.nullCourt}
               </div>
             </div>
@@ -204,8 +204,8 @@ window.DecisionAuditView = {
               </div>
             </div>
             <div class="kpi-card" style="padding: 10px;">
-              <div class="kpi-title" data-tooltip-term="null_court">Null Court</div>
-              <div class="kpi-value" style="font-size: 13px; color: var(--accent-positive);">
+                <div class="kpi-title" data-tooltip-term="null_court">Null Court</div>
+                <div class="kpi-value" style="font-size: 13px; color: var(--text-secondary);">
                 ${profB.nullCourt}
               </div>
             </div>

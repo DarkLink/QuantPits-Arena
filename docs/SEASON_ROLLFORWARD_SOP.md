@@ -28,7 +28,7 @@ python cli.py rollforward --end-date "$TARGET_DATE"
 在支持用户级 systemd scope 的 Linux 主机上，可在原生命令外使用资源限制。下面是单池推理示例，截止日沿用上面的授权值；根据主机余量调整上限，不能把它当作通用容量保证：
 
 ```bash
-systemd-run --user --scope \
+systemd-run --user --scope --collect --expand-environment=no \
   -p CPUQuota=1600% -p MemoryHigh=40G -p MemoryMax=40G \
   -p MemorySwapMax=0 -p TasksMax=512 \
   env CUDA_VISIBLE_DEVICES=-1 ARENA_QLIB_WORKERS=8 \
@@ -44,6 +44,8 @@ systemd-run --user --scope \
 先核对归档和暂存副本所需空间。已完成归档中的对照批次可在内容哈希一致且没有活跃写入时去重，只合并相同内容的存储，不删除路径或历史；不能把正在续算的文件当作可变硬链接共享。监控使用命令退出、每池完成标记和阶段日志，正常运行时减少模型侧轮询；原始模型日志留在私有区，不反复输出全文。
 
 原生运行目录克隆只对 `monkey/compact/batch_*.npz` 共享同文件系统上的存储。这些批次在续算时写入临时文件并原子替换，旧代次不会被原地改写；检查点、清单、报告及其他文件仍独立复制。不支持硬链接时退回普通复制，容量预检须考虑归档、暂存及发布就绪副本，不能只计算两份副本。该存储规则有独立隔离与发布恢复测试；不得将批次写入改成原地覆盖。
+
+`--expand-environment=no` 防止 systemd 提前展开内层循环变量；`--collect` 在任务结束后回收运行单元。按池输出简短完成信息，原始推理日志保存在评估代次的私有目录。每周验收后保留当前完整运行和一套上一发布完整快照；更早或重复的完整运行树仅在完成回执、发布事务与引用关系核对后精简为轻量证据。参与者分叉的源状态、冻结资产和被引用缓存继续保留，不恢复多份大体积历史副本。
 
 ## 文稿与发布终验
 

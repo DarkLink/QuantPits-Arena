@@ -18,6 +18,10 @@ window.ContestantDetailView = {
 
   renderRetrainingContext(contestant,meta) {
     const context=contestant.retraining_context||{};
+    const candidateId=contestant.id||contestant.contestant_id;
+    const comparisonLink=contestant.retrained_from
+      ? '#decision-audit/'+encodeURIComponent(`compare_${contestant.retrained_from}_${candidateId}`)
+      : '#decision-audit';
     return `<div class="card" style="border-left:4px solid var(--accent-warning)">
       <div class="card-header"><h3 class="card-title">Participant Background &amp; Retraining</h3>
         <span class="badge badge-warning">${contestant.retrained_from?'Retrained participant':'Observation participant'}</span></div>
@@ -32,7 +36,7 @@ window.ContestantDetailView = {
       </div>
       <p style="font-size:12px;color:var(--text-muted);line-height:1.6;margin-top:16px">The inherited portfolio includes holdings, cash and delayed decision history. Subsequent decisions and performance run independently.
         Pre-entry performance belongs to the source participant. Legacy metrics, full-season rank and random-control tests for this short observation window are N/A.</p>
-      <a class="btn btn-secondary" href="#decision-audit">Compare in a common window →</a>
+      <a class="btn btn-secondary" href="${comparisonLink}">Compare in a common window →</a>
     </div>`;
   },
 

@@ -224,7 +224,7 @@ const checks = {
   for(let i=first;i<dates.length;i++)assert(Math.abs(spread[i]-(left[i]/left[first]-right[i]/right[first])*100)<.011);
  },
  late_entry(data) {
-  const dates=data.nav_timeline.dates,start=dates.at(-3),cid='CONTESTANT_H';
+  const dates=data.nav_timeline.dates,start=dates.at(-3),cid='CONTESTANT_TEST';
   const participant={...data.contestants.find(c=>c.contestant_id==='CONTESTANT_G'),id:cid,contestant_id:cid,observation_start:start};
   const path={...data.paths.find(p=>p.path_id==='CONTESTANT_G_robot'),contestant_id:cid,path_id:cid+'_robot',observation_start:start,
    total_return_pct:-1,final_nav:.99,max_drawdown_pct:(1-.99/1.005)*100};

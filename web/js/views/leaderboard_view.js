@@ -129,8 +129,10 @@ window.LeaderboardView = {
               </select>
             </div>
           </div>
-          <p class="chart-color-caption">Cell colors encode the selected metric; they do not identify participants or animals.</p>
-          <div id="chart-leaderboard-matrix" class="chart-container" style="height: 520px;"></div>
+          <p class="chart-color-caption">Cell colors encode the selected metric; they do not identify participants or animals. On smaller screens, scroll the matrix horizontally to view all animals.</p>
+          <div class="heatmap-scroll" tabindex="0" role="region" aria-label="Participant by animal heatmap; scroll horizontally to view all animals">
+            <div id="chart-leaderboard-matrix" class="chart-container" style="height: 520px;"></div>
+          </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding:10px 16px; background:var(--bg-surface-elevated); border-radius:var(--radius-sm); font-size:0.8rem; border:1px solid var(--border-subtle); flex-wrap:wrap; gap:10px;">
             <span style="color:var(--text-muted); font-weight:600;">Full-season Benchmark References:</span>
             <div style="display:flex; gap:20px; flex-wrap:wrap;">

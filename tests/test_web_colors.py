@@ -68,7 +68,7 @@ for(const source of Object.values(window.ARENA_SEASONS_DATA))for(theme of ['dark
    echarts.init=init;
   },
   curves(){
-   for(const cid of ['CONTESTANT_A','CONTESTANT_G'])for(const metric of ['nav','drawdown','excess_csi300']){
+   for(const cid of participants)for(const metric of ['nav','drawdown','excess_csi300']){
     const paths=animals.map(id=>adapter.getPath(cid+'_'+id));
     charts.renderMultiAnimalCurves('profile',dates,paths,taotie,market,metric);
     benchmarkPaint(options.get('profile').series);
@@ -92,7 +92,7 @@ for(const source of Object.values(window.ARENA_SEASONS_DATA))for(theme of ['dark
      options.get('zoo').series.slice(0,subset.length).forEach((s,i)=>samePaint(s,colors.subject(subset[i].contestant_id)));
     }
    }
-   const mixed=['CONTESTANT_A','CONTESTANT_G'].flatMap(cid=>animals.slice(0,4).map(a=>adapter.getPath(cid+'_'+a)));
+   const mixed=participants.flatMap(cid=>animals.slice(0,4).map(a=>adapter.getPath(cid+'_'+a)));
    for(const metric of ['nav','drawdown','excess_csi300']){
     charts.renderCrossModelAnimalCurves('mixed',dates,mixed,taotie,market,metric);
     const lines=options.get('mixed').series;
@@ -150,7 +150,9 @@ for(const source of Object.values(window.ARENA_SEASONS_DATA))for(theme of ['dark
   comparison(){
    const view=window.DecisionAuditView;
    view.activePreset='custom';view.slotC='BENCHMARK_taotie';view.start=null;view.end=null;
-   for(const ids of [['CONTESTANT_G','CONTESTANT_A'],['CONTESTANT_A','CONTESTANT_G']]){
+   const pairs=adapter.getAllContestants().filter(c=>c.retrained_from).flatMap(c=>[
+     [c.id,c.retrained_from],[c.retrained_from,c.id]]);
+   for(const ids of pairs){
     [view.slotA,view.slotB]=ids;view.render('root');
     const option=options.get('chart-archaeology-trajectory');
     assert(option,'Comparison did not render');
@@ -162,7 +164,7 @@ for(const source of Object.values(window.ARENA_SEASONS_DATA))for(theme of ['dark
   palette(){
    const animalColors=animals.map(id=>colors.animal(id));
    assert.equal(new Set(animalColors).size,animals.length,'Distinct animals share a color');
-   const modelIds=[...participants,'CONTESTANT_H','CONTESTANT_AA'];
+   const modelIds=[...new Set([...participants,'CONTESTANT_H','CONTESTANT_AA'])];
    const modelColors=modelIds.map(id=>colors.subject(id));
    assert.equal(new Set(modelColors).size,modelIds.length,'Future branches collide with an existing participant');
    for(const participant of adapter.getAllContestants())for(const label of [participant.display_name,participant.anonymous_name].filter(Boolean))
@@ -178,6 +180,13 @@ for(const source of Object.values(window.ARENA_SEASONS_DATA))for(theme of ['dark
    const css=fs.readFileSync('web/css/variables.css','utf8').split('[data-theme="light"]')[theme==='light'?1:0];
    for(const [key,token]of Object.entries({market:'benchmark-market',taotie:'benchmark-taotie',ghost:'benchmark-ghost',monkey:'benchmark-monkey',spread:'chart-spread'}))
     assert.equal(references()[key],css.match(new RegExp('--'+token+':\\s*(#[a-f0-9]+)'))[1],'Canvas fallback disagrees with CSS swatches');
+   const text=charts.getThemeColors();
+   for(const [key,token]of Object.entries({textPrimary:'text-primary',textSecondary:'text-secondary',textMuted:'text-muted'}))
+    assert.equal(text[key],css.match(new RegExp('--'+token+':\\s*(#[a-f0-9]+)'))[1],'Chart text disagrees with shared theme tokens');
+   for(const token of ['text-primary','text-secondary','text-tertiary','text-muted']){
+    const color=css.match(new RegExp('--'+token+':\\s*(#[a-f0-9]+)'))[1];
+    assert(contrast(color,theme==='light'?'#f1f5f9':'#1e293b')>=4.5,'Supporting text is unreadable on a shared surface: '+token);
+   }
   }
  };
  checks[process.argv[1]]();

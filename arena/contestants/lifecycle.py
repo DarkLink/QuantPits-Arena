@@ -13,7 +13,7 @@ import pandas as pd
 import yaml
 
 from arena.config import REPO_ROOT, RUNS_DIR
-from arena.state import atomic_pickle, atomic_write, operation_lock
+from arena.state import atomic_pickle, atomic_write, clone_run_tree, operation_lock
 
 
 def fingerprint(path):
@@ -53,15 +53,18 @@ def check_assets(manifest, root=None):
             raise ValueError('Frozen inference input changed')
 
 
-def import_assets(workspace, contestant_id, cutoff):
+def import_assets(workspace, contestant_id, cutoff, records_file=None, datasets_file=None, dry_run=False):
     """Import model-only records and dataset definitions; never invoke training."""
     if not re.fullmatch(r'CONTESTANT_[A-Z]+', contestant_id):
         raise ValueError('An anonymous participant identifier is required')
     pd.Timestamp(cutoff)
     workspace = Path(workspace).resolve()
+    if bool(records_file) != bool(datasets_file):
+        raise ValueError('Explicit training records and effective datasets must be supplied together')
     records = []
     datasets = []
-    for path in sorted(workspace.rglob('*.json')):
+    paths = [Path(records_file), Path(datasets_file)] if records_file else sorted(workspace.rglob('*.json'))
+    for path in paths:
         if path.stat().st_size > 2_000_000:
             continue
         try:
@@ -82,17 +85,30 @@ def import_assets(workspace, contestant_id, cutoff):
         raise ValueError('A unique training record and effective dataset definition are required')
     record_path, selected = records[0]
     config_path, configs = datasets[0]
+    if records_file:
+        if record_path.resolve() != Path(records_file).resolve() or not record_path.resolve().is_relative_to(workspace):
+            raise ValueError('Explicit training records are outside the selected workspace')
+        binding = json.loads(config_path.read_text())
+        if (binding.get('information_cutoff') != cutoff
+                or binding.get('source_records_sha256') != fingerprint(record_path)
+                or set(configs) != set(selected)):
+            raise ValueError('Effective datasets are not bound to the selected training records')
+        for relative, expected in binding.get('source_files', {}).items():
+            source = (workspace / relative).resolve()
+            if not source.is_relative_to(workspace) or not source.is_file() or fingerprint(source) != expected:
+                raise ValueError('Effective dataset source changed')
     from scripts.audit_privacy import RE_PROD_STATE_KEYS
     planned = []
     for number, (key, record) in enumerate(selected.items(), 1):
-        candidates = [v for k, v in configs.items() if k in key or k in record.get('model_name', '')]
+        candidates = ([configs[key]] if records_file else
+                      [v for k, v in configs.items() if k in key or k in record.get('model_name', '')])
         if len(candidates) != 1:
             raise ValueError('Effective member configuration is ambiguous')
         dataset = copy.deepcopy(candidates[0])
         if RE_PROD_STATE_KEYS.search(json.dumps(dataset)):
             raise ValueError('Dataset definition failed the content preflight')
         artifact = (workspace / record['artifact_path']).resolve()
-        weight = artifact / 'model.pkl'
+        weight = (artifact / 'model.pkl').resolve()
         if not weight.is_relative_to(workspace) or not weight.is_file():
             raise ValueError('Training weight is missing or outside the selected workspace')
         with weight.open('rb') as stream:
@@ -105,26 +121,23 @@ def import_assets(workspace, contestant_id, cutoff):
         planned.append((number, weight, dataset, record))
     destination = REPO_ROOT / 'artifacts/models' / contestant_id.lower() / cutoff.replace('-', '')
     config_destination = REPO_ROOT / 'artifacts/configs' / contestant_id.lower() / cutoff.replace('-', '')
-    members, hashes, provenance = [], {}, []
+    members, hashes, provenance, writes = [], {}, [], []
     for number, source, dataset, record in planned:
         weight = destination / f'member_{number}.pkl'
         config = config_destination / f'member_{number}.yaml'
         if weight.exists() and fingerprint(weight) != fingerprint(source):
             raise ValueError('An immutable destination already contains a different asset')
-        weight.parent.mkdir(parents=True, exist_ok=True)
-        if not weight.exists():
-            shutil.copy2(source, weight)
         content = yaml.safe_dump({'task': {'dataset': dataset}}, sort_keys=False).encode()
         if config.exists() and config.read_bytes() != content:
             raise ValueError('An immutable dataset configuration changed')
-        atomic_write(config, content)
         relative_weight = str(weight.relative_to(REPO_ROOT))
         relative_config = str(config.relative_to(REPO_ROOT))
-        hashes[relative_weight] = fingerprint(weight)
-        hashes[relative_config] = fingerprint(config)
+        hashes[relative_weight] = fingerprint(source)
+        hashes[relative_config] = hashlib.sha256(content).hexdigest()
         members.append(dict(name=f'member_{number}', artifact_path=relative_weight, workflow_yaml=relative_config))
         provenance.append(dict(member=f'member_{number}', source=str(source),
                                source_record=record, sha256=fingerprint(source)))
+        writes.append((source, weight, config, content))
     private = REPO_ROOT / 'manifests/private'
     manifest = dict(contestant_id=contestant_id, display_name=contestant_id, family='Anonymous',
         artifact_date=cutoff, train_cutoff=cutoff, historical_role='Research participant',
@@ -135,6 +148,14 @@ def import_assets(workspace, contestant_id, cutoff):
     path = private / f'{contestant_id.lower()}.yaml'
     if path.exists() and yaml.safe_load(path.read_text()) != manifest:
         raise ValueError('Private participant definition already exists with different inputs')
+    if dry_run:
+        print(f'[import-preflight] {contestant_id}: {len(members)} assets and effective datasets verified; no writes', flush=True)
+        return path
+    for source, weight, config, content in writes:
+        weight.parent.mkdir(parents=True, exist_ok=True)
+        if not weight.exists():
+            shutil.copy2(source, weight)
+        atomic_write(config, content)
     atomic_write(path, yaml.safe_dump(manifest, sort_keys=False).encode())
     write_json(private / f'{contestant_id.lower()}_provenance.json', dict(
         source_workspace=str(workspace), source_records_sha256=fingerprint(record_path),
@@ -166,6 +187,32 @@ def clone_participant(state, source_id, target_id, asof):
                               stale_mark_count=len(checkpoint.stale_marks))
     result['signal_history'][target_id] = copy.deepcopy(state['signal_history'][source_id])
     return result, baselines
+
+
+def public_entry_manifest(target, source_alias, spec):
+    result = dict(contestant_id=target.contestant_id, display_name=target.contestant_id,
+        family='Anonymous', observation_start=target.observation_start,
+        arena_eligible_from=target.arena_eligible_from, statistics_eligible=False,
+        historical_role='Observation participant', integrity_class='OBSERVATION',
+        notes='Performance is reported only from the stated observation anchor.')
+    if spec.get('public_retraining'):
+        if not re.fullmatch(r'CONTESTANT_[A-Z]+', source_alias):
+            raise ValueError('Public retraining context requires an anonymous source')
+        result.update(retrained_from=source_alias,
+            historical_role=f'Retrained edition of {source_alias}',
+            retraining_context=dict(information_cutoff=target.train_cutoff,
+                state_anchor=spec['state_asof'], first_execution=spec['first_trade_date']))
+        result['notes'] = (
+            f'Retrained from {source_alias}, inheriting its research portfolio and delayed decision history '
+            f'at the {spec["state_asof"]} close, with first simulated execution on {spec["first_trade_date"]}. '
+            'Own observation NAV starts at 1.0000 at that close; earlier source performance is not inherited. '
+            'This is a retrospective research replay, not evidence of orders committed before execution.')
+        if spec.get('update_cadence') == 'monthly':
+            result['historical_role'] = f'Monthly retrained edition of {source_alias}'
+            result['notes'] = 'Monthly retraining branch. ' + result['notes']
+            result['notes'] += (' Monthly model revisions continue this participant\'s own portfolio, '
+                                'fees and NAV; they do not clone the source again or reset performance.')
+    return result
 
 
 def prepare_entry(spec_path, prepare=False):
@@ -246,16 +293,12 @@ def prepare_entry(spec_path, prepare=False):
         mapping['mappings'].append(dict(private_id=target.contestant_id, anonymous_id=target.contestant_id,
                                          private_file=target_file.name, public_file=target_file.name))
         atomic_write(private / 'alias_map.yaml', yaml.safe_dump(mapping, sort_keys=False).encode())
-        public_manifest = dict(contestant_id=target.contestant_id, display_name=target.contestant_id,
-            family='Anonymous', observation_start=target.observation_start,
-            arena_eligible_from=target.arena_eligible_from, statistics_eligible=False,
-            historical_role='Observation participant', integrity_class='OBSERVATION',
-            notes='Performance is reported only from the stated observation anchor.')
+        public_manifest = public_entry_manifest(target, source_registry.get_anonymous_id(source.contestant_id), spec)
         atomic_write(public / target_file.name, yaml.safe_dump(public_manifest, sort_keys=False).encode())
         for sid, (state, baselines, market) in states.items():
             source_run = RUNS_DIR / f'{sid}_run'
             staged = root / 'staging/runs' / source_run.name
-            shutil.copytree(source_run, staged)
+            clone_run_tree(source_run, staged)
             atomic_pickle(staged / 'checkpoints/latest_state.pkl', state)
             entries = staged / 'private/participant_entries.json'
             previous = json.loads(entries.read_text()) if entries.exists() else {}

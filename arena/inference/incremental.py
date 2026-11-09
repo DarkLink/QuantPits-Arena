@@ -119,8 +119,21 @@ def extend_predictions(market: str, end_date: str, output_file=None, registry=No
             missing = missing_by_id[contestant.contestant_id]
             if getattr(contestant, 'observation_start', None) and missing:
                 from arena.inference.registered import infer_registered
-                inferred[contestant.contestant_id] = infer_registered(
-                    contestant, market, min(missing), end_date)
+                # An append may straddle a monthly activation. Route each missing
+                # interval to its dated assets while installing the cache once.
+                activations=getattr(contestant,'adapter_config',{}).get('versions',[])
+                groups=[]
+                for date in sorted(missing):
+                    route=max((v['effective_decision'] for v in activations
+                               if v['effective_decision']<=date),default=None)
+                    if not groups or groups[-1][0]!=route:
+                        groups.append((route,[date]))
+                    else:
+                        groups[-1][1].append(date)
+                fresh={}
+                for _,dates in groups:
+                    fresh.update(infer_registered(contestant,market,dates[0],dates[-1]))
+                inferred[contestant.contestant_id]=fresh
         merged = {key: dict(days) for key, days in existing.items()}
         for contestant in contestants:
             cid = contestant.contestant_id

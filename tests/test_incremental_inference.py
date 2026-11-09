@@ -124,6 +124,36 @@ def test_missing_assets_fail_before_inference(cache_setup, monkeypatch):
     assert path.read_bytes() == baseline_bytes
 
 
+@pytest.mark.parametrize('new_version_fails',[False,True])
+def test_monthly_activation_splits_inference_and_commits_all_or_nothing(cache_setup,monkeypatch,new_version_fails):
+    from arena.inference import registered
+    path,dates,_=cache_setup
+    contestant=incremental.ContestantRegistry().list_contestants()[0]
+    contestant.observation_start=dates[0]
+    contestant.adapter_config={'versions':[{'effective_decision':dates[2],'manifest':'private/revision.yaml'}]}
+    original=path.read_bytes()
+    calls=[]
+    def infer(subject,market,start,end):
+        calls.append((start,end))
+        if start==dates[2] and new_version_fails:
+            raise RuntimeError('synthetic unavailable revision')
+        value=.8 if start==dates[2] else .6
+        return {date:pd.Series([value],index=['STOCK_01']) for date in dates if start<=date<=end}
+    monkeypatch.setattr(registered,'infer_registered',infer)
+    if new_version_fails:
+        with pytest.raises(RuntimeError,match='unavailable revision'):
+            incremental.extend_predictions('csirun300',dates[-1])
+        assert path.read_bytes()==original
+    else:
+        incremental.extend_predictions('csirun300',dates[-1])
+        with path.open('rb') as stream:updated=pickle.load(stream)
+        previous=pickle.loads(original)
+        pd.testing.assert_series_equal(updated['candidate_1'][dates[0]],previous['candidate_1'][dates[0]])
+        assert updated['candidate_1'][dates[1]].iloc[0]==.6
+        assert updated['candidate_1'][dates[2]].iloc[0]==.8
+    assert calls==[(dates[1],dates[1]),(dates[2],dates[2])]
+
+
 def test_nontrading_cutoff_rejected(cache_setup, monkeypatch):
     path, _, _ = cache_setup
     calls = install_inference(monkeypatch, {})

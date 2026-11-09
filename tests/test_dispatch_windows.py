@@ -30,3 +30,23 @@ def test_identical_entry_and_reporting_windows_are_not_duplicated():
     rows=observation_windows(nav,{'CONTESTANT_A_robot'},'2026-10-09','2026-10-16',{})
     assert len(rows)==1
     assert rows[0]['reference_path']=='CONTESTANT_A_robot'
+
+
+def test_first_admission_report_uses_staged_parent_before_publication(tmp_path,monkeypatch):
+    import yaml
+    from arena.reports import refresh_release
+    live=tmp_path/'live';public=live/'manifests/public';public.mkdir(parents=True)
+    (public/'participant.yaml').write_text(yaml.safe_dump(dict(
+        contestant_id='CONTESTANT_H',retrained_from='CONTESTANT_A')))
+    candidate=tmp_path/'candidate';staged=candidate/'staging/manifests/public';staged.mkdir(parents=True)
+    (staged/'participant.yaml').write_text(yaml.safe_dump(dict(
+        contestant_id='CONTESTANT_H',retrained_from='CONTESTANT_G')))
+    monkeypatch.setattr(refresh_release,'REPO_ROOT',live)
+    contexts=refresh_release.public_participant_contexts(candidate)
+    nav=pd.DataFrame({'CONTESTANT_A_robot':[1,1.1],
+        'CONTESTANT_G_robot':[1,1.2],'CONTESTANT_H_robot':[1,1.15]},
+        index=['2026-10-30','2026-11-06'])
+    rows=observation_windows(nav,{'CONTESTANT_A_robot'},'2026-10-30','2026-11-06',contexts)
+    h=next(row for row in rows if row['path']=='CONTESTANT_H_robot')
+    assert h['reference_path']=='CONTESTANT_G_robot'
+    assert h['difference_pp']==pytest.approx(-5)

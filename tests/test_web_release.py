@@ -21,6 +21,7 @@ if(JSON.stringify(window.ARENA_SEASONS_INDEX.map(s=>s.id))!==JSON.stringify(expe
 if(JSON.stringify(Object.keys(window.ARENA_SEASONS_DATA))!==JSON.stringify(expected))throw Error('bundle order differs');
 if(JSON.stringify(window.ARENA_SEASONS_INDEX.map(s=>s.short_title))!==JSON.stringify(['csirun300','CSI300','CSI500','CSI800','CSI1000']))throw Error('season labels differ');
 if(window.ARENA_SEASONS_INDEX.some(s=>s.status!=='ACTIVE'))throw Error('retired or inactive season visible');
+if(window.ARENA_SEASONS_INDEX.some(s=>s.period!==`${s.anchor_date.slice(0,7).replace('-','.')} - ${s.end_date.slice(0,7).replace('-','.')}`))throw Error('season display period is stale');
 if(window.ArenaApp.normalizeSeasonId('season_02')!==null||window.ArenaApp.normalizeSeasonId('csirun300')!=='season_01')throw Error('season aliases differ');
 window.ArenaApp.initSeasonSelector();
 const dropdownIds=[...node('season-dropdown').innerHTML.matchAll(/data-season-id="([^"]+)"/g)].map(m=>m[1]);
@@ -88,14 +89,14 @@ function verifyZoo(data){
   check(data.paths.filter(p=>p.contestant_id!=='BENCHMARK'&&p.animal_id===animal));
  }
  view.comparisonMode='multi';view.selectedAnimalIds=animals;
- for(const focus of ['all','CONTESTANT_A','CONTESTANT_G']){
+ const observerIds=[...new Set(observers.map(p=>p.contestant_id))];
+ for(const focus of ['all','CONTESTANT_A',...observerIds]){
   view.activeFocusModel=focus;
   check(data.paths.filter(p=>p.contestant_id!=='BENCHMARK'&&(focus==='all'||p.contestant_id===focus)));
  }
  const formatPValue=window.formatPValue,formatPercentile=window.formatPercentile;
  window.formatPValue=undefined;window.formatPercentile=undefined;
- view.activeFocusModel='CONTESTANT_G';
- check(observers);
+ for(const id of observerIds){view.activeFocusModel=id;check(observers.filter(p=>p.contestant_id===id));}
  window.formatPValue=formatPValue;window.formatPercentile=formatPercentile;
  if(JSON.stringify(data.paths)!==original)throw Error('Zoo mutated published statistics');
  if(JSON.stringify(data.nav_timeline)!==originalTimeline)throw Error('Zoo mutated published history');
@@ -154,15 +155,22 @@ for(const [sid,data] of Object.entries(window.ARENA_SEASONS_DATA)){
   const retrained=data.contestants.find(c=>c.contestant_id==='CONTESTANT_G');
   if(retrained.retrained_from!=='CONTESTANT_A'||retrained.retraining_context.information_cutoff!=='2026-10-09'||retrained.retraining_context.first_execution!=='2026-10-12')throw Error('public retraining introduction is missing');
   if(observers.some(p=>p.empirical_p_value!==null||p.is_statistically_significant!==null||p.full_season_eligible!==false||p.test_status!=='observation'))throw Error('observer has cumulative inference');
-  const observer=observers.find(p=>p.animal_id==='robot');
-  window.PathDetailView.render('root',observer.path_id);
-  window.ContestantDetailView.render('root',observer.contestant_id);
-  if(!node('root').innerHTML.includes('Participant Background')||!node('root').innerHTML.includes('Five Behavioral')||node('root').innerHTML.includes('Failed to load'))throw Error('shared contestant layout differs');
-  if(!node('root').innerHTML.includes('Retrained from CONTESTANT_A')||node('root').innerHTML.includes('Burial Annualized Return'))throw Error('retraining introduction or unavailable legacy metrics differ');
-  for(const metric of ['nav','drawdown','excess_csi300']){
-   window.ArenaCharts.renderMultiAnimalCurves('root',dates,observers,window.arenaAdapter.getBenchmarkTaotieCurve(),window.arenaAdapter.getBenchmarkCsi300Curve(),metric);
-   if(lastChart.xAxis.data[0]!==observer.observation_start||lastChart.series.some(s=>s.data.length!==lastChart.xAxis.data.length||s.data.some(v=>!Number.isFinite(v))||s.data[0]!== (metric==='nav'?1:0)))throw Error('observation profile benchmark window differs');
+  for(const subject of data.contestants.filter(c=>c.observation_start)){
+   const own=observers.filter(p=>p.contestant_id===subject.contestant_id),robot=own.find(p=>p.animal_id==='robot');
+   window.PathDetailView.render('root',robot.path_id);
+   window.ContestantDetailView.render('root',subject.contestant_id);
+   if(!node('root').innerHTML.includes('Participant Background')||!node('root').innerHTML.includes('Five Behavioral')||node('root').innerHTML.includes('Failed to load'))throw Error('shared contestant layout differs');
+   if(!node('root').innerHTML.includes('Retrained from '+subject.retrained_from)||node('root').innerHTML.includes('Burial Annualized Return'))throw Error('retraining introduction or unavailable legacy metrics differ');
+   for(const metric of ['nav','drawdown','excess_csi300']){
+    window.ArenaCharts.renderMultiAnimalCurves('root',dates,own,window.arenaAdapter.getBenchmarkTaotieCurve(),window.arenaAdapter.getBenchmarkCsi300Curve(),metric);
+    if(lastChart.xAxis.data[0]!==subject.observation_start||lastChart.series.some(s=>s.data.length!==lastChart.xAxis.data.length||s.data.some(v=>!Number.isFinite(v))||s.data[0]!== (metric==='nav'?1:0)))throw Error('observation profile benchmark window differs');
+   }
+   if(subject.retrained_from){
+    const pair=window.arenaAdapter.getComparisonWindow([subject.contestant_id,subject.retrained_from],'robot');
+    if(pair.start!==subject.observation_start||pair.profiles.some(p=>p.curve[0]!==1))throw Error('later branch inherited an earlier comparison anchor');
+   }
   }
+  const observer=observers.find(p=>p.animal_id==='robot');
   window.DecisionAuditView.start=null;window.DecisionAuditView.end=null;
   window.DecisionAuditView.activePreset=null;window.DecisionAuditView.slotC='';
   window.DecisionAuditView.render('root');

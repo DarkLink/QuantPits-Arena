@@ -721,6 +721,9 @@ def main():
     p_import.add_argument('--workspace', required=True)
     p_import.add_argument('--contestant', required=True)
     p_import.add_argument('--cutoff', required=True)
+    p_import.add_argument('--records', default=None, help='显式绑定的训练来源 JSON')
+    p_import.add_argument('--datasets', default=None, help='绑定来源摘要的生效数据集 JSON')
+    p_import.add_argument('--dry-run', action='store_true', help='核验全部资产与目标，不写入文件')
     p_entry = subparsers.add_parser('contestant-fork', help='核验或准备参与者的快照接入')
     p_entry.add_argument('--spec', required=True)
     entry_mode = p_entry.add_mutually_exclusive_group()
@@ -786,7 +789,8 @@ def main():
         cmd_infer_update(args)
     elif args.subcommand == 'contestant-import':
         from arena.contestants.lifecycle import import_assets
-        import_assets(args.workspace, args.contestant, args.cutoff)
+        import_assets(args.workspace, args.contestant, args.cutoff,
+                      records_file=args.records, datasets_file=args.datasets, dry_run=args.dry_run)
     elif args.subcommand == 'contestant-fork':
         from arena.contestants.lifecycle import prepare_entry
         prepare_entry(args.spec, prepare=args.prepare)

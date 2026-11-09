@@ -9,7 +9,7 @@ from arena.config import REPO_ROOT
 @pytest.mark.parametrize('entry', [
     'benchmark_switches', 'deferred_paths', 'deferred_profiles', 'deferred_routes',
     'dispatch_race', 'dispatch_participants', 'resizing', 'season_selection', 'focused_pool_change', 'routing_inputs', 'summary_counts', 'participation_counts', 'filter_reset', 'comparison_tie', 'matrix_filters',
-    'zoo_route_state', 'comparison_route_state',
+    'zoo_route_state', 'comparison_route_state', 'profile_comparison_links',
 ])
 def test_interaction_runtime(entry):
     program = r'''
@@ -46,6 +46,26 @@ const seasons=Object.keys(window.ARENA_SEASONS_DATA);
 function pool(id){window.arenaAdapter=new window.ArenaDataAdapter(structuredClone(window.ARENA_SEASONS_DATA[id]));return window.arenaAdapter;}
 function option(id){return instances.get(node(id))?.option;}
 const checks={
+ profile_comparison_links(){
+  for(const sid of seasons){
+   const adapter=pool(sid);
+   for(const subject of adapter.getAllContestants().filter(c=>c.retrained_from)){
+    const cid=subject.id||subject.contestant_id;
+    window.ContestantDetailView.render('root',cid);flush();
+    const href=node('root').innerHTML.match(/href="([^"]+)">Compare in a common window/)[1];
+    location('https://arena.invalid/?season='+sid+href);
+    window.ArenaApp.handleRouting();flush();
+    const view=window.DecisionAuditView;
+    assert.equal(view.slotA,cid,'Profile link opened another participant');
+    assert.equal(view.slotB,subject.retrained_from,'Profile link did not select its source');
+    assert.equal(view.window.start,subject.observation_start,'Profile link used another comparison anchor');
+    const html=node('view-decision-audit').innerHTML;
+    const cards=[...html.matchAll(/<div class="kpi-title" data-tooltip-term="null_court">Null Court<\/div>\s*<div class="kpi-value" style="([^"]+)">\s*([^<]+)/g)];
+    assert.equal(cards.length,2);
+    assert(cards.every(c=>c[2].trim().startsWith('N/A')&&c[1].includes('var(--text-secondary)')),'Unavailable tests should have neutral styling');
+   }
+  }
+ },
  zoo_route_state(){
   for(const sid of seasons){
    const adapter=pool(sid),view=window.AnimalsView;
@@ -234,29 +254,31 @@ const checks={
  participation_counts(){
   for(const sid of seasons){
    const adapter=pool(sid),baseline=adapter.getGlobalKPIs(),data=adapter.raw;
-   assert.equal(baseline.totalPaths,196,'The participant total omitted observation branches or counted benchmark paths');
-   assert.equal(baseline.fullSeasonPaths,168);assert.equal(baseline.observationPaths,28);
-   assert.equal(baseline.referencePaths,2);assert.equal(baseline.contestantCount,7);assert.equal(baseline.testedPaths,168);
+   const count=data.contestants.length,total=count*28,observations=total-168,cid='CONTESTANT_TEST';
+   assert.equal(baseline.totalPaths,total,'The participant total omitted observation branches or counted benchmark paths');
+   assert.equal(baseline.fullSeasonPaths,168);assert.equal(baseline.observationPaths,observations);
+   assert.equal(baseline.referencePaths,2);assert.equal(baseline.contestantCount,count);assert.equal(baseline.testedPaths,168);
    window.OverviewView.render('root');
-   assert(node('root').innerHTML.includes('data-path-count="196"'));
-   assert(node('root').innerHTML.includes('168 full-season + 28 observation'));
-   const child={...data.contestants.find(c=>c.id==='CONTESTANT_G'),id:'CONTESTANT_H',contestant_id:'CONTESTANT_H',observation_start:'2026-11-01',retrained_from:'CONTESTANT_G'};
+   assert(node('root').innerHTML.includes(`data-path-count="${total}"`));
+   assert(node('root').innerHTML.includes(`168 full-season + ${observations} observation`));
+   const child={...data.contestants.find(c=>c.id==='CONTESTANT_G'),id:cid,contestant_id:cid,observation_start:'2999-01-01',retrained_from:'CONTESTANT_G'};
    data.contestants.push(child);
-   const rows=data.paths.filter(p=>p.contestant_id==='CONTESTANT_G').map(p=>({...p,contestant_id:'CONTESTANT_H',path_id:p.path_id.replace('CONTESTANT_G','CONTESTANT_H'),observation_start:child.observation_start}));
+   const rows=data.paths.filter(p=>p.contestant_id==='CONTESTANT_G').map(p=>({...p,contestant_id:cid,path_id:p.path_id.replace('CONTESTANT_G',cid),observation_start:child.observation_start}));
    data.paths.push(...rows);
-   assert.equal(adapter.getGlobalKPIs().totalPaths,196,'A future participant was counted before admission');
-   child.observation_start='2026-10-14';rows.forEach(p=>p.observation_start=child.observation_start);
+   assert.equal(adapter.getGlobalKPIs().totalPaths,total,'A future participant was counted before admission');
+   child.observation_start=data.meta.cutoff;rows.forEach(p=>p.observation_start=child.observation_start);
    const expanded=adapter.getGlobalKPIs();
-   assert.equal(expanded.totalPaths,224);assert.equal(expanded.observationPaths,56);assert.equal(expanded.contestantCount,8);
+   assert.equal(expanded.totalPaths,total+28);assert.equal(expanded.observationPaths,observations+28);assert.equal(expanded.contestantCount,count+1);
    assert.equal(expanded.fullSeasonPaths,168);assert.equal(expanded.testedPaths,168);
    for(const key of ['topReturn','medianReturn','bestSharpe','statSignificantCount','statSignificantPct'])assert.equal(expanded[key],baseline[key],'A new branch changed full-season statistics');
-   window.OverviewView.render('root');assert(node('root').innerHTML.includes('data-path-count="224"'));
-   for(const [parent,id] of [['C','I'],['D','J'],['E','K'],['F','L']]){
+   window.OverviewView.render('root');assert(node('root').innerHTML.includes(`data-path-count="${total+28}"`));
+   for(const parent of ['C','D','E','F']){
+    const id='TEST'+parent;
     data.contestants.push({...child,id:'CONTESTANT_'+id,contestant_id:'CONTESTANT_'+id,retrained_from:'CONTESTANT_'+parent});
-    data.paths.push(...rows.map(p=>({...p,contestant_id:'CONTESTANT_'+id,path_id:p.path_id.replace('CONTESTANT_H','CONTESTANT_'+id)})));
+    data.paths.push(...rows.map(p=>({...p,contestant_id:'CONTESTANT_'+id,path_id:p.path_id.replace(cid,'CONTESTANT_'+id)})));
    }
-   const families=adapter.getGlobalKPIs();assert.equal(families.totalPaths,336);assert.equal(families.contestantCount,12);assert.equal(families.testedPaths,168);
-   assert.equal(families.fullSeasonPaths,168);assert.equal(families.observationPaths,168);
+   const families=adapter.getGlobalKPIs();assert.equal(families.totalPaths,total+140);assert.equal(families.contestantCount,count+5);assert.equal(families.testedPaths,168);
+   assert.equal(families.fullSeasonPaths,168);assert.equal(families.observationPaths,observations+140);
    const onlyObserved=structuredClone(data);onlyObserved.paths=onlyObserved.paths.filter(p=>p.contestant_id==='CONTESTANT_G'||p.contestant_id==='BENCHMARK');
    window.arenaAdapter=new window.ArenaDataAdapter(onlyObserved);const observed=window.arenaAdapter.getGlobalKPIs();
    assert.equal(observed.totalPaths,28);assert.equal(observed.fullSeasonPaths,0);assert.equal(observed.topReturn,null);assert.equal(observed.statSignificantPct,'N/A');
@@ -272,11 +294,18 @@ const checks={
   assert(node('global-filters-container').innerHTML.includes('value="across pools"'));
  },
  comparison_tie(){
-  pool(seasons[0]);
+  const adapter=pool(seasons[0]);
   Object.assign(window.DecisionAuditView,{activePreset:'custom',slotA:'CONTESTANT_A',slotB:'CONTESTANT_A',slotC:'',start:null,end:null});
   window.DecisionAuditView.render('root');flush();
   assert(node('root').innerHTML.includes('Equal return'));
   assert(!node('root').innerHTML.includes('Slot A Outperformed'));
+  const original=adapter.getComparisonWindow.bind(adapter);
+  for(const [noise,tie] of [[2e-14,true],[1e-8,false]]){
+   adapter.getComparisonWindow=(...args)=>{const value=original(...args);value.profiles[0].totalReturnPct+=noise;return value;};
+   window.DecisionAuditView.render('root');flush();
+   assert.equal(node('root').innerHTML.includes('Equal return'),tie,'Rebasing roundoff changed the comparison verdict');
+   assert.equal(node('root').innerHTML.includes('Slot A Outperformed'),!tie,'A real return difference was discarded');
+  }
  },
  matrix_filters(){
   pool(seasons[0]);window.LeaderboardView.render('root');

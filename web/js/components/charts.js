@@ -89,9 +89,9 @@ window.ArenaCharts = {
     return {
       isDark,
       bg: "transparent",
-      textPrimary: isDark ? "#f8fafc" : "#0f172a",
-      textSecondary: isDark ? "#94a3b8" : "#475569",
-      textMuted: "#64748b",
+      textPrimary: window.ArenaColors.token('--text-primary', '#f8fafc', '#0f172a'),
+      textSecondary: window.ArenaColors.token('--text-secondary', '#94a3b8', '#475569'),
+      textMuted: window.ArenaColors.token('--text-muted', '#8796ac', '#5b6b80'),
       gridLine: isDark ? "rgba(255, 255, 255, 0.07)" : "rgba(0, 0, 0, 0.08)",
       tooltipBg: isDark ? "rgba(15, 23, 42, 0.92)" : "rgba(255, 255, 255, 0.95)",
       tooltipBorder: isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.15)",
@@ -1875,7 +1875,7 @@ window.ArenaCharts = {
     const len = dates.length;
     const spreadM1M2 = [];
     for (let i = 0; i < len; i++) {
-      spreadM1M2.push((m1.curve[i] - m2.curve[i]) * 100);
+      spreadM1M2.push(window.returnSpread((m1.curve[i]-1)*100, (m2.curve[i]-1)*100));
     }
 
     const series = [
@@ -1954,7 +1954,10 @@ window.ArenaCharts = {
         axisPointer: { type: "cross", lineStyle: { color: tc.gridLine } }
       },
       legend: {
+        type: "scroll",
         top: 0,
+        pageTextStyle: { color: tc.textSecondary },
+        pageIconColor: tc.textSecondary,
         textStyle: { color: tc.textSecondary, fontSize: 11 }
       },
       axisPointer: { link: [{ xAxisIndex: "all" }] },
