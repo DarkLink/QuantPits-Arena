@@ -279,6 +279,54 @@ def refresh(args):
             publish(root,sids,args.end_date,args.monkey_count)
 
 
+def continuation_market(root, sid, end):
+    """Verify frozen provenance before preparing an explicit vintage continuation."""
+    import re
+    from arena.data.market import MarketDataProvider
+    from arena.data.vintage import continue_market_vintage
+    metadata=json.loads((RUNS_DIR/f'{sid}_run/public/evaluation_manifest.json').read_text())
+    evaluation_id=metadata['evaluation_id']
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',evaluation_id):
+        raise ValueError('Invalid published market provenance')
+    source_root=REPO_ROOT/'artifacts/evaluations'/evaluation_id
+    relative=f'inputs/{sid}_market.pkl'
+    source=source_root/relative
+    provenance=json.loads((source_root/'inputs/manifest.json').read_text())
+    if provenance['cutoff']!=metadata['cutoff']:
+        raise ValueError('Published frozen market cutoff differs')
+    expected=provenance['files'][relative]
+    if digest(source)!=expected:
+        raise ValueError('Published frozen market digest changed')
+    with source.open('rb') as stream: previous=pickle.load(stream)
+    cfg=SeasonManager.get_season_config(sid)
+    current=MarketDataProvider(use_real_qlib=True)
+    current.load_qlib_data(sorted({key[0] for key in previous._cache}),cfg.anchor_date,end)
+    signature=hashlib.sha256()
+    for key,row in sorted(current._cache.items()):
+        signature.update(json.dumps([key,row,bool(current._tradable_cache.get(key))],
+                                    sort_keys=True,separators=(',',':')).encode())
+    current_digest=signature.hexdigest()
+    market,record=continue_market_vintage(previous,current,metadata['cutoff'])
+    market.preflight('daily_bar_research',end)
+    record.update(source_evaluation=evaluation_id,source_sha256=expected,
+                  current_snapshot_sha256=current_digest,requested_cutoff=end)
+    directory=root/'private/market_vintage';directory.mkdir(parents=True,exist_ok=True)
+    receipt=directory/f'{sid}.json'
+    candidate=directory/f'{sid}.pkl'
+    if receipt.exists():
+        prior=json.loads(receipt.read_text())
+        candidate_digest=prior.pop('candidate_sha256',None)
+        if prior!=record or not candidate.exists() or digest(candidate)!=candidate_digest:
+            raise ValueError('Continuation market inputs changed; use a new generation')
+        with candidate.open('rb') as stream: market=pickle.load(stream)
+    else:
+        atomic_pickle(candidate,market)
+        record['candidate_sha256']=digest(candidate)
+        save_json(receipt,record)
+    print(f'[market-vintage] {sid}: published quotes retained; source drift validated',flush=True)
+    return market
+
+
 def advance(args):
     """Advance all active pools in staging; publish dates only after full coverage."""
     import argparse
@@ -299,6 +347,8 @@ def advance(args):
         raise ValueError('Mock data cannot replace the public active generation; use isolated run --mock')
     from arena.contestants.lifecycle import generation_root, candidate_registry, candidate_cache, verify_entry_source
     generation=getattr(args,'generation',None)
+    if generation and getattr(args,'preserve_market_vintage',False):
+        raise ValueError('Market vintage continuation is only available for routine rollforward')
     root=generation_root(generation) if generation else REPO_ROOT/'artifacts/evaluations'/f"advance_{end.replace('-','')}"
     with operation_lock(REPO_ROOT/'artifacts/evaluations/refresh.lock'):
         from arena.reports.refresh_release import recover_pending_publications
@@ -334,10 +384,11 @@ def advance(args):
             if not staged.exists():clone_run_tree(source,staged)
             registry=candidate_registry(root)
             auth_store=candidate_cache(root,SeasonManager.get_season_config(sid).universe_code) if generation else None
+            market=continuation_market(root,sid,end) if getattr(args,'preserve_market_vintage',False) else None
             cmd_step(argparse.Namespace(season=sid,run_id=None,output=str(root/'staging/runs'),
                 anchor_date=SeasonManager.get_season_config(sid).anchor_date,end_date=end,
                 initial_cash=500000.,mock=False,monkeys=True,monkey_count=args.monkey_count,contestants=None,
-                registry=registry,auth_store_path=auth_store))
+                registry=registry,auth_store_path=auth_store,market_provider=market))
         files={}
         inputs=root/'inputs';inputs.mkdir(exist_ok=True)
         for sid in sids:
@@ -345,8 +396,12 @@ def advance(args):
             run_dir=root/'staging/runs'/f'{sid}_run'
             with (run_dir/'checkpoints/latest_state.pkl').open('rb') as stream: state=pickle.load(stream)
             signals=state['signal_history']
+            market=None
+            if getattr(args,'preserve_market_vintage',False):
+                with (root/'private/market_vintage'/f'{sid}.pkl').open('rb') as stream: market=pickle.load(stream)
             runner=WeeklyCycleRunner(anchor_date=cfg.anchor_date,end_date=end,initial_cash=cfg.initial_cash,
-                season_id=sid,frozen_signals=signals,run_dir=run_dir,registry=candidate_registry(root))
+                season_id=sid,frozen_signals=signals,run_dir=run_dir,registry=candidate_registry(root),
+                market_provider=market)
             runner.load_checkpoint(state)
             runner._setup_market_provider(runner.registry.list_contestants(),None,None)
             runner.market_provider.snapshot_frozen=True
@@ -360,9 +415,12 @@ def advance(args):
             metadata=json.loads(metadata_path.read_text())
             metadata.update(evaluation_id=root.name,cutoff=end,source_signature=runner.source_signature,
                             signal_source='preserved_prefix_plus_native_incremental_signals')
+            if getattr(args,'preserve_market_vintage',False):
+                metadata['market_vintage']='published_history_plus_new_sessions'
             save_json(metadata_path,metadata)
         save_json(inputs/'manifest.json',dict(cutoff=end,seasons=sids,files=files,
-            historical_signal_source='preserved_prefix_plus_native_incremental_signals',market_vintage='current_market_snapshot'))
+            historical_signal_source='preserved_prefix_plus_native_incremental_signals',
+            market_vintage='published_history_plus_new_sessions' if getattr(args,'preserve_market_vintage',False) else 'current_market_snapshot'))
         family_corrections(root,sids)
         from arena.reports.refresh_release import publish
         publish(root,sids,end,args.monkey_count)

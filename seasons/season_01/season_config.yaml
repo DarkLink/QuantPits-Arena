@@ -7,7 +7,7 @@ description: 'Live-aligned csirun300 subset of CSI 300: 246 stocks; 7 anonymous 
 calendar:
   anchor_date: '2026-07-03'
   first_trade_date: '2026-07-06'
-  end_date: '2026-11-06'
+  end_date: '2026-11-13'
   cycle_freq: weekly
 execution:
   initial_cash: 500000.0
@@ -52,27 +52,27 @@ benchmarks:
 dispatches:
   executive:
     tag: Daily-bar Research Update
-    title: 'csirun300: through 2026-11-06'
-    window_label: 2026-07-03 ~ 2026-11-06 · 85 NAV observations · 84 return sessions
+    title: 'csirun300: through 2026-11-13'
+    window_label: 2026-07-03 ~ 2026-11-13 · 90 NAV observations · 89 return sessions
     nature_label: Retrospective repair using preserved historical signals; daily-bar
       execution research.
-    leader_summary: 'Full-season leader CONTESTANT_B_eagle-5-1 at NAV 1.1701 (+17.01%).
-      Reporting segment 2026-10-30 to 2026-11-06: CONTESTANT_A_meerkat-90 at +5.49%.'
+    leader_summary: 'Full-season leader CONTESTANT_B_eagle-5-1 at NAV 1.1791 (+17.91%).
+      Reporting segment 2026-11-06 to 2026-11-13: CONTESTANT_D_eagle-5-1 at +4.22%.'
   climate:
     tag: Reporting Window Review
     status_badge: Released
-    title: 2026-10-30 to 2026-11-06
-    summary: '2026-10-30 ~ 2026-11-06: 142/168 full-season contestant paths positive.
+    title: 2026-11-06 to 2026-11-13
+    summary: '2026-11-06 ~ 2026-11-13: 48/168 full-season contestant paths positive.
       All statistics use the repaired execution policy and 100,000 matched random
       controls per spec.'
     bullets:
-    - 67/168 full-season paths with raw cumulative p<0.05 in this pool; 26/168 with
+    - 72/168 full-season paths with raw cumulative p<0.05 in this pool; 37/168 with
       Bonferroni p<0.05 within the complete 840-item family.
     - Past dispatches are retrospectively recalculated; historical pre-market commitment
       is not established.
     - Daily-bar research lacks complete verified corporate actions and opening direction-limit
       data.
-    decrypt_label: Current results through 2026-11-06; earlier dispatches retain their
+    decrypt_label: Current results through 2026-11-13; earlier dispatches retain their
       cutoffs
   episodes:
   - id: ep08
@@ -15262,6 +15262,7294 @@ dispatches:
       segment +5.49%. Cumulative leader CONTESTANT_B_eagle-5-1 at NAV 1.1701.'
     badge: Recalculated
     read_time: 8 min read
+    content_html: '<h1>Episode 18 — Weekly review through 2026-11-06</h1>
+
+      <p>This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed
+      history uses preserved weekly raw signals; subsequent increments retain earlier
+      NAV and trades. Reporting anchor: 2026-10-30; cutoff: 2026-11-06. Period returns
+      are NAV ratios; differences in returns are percentage points. A historical replay
+      or completed report does not establish a pre-market commitment.</p>
+
+      <h2>⚡ TL;DR</h2>
+
+      <ul>
+
+      <li>2026-10-30 → 2026-11-06: 5 return sessions, 6 NAV observations including
+      the reporting anchor; 1 scheduled rebalance.</li>
+
+      <li>Period leader CONTESTANT_A_meerkat-90: +5.4885%; end NAV 0.877640.</li>
+
+      <li>Cumulative leader CONTESTANT_B_eagle-5-1: +17.0052%; end NAV 1.170052.</li>
+
+      <li>142/168 full-season contestant paths gained during this segment; median
+      path return +1.4044%.</li>
+
+      <li>Market index segment return +1.7258%; end normalized NAV 0.837286.</li>
+
+      <li>Taotie +1.1181% for the segment, end NAV 1.011126; Ghost scenario +2.3480%,
+      NAV 0.954241.</li>
+
+      <li>Cumulative leader raw p=0.00416996, Bonferroni p=1; N=100,000 per matched
+      random spec.</li>
+
+      <li>At this cutoff: 67/168 full-season paths with raw p&lt;0.05 and 26/168 with
+      Bonferroni p&lt;0.05 in this pool, within the visible 840-item family.</li>
+
+      </ul>
+
+      <h2>Period and cumulative standings</h2>
+
+      <p>Top ten for the reporting segment:</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>period_pct</th>
+
+      <th>cumulative_pct</th>
+
+      <th>nav</th>
+
+      <th>period_mdd_pct</th>
+
+      <th>raw_p</th>
+
+      <th>bonferroni_p</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_A_meerkat-90</td>
+
+      <td>5.4885</td>
+
+      <td>-12.2360</td>
+
+      <td>0.8776</td>
+
+      <td>1.4111</td>
+
+      <td>0.98256</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C_meerkat-90</td>
+
+      <td>5.4177</td>
+
+      <td>-11.9820</td>
+
+      <td>0.8802</td>
+
+      <td>1.2141</td>
+
+      <td>0.97967</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_E_eagle-5-1</td>
+
+      <td>5.3617</td>
+
+      <td>4.2682</td>
+
+      <td>1.0427</td>
+
+      <td>0.8243</td>
+
+      <td>0.113839</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_A_koala</td>
+
+      <td>5.0337</td>
+
+      <td>-21.3547</td>
+
+      <td>0.7865</td>
+
+      <td>1.4461</td>
+
+      <td>0.99999</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_koala</td>
+
+      <td>5.0130</td>
+
+      <td>-25.6326</td>
+
+      <td>0.7437</td>
+
+      <td>1.6346</td>
+
+      <td>1</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_meerkat-70</td>
+
+      <td>4.8817</td>
+
+      <td>-3.6997</td>
+
+      <td>0.9630</td>
+
+      <td>1.3827</td>
+
+      <td>0.430306</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C_meerkat-60</td>
+
+      <td>4.7752</td>
+
+      <td>-2.1744</td>
+
+      <td>0.9783</td>
+
+      <td>1.2884</td>
+
+      <td>0.280627</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C_meerkat-80</td>
+
+      <td>4.7449</td>
+
+      <td>-15.8655</td>
+
+      <td>0.8413</td>
+
+      <td>0.8873</td>
+
+      <td>0.99897</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_meerkat-80</td>
+
+      <td>4.4705</td>
+
+      <td>-8.9932</td>
+
+      <td>0.9101</td>
+
+      <td>1.4476</td>
+
+      <td>0.895551</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C_meerkat-70</td>
+
+      <td>4.3030</td>
+
+      <td>-11.5698</td>
+
+      <td>0.8843</td>
+
+      <td>1.1177</td>
+
+      <td>0.97351</td>
+
+      <td>1</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <p>Top ten cumulatively through this cutoff:</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>period_pct</th>
+
+      <th>cumulative_pct</th>
+
+      <th>nav</th>
+
+      <th>period_mdd_pct</th>
+
+      <th>raw_p</th>
+
+      <th>bonferroni_p</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-5-1</td>
+
+      <td>-0.0031</td>
+
+      <td>17.0052</td>
+
+      <td>1.1701</td>
+
+      <td>1.3279</td>
+
+      <td>0.00416996</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_rabbit-1</td>
+
+      <td>-0.8214</td>
+
+      <td>14.8237</td>
+
+      <td>1.1482</td>
+
+      <td>2.6498</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-11-2</td>
+
+      <td>0.6379</td>
+
+      <td>13.5984</td>
+
+      <td>1.1360</td>
+
+      <td>0.6190</td>
+
+      <td>0.000369996</td>
+
+      <td>0.310797</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_robot</td>
+
+      <td>-0.0656</td>
+
+      <td>13.1551</td>
+
+      <td>1.1316</td>
+
+      <td>0.7119</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_eagle-11-2</td>
+
+      <td>0.7433</td>
+
+      <td>13.0363</td>
+
+      <td>1.1304</td>
+
+      <td>1.0801</td>
+
+      <td>0.000519995</td>
+
+      <td>0.436796</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-44-6</td>
+
+      <td>-0.8397</td>
+
+      <td>12.9349</td>
+
+      <td>1.1293</td>
+
+      <td>0.9604</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_rabbit-2</td>
+
+      <td>-0.7075</td>
+
+      <td>12.9033</td>
+
+      <td>1.1290</td>
+
+      <td>3.6991</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_rabbit-1</td>
+
+      <td>-0.6689</td>
+
+      <td>12.8974</td>
+
+      <td>1.1290</td>
+
+      <td>2.8233</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_meerkat-20</td>
+
+      <td>2.2257</td>
+
+      <td>12.8671</td>
+
+      <td>1.1287</td>
+
+      <td>0.1002</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_meerkat-20</td>
+
+      <td>0.4706</td>
+
+      <td>12.7504</td>
+
+      <td>1.1275</td>
+
+      <td>0.4072</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <p>Bottom five for the segment:</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>period_pct</th>
+
+      <th>cumulative_pct</th>
+
+      <th>nav</th>
+
+      <th>period_mdd_pct</th>
+
+      <th>raw_p</th>
+
+      <th>bonferroni_p</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_D_snail-3</td>
+
+      <td>-1.4841</td>
+
+      <td>-6.8848</td>
+
+      <td>0.9312</td>
+
+      <td>1.9245</td>
+
+      <td>0.752552</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_sloth-3</td>
+
+      <td>-1.4879</td>
+
+      <td>-5.5417</td>
+
+      <td>0.9446</td>
+
+      <td>1.9299</td>
+
+      <td>0.625004</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C_eagle-5-1</td>
+
+      <td>-2.2501</td>
+
+      <td>8.6907</td>
+
+      <td>1.0869</td>
+
+      <td>5.1814</td>
+
+      <td>0.0430096</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_A_eagle-11-2</td>
+
+      <td>-4.2276</td>
+
+      <td>-6.3894</td>
+
+      <td>0.9361</td>
+
+      <td>6.0991</td>
+
+      <td>0.581104</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_A_eagle-5-1</td>
+
+      <td>-10.0136</td>
+
+      <td>-20.0778</td>
+
+      <td>0.7992</td>
+
+      <td>10.1107</td>
+
+      <td>0.95525</td>
+
+      <td>1</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h2>Six full-season contestants: A–F</h2>
+
+      <p>Each row includes all 28 animals; no selection of winning combinations. Later
+      entrants are reported separately below.</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>contestant</th>
+
+      <th>mean_pct</th>
+
+      <th>median_pct</th>
+
+      <th>positive</th>
+
+      <th>best_pct</th>
+
+      <th>worst_pct</th>
+
+      <th>mean_mdd_pct</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_A</td>
+
+      <td>0.9488</td>
+
+      <td>1.0237</td>
+
+      <td>22</td>
+
+      <td>5.4885</td>
+
+      <td>-10.0136</td>
+
+      <td>1.8114</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B</td>
+
+      <td>1.1232</td>
+
+      <td>0.5460</td>
+
+      <td>20</td>
+
+      <td>4.8817</td>
+
+      <td>-0.8397</td>
+
+      <td>1.0366</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C</td>
+
+      <td>1.4012</td>
+
+      <td>0.8879</td>
+
+      <td>21</td>
+
+      <td>5.4177</td>
+
+      <td>-2.2501</td>
+
+      <td>1.0671</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D</td>
+
+      <td>1.2019</td>
+
+      <td>0.6402</td>
+
+      <td>24</td>
+
+      <td>5.0130</td>
+
+      <td>-1.4879</td>
+
+      <td>1.0136</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_E</td>
+
+      <td>2.3352</td>
+
+      <td>2.1787</td>
+
+      <td>28</td>
+
+      <td>5.3617</td>
+
+      <td>0.5582</td>
+
+      <td>0.9092</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_F</td>
+
+      <td>2.0265</td>
+
+      <td>1.9619</td>
+
+      <td>27</td>
+
+      <td>4.0413</td>
+
+      <td>-0.1616</td>
+
+      <td>0.7580</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h2>All animal policies</h2>
+
+      <p>Each row summarizes segment returns across the six full-season contestants;
+      the range describes contestant-policy interaction.</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>animal</th>
+
+      <th>mean_pct</th>
+
+      <th>median_pct</th>
+
+      <th>best_pct</th>
+
+      <th>worst_pct</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>eagle-11-2</td>
+
+      <td>0.4673</td>
+
+      <td>1.1372</td>
+
+      <td>2.4938</td>
+
+      <td>-4.2276</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-44-6</td>
+
+      <td>0.4120</td>
+
+      <td>0.3894</td>
+
+      <td>2.1186</td>
+
+      <td>-0.8397</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-5-1</td>
+
+      <td>-0.5550</td>
+
+      <td>0.2817</td>
+
+      <td>5.3617</td>
+
+      <td>-10.0136</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-66-9</td>
+
+      <td>1.0497</td>
+
+      <td>0.8893</td>
+
+      <td>1.9069</td>
+
+      <td>0.5342</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-88-12</td>
+
+      <td>1.3396</td>
+
+      <td>1.0241</td>
+
+      <td>2.2387</td>
+
+      <td>0.7912</td>
+
+      </tr>
+
+      <tr>
+
+      <td>koala</td>
+
+      <td>4.1144</td>
+
+      <td>3.9498</td>
+
+      <td>5.0337</td>
+
+      <td>3.1640</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-10</td>
+
+      <td>0.8259</td>
+
+      <td>0.7083</td>
+
+      <td>2.1438</td>
+
+      <td>-0.7339</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-20</td>
+
+      <td>1.0480</td>
+
+      <td>0.3582</td>
+
+      <td>3.7547</td>
+
+      <td>-0.2471</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-30</td>
+
+      <td>0.8261</td>
+
+      <td>0.6548</td>
+
+      <td>1.7708</td>
+
+      <td>0.2914</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-40</td>
+
+      <td>2.5973</td>
+
+      <td>2.5483</td>
+
+      <td>3.2624</td>
+
+      <td>1.9841</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-50</td>
+
+      <td>3.3638</td>
+
+      <td>3.3921</td>
+
+      <td>3.9015</td>
+
+      <td>2.6236</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-60</td>
+
+      <td>3.2675</td>
+
+      <td>2.9622</td>
+
+      <td>4.7752</td>
+
+      <td>2.7448</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-70</td>
+
+      <td>3.3379</td>
+
+      <td>3.5972</td>
+
+      <td>4.8817</td>
+
+      <td>1.7010</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-80</td>
+
+      <td>3.8007</td>
+
+      <td>4.0633</td>
+
+      <td>4.7449</td>
+
+      <td>2.0168</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-90</td>
+
+      <td>3.8404</td>
+
+      <td>3.6072</td>
+
+      <td>5.4885</td>
+
+      <td>1.7003</td>
+
+      </tr>
+
+      <tr>
+
+      <td>rabbit-1</td>
+
+      <td>0.6318</td>
+
+      <td>0.4012</td>
+
+      <td>2.4380</td>
+
+      <td>-0.8214</td>
+
+      </tr>
+
+      <tr>
+
+      <td>rabbit-2</td>
+
+      <td>0.6172</td>
+
+      <td>0.5059</td>
+
+      <td>2.3947</td>
+
+      <td>-0.7075</td>
+
+      </tr>
+
+      <tr>
+
+      <td>robot</td>
+
+      <td>0.1072</td>
+
+      <td>0.3022</td>
+
+      <td>0.8636</td>
+
+      <td>-1.2673</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-1</td>
+
+      <td>1.1179</td>
+
+      <td>1.0053</td>
+
+      <td>2.6660</td>
+
+      <td>0.0970</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-2</td>
+
+      <td>1.2631</td>
+
+      <td>0.7485</td>
+
+      <td>3.0102</td>
+
+      <td>-0.1321</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-3</td>
+
+      <td>0.6780</td>
+
+      <td>1.2485</td>
+
+      <td>2.0509</td>
+
+      <td>-1.4879</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-4</td>
+
+      <td>0.9467</td>
+
+      <td>0.8405</td>
+
+      <td>2.3655</td>
+
+      <td>-0.1741</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-1</td>
+
+      <td>1.0969</td>
+
+      <td>0.9897</td>
+
+      <td>2.6512</td>
+
+      <td>0.1246</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-2</td>
+
+      <td>1.2325</td>
+
+      <td>0.7867</td>
+
+      <td>3.0492</td>
+
+      <td>-0.5095</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-3</td>
+
+      <td>0.7017</td>
+
+      <td>1.2752</td>
+
+      <td>2.0571</td>
+
+      <td>-1.4841</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-4</td>
+
+      <td>0.9486</td>
+
+      <td>0.8174</td>
+
+      <td>2.4330</td>
+
+      <td>-0.1190</td>
+
+      </tr>
+
+      <tr>
+
+      <td>turtle</td>
+
+      <td>1.0125</td>
+
+      <td>0.8465</td>
+
+      <td>2.4177</td>
+
+      <td>-0.2505</td>
+
+      </tr>
+
+      <tr>
+
+      <td>whale-shark</td>
+
+      <td>2.0816</td>
+
+      <td>1.9936</td>
+
+      <td>2.7247</td>
+
+      <td>1.6320</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h2>Mechanisms and interpretation</h2>
+
+      <p>The TopK=5/DropN=1 segment spread across contestants is 15.3753 percentage
+      points. A winning concentrated path does not establish a universal concentration
+      advantage. Rabbit DropN changes weekly replacement capacity, not trading frequency.
+      Sloth delay and cold-start cash, and Snail warm-start stale signals, jointly
+      alter exposure and path dependence; these are whole-strategy comparisons, not
+      an identified prediction half-life. Percentile Meerkats and inverted Koala should
+      be read against the full contestant distribution above.</p>
+
+      <p>Contestant averages describe consistency across animals; the best row describes
+      realized performance in this window. Pool membership, fees, lots, cash exposure
+      and signal cross-sections all contribute to differences across environments.
+      The results do not identify a single macro cause or disclose contestant architecture.</p>
+
+      <h2>Random-control and execution contract</h2>
+
+      <p>Matching uses TopK/DropN only: ten random specifications and one deterministic
+      passive reference. Delay, warm/cold starts, inversion and percentile selection
+      do not introduce extra species. The p values above test cumulative returns from
+      inception, not segment returns. The upper tail includes ties: p=(k+1)/(N+1).
+      At N=100,000, minimum p is 9.9999e-06, never zero. Bonferroni/Holm/BH/BY are
+      stored separately. The 840-item raw threshold is 5.952381e-05, with strict inequality;
+      at the formal count, up to four exceedances can pass Bonferroni. The same monkeys
+      retain cash and positions across weeks; actual daily NAV and pointwise quantiles
+      are saved, while weekly settlements define reporting segments. Earlier cutoffs
+      and repeated daily or weekly reviews are descriptive monitoring. Correction
+      does not cover all historical windows jointly or hidden prior research selection.
+      Monte Carlo intervals measure simulation tail uncertainty and add no market
+      history.</p>
+
+      <p>Execution requires finite positive same-day quotes; missing-price sells retain
+      the position. Valuation may carry the last valid close with stale-mark counts.
+      Pool membership is separate from affordability. Decision-close intent is frozen
+      before Monday execution. Taotie uses a 1.0 standard-account capital ratio and
+      the same allocation policy. Ghost is a capital-granularity scenario, not a costless
+      equal-weight index. Turnover is gross buys plus gross sells divided by starting
+      assets.</p>
+
+      <p>This remains daily-bar research: full-day volume is a retrospective tradability
+      proxy. Complete verified corporate-action, opening direction-limit and capacity
+      data are unavailable. Factor changes are not guessed into dividend payments,
+      and adjusted prices are not mixed with unchanged nominal shares to claim a total-return
+      repair. Strict execution fails its preflight without required coverage.</p>
+
+      <h2>Observation participants: reporting and since-entry comparisons</h2>
+
+      <p>These paths are excluded from full-season standings and the 840-item tests.
+      The declared source participant is used as the reference when available, with
+      the same animal and identical close anchors. Differences are observation returns
+      minus reference returns in percentage points. Each window uses its own NAV ratio;
+      the segment return difference is not the change in a cumulative gap. No inherited
+      random-control p value is assigned. All animals remain visible, and variants
+      are not independent market samples. Inherited signal queues can leave delayed
+      animals temporarily equal to their source; this does not identify long-term
+      retraining benefits.</p>
+
+      <p>CONTESTANT_G is a retrained branch of CONTESTANT_A.</p>
+
+      <p>CONTESTANT_H is a retrained branch of CONTESTANT_G.</p>
+
+      <h3>Reporting segment</h3>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>anchor</th>
+
+      <th>cutoff</th>
+
+      <th>return_sessions</th>
+
+      <th>return_pct</th>
+
+      <th>mdd_pct</th>
+
+      <th>reference_path</th>
+
+      <th>reference_return_pct</th>
+
+      <th>reference_mdd_pct</th>
+
+      <th>difference_pp</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.2416</td>
+
+      <td>2.0124</td>
+
+      <td>CONTESTANT_A_robot</td>
+
+      <td>-1.2673</td>
+
+      <td>2.7583</td>
+
+      <td>1.5090</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.4195</td>
+
+      <td>0.8979</td>
+
+      <td>CONTESTANT_A_sloth-1</td>
+
+      <td>0.9756</td>
+
+      <td>2.2654</td>
+
+      <td>-0.5561</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.1105</td>
+
+      <td>0.6348</td>
+
+      <td>CONTESTANT_A_sloth-2</td>
+
+      <td>0.8867</td>
+
+      <td>1.5940</td>
+
+      <td>0.2238</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.8117</td>
+
+      <td>0.5648</td>
+
+      <td>CONTESTANT_A_sloth-3</td>
+
+      <td>1.4995</td>
+
+      <td>0.3538</td>
+
+      <td>0.3121</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.3655</td>
+
+      <td>0.3327</td>
+
+      <td>CONTESTANT_A_sloth-4</td>
+
+      <td>2.3655</td>
+
+      <td>0.3327</td>
+
+      <td>-0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.3717</td>
+
+      <td>0.9065</td>
+
+      <td>CONTESTANT_A_snail-1</td>
+
+      <td>0.9886</td>
+
+      <td>2.2109</td>
+
+      <td>-0.6169</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.0832</td>
+
+      <td>0.6402</td>
+
+      <td>CONTESTANT_A_snail-2</td>
+
+      <td>0.9704</td>
+
+      <td>1.4421</td>
+
+      <td>0.1128</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.8853</td>
+
+      <td>0.5683</td>
+
+      <td>CONTESTANT_A_snail-3</td>
+
+      <td>1.5658</td>
+
+      <td>0.3546</td>
+
+      <td>0.3196</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.4330</td>
+
+      <td>0.2803</td>
+
+      <td>CONTESTANT_A_snail-4</td>
+
+      <td>2.4330</td>
+
+      <td>0.2803</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-0.8525</td>
+
+      <td>4.1871</td>
+
+      <td>CONTESTANT_A_rabbit-1</td>
+
+      <td>0.2442</td>
+
+      <td>3.9885</td>
+
+      <td>-1.0967</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-0.2688</td>
+
+      <td>3.9576</td>
+
+      <td>CONTESTANT_A_rabbit-2</td>
+
+      <td>-0.1663</td>
+
+      <td>4.2743</td>
+
+      <td>-0.1025</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.9470</td>
+
+      <td>2.4327</td>
+
+      <td>CONTESTANT_A_turtle</td>
+
+      <td>-0.2505</td>
+
+      <td>3.1333</td>
+
+      <td>1.1975</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>4.9506</td>
+
+      <td>1.3764</td>
+
+      <td>CONTESTANT_A_koala</td>
+
+      <td>5.0337</td>
+
+      <td>1.4461</td>
+
+      <td>-0.0831</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.9657</td>
+
+      <td>0.9505</td>
+
+      <td>CONTESTANT_A_meerkat-10</td>
+
+      <td>0.0560</td>
+
+      <td>1.4253</td>
+
+      <td>0.9097</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.2970</td>
+
+      <td>0.3930</td>
+
+      <td>CONTESTANT_A_meerkat-20</td>
+
+      <td>0.2459</td>
+
+      <td>1.0281</td>
+
+      <td>1.0511</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.3914</td>
+
+      <td>0.0000</td>
+
+      <td>CONTESTANT_A_meerkat-30</td>
+
+      <td>0.5230</td>
+
+      <td>0.3959</td>
+
+      <td>1.8684</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.2023</td>
+
+      <td>0.0602</td>
+
+      <td>CONTESTANT_A_meerkat-40</td>
+
+      <td>1.9841</td>
+
+      <td>0.0999</td>
+
+      <td>0.2182</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>3.2233</td>
+
+      <td>0.6661</td>
+
+      <td>CONTESTANT_A_meerkat-50</td>
+
+      <td>2.6236</td>
+
+      <td>0.3984</td>
+
+      <td>0.5997</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.5287</td>
+
+      <td>0.8865</td>
+
+      <td>CONTESTANT_A_meerkat-60</td>
+
+      <td>3.0346</td>
+
+      <td>0.4496</td>
+
+      <td>-1.5059</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>4.2313</td>
+
+      <td>1.2532</td>
+
+      <td>CONTESTANT_A_meerkat-70</td>
+
+      <td>4.2234</td>
+
+      <td>0.8519</td>
+
+      <td>0.0079</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>4.7931</td>
+
+      <td>0.9630</td>
+
+      <td>CONTESTANT_A_meerkat-80</td>
+
+      <td>4.2928</td>
+
+      <td>0.9385</td>
+
+      <td>0.5004</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>4.5886</td>
+
+      <td>1.1026</td>
+
+      <td>CONTESTANT_A_meerkat-90</td>
+
+      <td>5.4885</td>
+
+      <td>1.4111</td>
+
+      <td>-0.8999</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.1428</td>
+
+      <td>2.3883</td>
+
+      <td>CONTESTANT_A_eagle-5-1</td>
+
+      <td>-10.0136</td>
+
+      <td>10.1107</td>
+
+      <td>11.1563</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-2.3885</td>
+
+      <td>4.8893</td>
+
+      <td>CONTESTANT_A_eagle-11-2</td>
+
+      <td>-4.2276</td>
+
+      <td>6.0991</td>
+
+      <td>1.8391</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-0.0272</td>
+
+      <td>1.0138</td>
+
+      <td>CONTESTANT_A_eagle-44-6</td>
+
+      <td>-0.8047</td>
+
+      <td>1.5313</td>
+
+      <td>0.7776</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.6750</td>
+
+      <td>0.5820</td>
+
+      <td>CONTESTANT_A_eagle-66-9</td>
+
+      <td>1.0588</td>
+
+      <td>0.6933</td>
+
+      <td>0.6163</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.4073</td>
+
+      <td>0.3882</td>
+
+      <td>CONTESTANT_A_eagle-88-12</td>
+
+      <td>1.1563</td>
+
+      <td>0.5703</td>
+
+      <td>0.2510</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.9198</td>
+
+      <td>0.1334</td>
+
+      <td>CONTESTANT_A_whale-shark</td>
+
+      <td>1.6477</td>
+
+      <td>0.2809</td>
+
+      <td>0.2721</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_robot</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-0.4629</td>
+
+      <td>1.9776</td>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>0.2416</td>
+
+      <td>2.0124</td>
+
+      <td>-0.7046</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.4195</td>
+
+      <td>0.8979</td>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>0.4195</td>
+
+      <td>0.8979</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.1105</td>
+
+      <td>0.6348</td>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>1.1105</td>
+
+      <td>0.6348</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-3</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.8117</td>
+
+      <td>0.5648</td>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>1.8117</td>
+
+      <td>0.5648</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-4</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.3655</td>
+
+      <td>0.3327</td>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>2.3655</td>
+
+      <td>0.3327</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.3717</td>
+
+      <td>0.9065</td>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>0.3717</td>
+
+      <td>0.9065</td>
+
+      <td>-0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.0832</td>
+
+      <td>0.6402</td>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>1.0832</td>
+
+      <td>0.6402</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-3</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.8853</td>
+
+      <td>0.5683</td>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>1.8853</td>
+
+      <td>0.5683</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-4</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.4330</td>
+
+      <td>0.2803</td>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>2.4330</td>
+
+      <td>0.2803</td>
+
+      <td>-0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_rabbit-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.1120</td>
+
+      <td>2.3220</td>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>-0.8525</td>
+
+      <td>4.1871</td>
+
+      <td>1.9645</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_rabbit-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.1324</td>
+
+      <td>2.3237</td>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>-0.2688</td>
+
+      <td>3.9576</td>
+
+      <td>1.4012</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_turtle</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-0.2220</td>
+
+      <td>2.5402</td>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>0.9470</td>
+
+      <td>2.4327</td>
+
+      <td>-1.1690</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_koala</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>5.4352</td>
+
+      <td>1.5933</td>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>4.9506</td>
+
+      <td>1.3764</td>
+
+      <td>0.4847</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-10</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.7846</td>
+
+      <td>0.1438</td>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>0.9657</td>
+
+      <td>0.9505</td>
+
+      <td>0.8189</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-20</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.7738</td>
+
+      <td>0.6479</td>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>1.2970</td>
+
+      <td>0.3930</td>
+
+      <td>0.4768</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-30</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.5176</td>
+
+      <td>0.0000</td>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>2.3914</td>
+
+      <td>0.0000</td>
+
+      <td>0.1261</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-40</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.0282</td>
+
+      <td>0.0617</td>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>2.2023</td>
+
+      <td>0.0602</td>
+
+      <td>-0.1741</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-50</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>3.7818</td>
+
+      <td>0.4585</td>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>3.2233</td>
+
+      <td>0.6661</td>
+
+      <td>0.5585</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-60</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>2.7486</td>
+
+      <td>0.6169</td>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>1.5287</td>
+
+      <td>0.8865</td>
+
+      <td>1.2199</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-70</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>4.4160</td>
+
+      <td>1.3700</td>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>4.2313</td>
+
+      <td>1.2532</td>
+
+      <td>0.1847</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-80</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>3.7765</td>
+
+      <td>1.0821</td>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>4.7931</td>
+
+      <td>0.9630</td>
+
+      <td>-1.0166</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-90</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>4.2991</td>
+
+      <td>1.4194</td>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>4.5886</td>
+
+      <td>1.1026</td>
+
+      <td>-0.2895</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-5-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>0.6841</td>
+
+      <td>3.0078</td>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>1.1428</td>
+
+      <td>2.3883</td>
+
+      <td>-0.4587</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-11-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-3.1080</td>
+
+      <td>5.1868</td>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>-2.3885</td>
+
+      <td>4.8893</td>
+
+      <td>-0.7196</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-44-6</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>-0.2692</td>
+
+      <td>0.9357</td>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>-0.0272</td>
+
+      <td>1.0138</td>
+
+      <td>-0.2420</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-66-9</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.7675</td>
+
+      <td>0.4945</td>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>1.6750</td>
+
+      <td>0.5820</td>
+
+      <td>0.0924</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-88-12</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.3731</td>
+
+      <td>0.4245</td>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>1.4073</td>
+
+      <td>0.3882</td>
+
+      <td>-0.0342</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_whale-shark</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>5</td>
+
+      <td>1.6557</td>
+
+      <td>0.1619</td>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>1.9198</td>
+
+      <td>0.1334</td>
+
+      <td>-0.2641</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h3>Since entry</h3>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>anchor</th>
+
+      <th>cutoff</th>
+
+      <th>return_sessions</th>
+
+      <th>return_pct</th>
+
+      <th>mdd_pct</th>
+
+      <th>reference_path</th>
+
+      <th>reference_return_pct</th>
+
+      <th>reference_mdd_pct</th>
+
+      <th>difference_pp</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-0.4029</td>
+
+      <td>2.8650</td>
+
+      <td>CONTESTANT_A_robot</td>
+
+      <td>-4.3527</td>
+
+      <td>5.7204</td>
+
+      <td>3.9498</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-0.2779</td>
+
+      <td>2.5397</td>
+
+      <td>CONTESTANT_A_sloth-1</td>
+
+      <td>-1.1706</td>
+
+      <td>3.4122</td>
+
+      <td>0.8926</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>0.1139</td>
+
+      <td>2.9218</td>
+
+      <td>CONTESTANT_A_sloth-2</td>
+
+      <td>-2.0746</td>
+
+      <td>3.8465</td>
+
+      <td>2.1885</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-0.2122</td>
+
+      <td>2.5415</td>
+
+      <td>CONTESTANT_A_sloth-3</td>
+
+      <td>-0.5182</td>
+
+      <td>2.3347</td>
+
+      <td>0.3059</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-2.9621</td>
+
+      <td>5.5199</td>
+
+      <td>CONTESTANT_A_sloth-4</td>
+
+      <td>-2.9621</td>
+
+      <td>5.5199</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-0.4220</td>
+
+      <td>2.5290</td>
+
+      <td>CONTESTANT_A_snail-1</td>
+
+      <td>-1.0473</td>
+
+      <td>3.2984</td>
+
+      <td>0.6253</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>0.2069</td>
+
+      <td>2.9098</td>
+
+      <td>CONTESTANT_A_snail-2</td>
+
+      <td>-1.2027</td>
+
+      <td>3.1326</td>
+
+      <td>1.4097</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-0.2733</td>
+
+      <td>2.6750</td>
+
+      <td>CONTESTANT_A_snail-3</td>
+
+      <td>-0.5861</td>
+
+      <td>2.4658</td>
+
+      <td>0.3128</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-3.0366</td>
+
+      <td>5.6050</td>
+
+      <td>CONTESTANT_A_snail-4</td>
+
+      <td>-3.0366</td>
+
+      <td>5.6050</td>
+
+      <td>-0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-7.1604</td>
+
+      <td>9.4072</td>
+
+      <td>CONTESTANT_A_rabbit-1</td>
+
+      <td>-4.0393</td>
+
+      <td>8.9026</td>
+
+      <td>-3.1211</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-6.3868</td>
+
+      <td>9.0600</td>
+
+      <td>CONTESTANT_A_rabbit-2</td>
+
+      <td>-3.0967</td>
+
+      <td>8.6057</td>
+
+      <td>-3.2901</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-10.0353</td>
+
+      <td>11.0444</td>
+
+      <td>CONTESTANT_A_turtle</td>
+
+      <td>-12.2613</td>
+
+      <td>13.1557</td>
+
+      <td>2.2260</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-3.5169</td>
+
+      <td>8.7628</td>
+
+      <td>CONTESTANT_A_koala</td>
+
+      <td>-2.0911</td>
+
+      <td>7.6148</td>
+
+      <td>-1.4257</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>2.4044</td>
+
+      <td>2.0082</td>
+
+      <td>CONTESTANT_A_meerkat-10</td>
+
+      <td>1.6169</td>
+
+      <td>2.2422</td>
+
+      <td>0.7875</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>2.7712</td>
+
+      <td>3.0861</td>
+
+      <td>CONTESTANT_A_meerkat-20</td>
+
+      <td>1.9887</td>
+
+      <td>2.4347</td>
+
+      <td>0.7825</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>1.3990</td>
+
+      <td>3.2902</td>
+
+      <td>CONTESTANT_A_meerkat-30</td>
+
+      <td>-0.7150</td>
+
+      <td>4.2684</td>
+
+      <td>2.1140</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>2.5002</td>
+
+      <td>2.1530</td>
+
+      <td>CONTESTANT_A_meerkat-40</td>
+
+      <td>3.1750</td>
+
+      <td>3.0262</td>
+
+      <td>-0.6748</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-0.0876</td>
+
+      <td>3.4163</td>
+
+      <td>CONTESTANT_A_meerkat-50</td>
+
+      <td>0.1240</td>
+
+      <td>3.1048</td>
+
+      <td>-0.2116</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-2.8196</td>
+
+      <td>5.5977</td>
+
+      <td>CONTESTANT_A_meerkat-60</td>
+
+      <td>-2.6440</td>
+
+      <td>5.5113</td>
+
+      <td>-0.1757</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-6.1866</td>
+
+      <td>9.9949</td>
+
+      <td>CONTESTANT_A_meerkat-70</td>
+
+      <td>-3.6255</td>
+
+      <td>7.5309</td>
+
+      <td>-2.5610</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-2.2168</td>
+
+      <td>7.0505</td>
+
+      <td>CONTESTANT_A_meerkat-80</td>
+
+      <td>-3.7568</td>
+
+      <td>7.7183</td>
+
+      <td>1.5400</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-2.1409</td>
+
+      <td>6.7039</td>
+
+      <td>CONTESTANT_A_meerkat-90</td>
+
+      <td>-3.3396</td>
+
+      <td>8.3688</td>
+
+      <td>1.1988</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>0.8820</td>
+
+      <td>2.3883</td>
+
+      <td>CONTESTANT_A_eagle-5-1</td>
+
+      <td>-26.3241</td>
+
+      <td>26.3241</td>
+
+      <td>27.2061</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>-5.0712</td>
+
+      <td>7.3343</td>
+
+      <td>CONTESTANT_A_eagle-11-2</td>
+
+      <td>-16.2062</td>
+
+      <td>16.7352</td>
+
+      <td>11.1350</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>0.9456</td>
+
+      <td>2.3547</td>
+
+      <td>CONTESTANT_A_eagle-44-6</td>
+
+      <td>-0.5950</td>
+
+      <td>3.1799</td>
+
+      <td>1.5406</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>1.8120</td>
+
+      <td>2.2929</td>
+
+      <td>CONTESTANT_A_eagle-66-9</td>
+
+      <td>1.1950</td>
+
+      <td>2.0988</td>
+
+      <td>0.6170</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>2.1090</td>
+
+      <td>2.0170</td>
+
+      <td>CONTESTANT_A_eagle-88-12</td>
+
+      <td>1.2516</td>
+
+      <td>2.1262</td>
+
+      <td>0.8574</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-06</td>
+
+      <td>20</td>
+
+      <td>1.1737</td>
+
+      <td>2.3798</td>
+
+      <td>CONTESTANT_A_whale-shark</td>
+
+      <td>0.4214</td>
+
+      <td>2.5807</td>
+
+      <td>0.7523</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>'
+  - id: ep19
+    date: '2026-11-13'
+    file: chronicles/en/episode_19_weekly_review.md
+    tab_label: Episode 19
+    title: Episode 19 — The Week's Eagle, the Season's Crown
+    summary: 'November 6 close to November 13 close: five return sessions, decision
+      November 6, execution November 9. CONTESTANT_D_eagle-5-1 wins the week at +4.22%;
+      CONTESTANT_B_eagle-5-1 leads cumulatively at +17.91%.'
+    badge: Recalculated
+    read_time: 8 min read
+    content_html: '<h1>Episode 19 — The Week''s Eagle, the Season''s Crown</h1>
+
+      <p>This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed
+      history uses preserved weekly raw signals; subsequent increments retain earlier
+      NAV and trades. Reporting anchor: 2026-11-06; cutoff: 2026-11-13. Period returns
+      are NAV ratios; differences in returns are percentage points. A historical replay
+      or completed report does not establish a pre-market commitment.</p>
+
+      <h2>⚡ TL;DR</h2>
+
+      <ul>
+
+      <li>2026-11-06 → 2026-11-13: 5 return sessions, 6 NAV observations including
+      the reporting anchor; 1 scheduled rebalance.</li>
+
+      <li>Period leader CONTESTANT_D_eagle-5-1: +4.2175%; end NAV 1.090256.</li>
+
+      <li>Cumulative leader CONTESTANT_B_eagle-5-1: +17.9147%; end NAV 1.179147.</li>
+
+      <li>48/168 full-season contestant paths gained during this segment; median path
+      return -1.3262%.</li>
+
+      <li>Market index segment return -0.9370%; end normalized NAV 0.829440.</li>
+
+      <li>Taotie -1.2331% for the segment, end NAV 0.998658; Ghost scenario -1.7996%,
+      NAV 0.937069.</li>
+
+      <li>Cumulative leader raw p=0.00193998, Bonferroni p=1; N=100,000 per matched
+      random spec.</li>
+
+      <li>At this cutoff: 72/168 full-season paths with raw p&lt;0.05 and 37/168 with
+      Bonferroni p&lt;0.05 in this pool, within the visible 840-item family.</li>
+
+      </ul>
+
+      <h2>This week''s contrast</h2>
+
+      <p>The November 6 close is the return anchor; the five return sessions are November
+      9–13. The November 6 decision was executed at November 9 open. This pool contains
+      224 participant paths: 168 full-season A–F paths and 56 G/H observation paths.
+      The two groups retain their separate windows.</p>
+
+      <p>CONTESTANT_D_eagle-5-1 wins the A–F week at +4.2175%, while CONTESTANT_B_eagle-5-1
+      leads the full-season standings at +17.9147% (NAV 1.179147). The market index
+      returned -0.9370% and Taotie -1.2331%; 48/168 full-season paths gained and the
+      path median was -1.3262%. The selected winner and the typical path therefore
+      describe different parts of this week''s distribution.</p>
+
+      <p>For the fixed Robot handler, G−A is +0.9683 pp this week and +4.8871 pp over
+      October 9–November 13. H−G is +0.0994 pp this week and -0.6076 pp over October
+      30–November 13; H−A is +1.8616 pp over that same entry window. Each difference
+      uses identical start and end dates for its pair. Weekly differences cannot be
+      substituted for changes in cumulative gaps.</p>
+
+      <p>G now has 25 return sessions / 26 NAV observations; H has 10 / 11. H/G Sloth-2/3/4
+      and Snail-2/3/4 remain equal over H''s entry window, while the delay-1 paths
+      have diverged. These six pairs per pool correspond to 30 across the five pools.
+      The complete 28-animal comparisons for both reporting and entry windows remain
+      below.</p>
+
+      <h2>Period and cumulative standings</h2>
+
+      <p>Top ten for the reporting segment:</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>period_pct</th>
+
+      <th>cumulative_pct</th>
+
+      <th>nav</th>
+
+      <th>period_mdd_pct</th>
+
+      <th>raw_p</th>
+
+      <th>bonferroni_p</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_D_eagle-5-1</td>
+
+      <td>4.2175</td>
+
+      <td>9.0256</td>
+
+      <td>1.0903</td>
+
+      <td>2.6140</td>
+
+      <td>0.0247798</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_eagle-11-2</td>
+
+      <td>3.6996</td>
+
+      <td>17.2182</td>
+
+      <td>1.1722</td>
+
+      <td>1.0608</td>
+
+      <td>2.99997e-05</td>
+
+      <td>0.0251997</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_robot</td>
+
+      <td>2.1362</td>
+
+      <td>10.8567</td>
+
+      <td>1.1086</td>
+
+      <td>0.7890</td>
+
+      <td>1.99998e-05</td>
+
+      <td>0.0167998</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-11-2</td>
+
+      <td>1.9965</td>
+
+      <td>15.8664</td>
+
+      <td>1.1587</td>
+
+      <td>2.2879</td>
+
+      <td>5.99994e-05</td>
+
+      <td>0.0503995</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_snail-4</td>
+
+      <td>1.6502</td>
+
+      <td>-4.1959</td>
+
+      <td>0.9580</td>
+
+      <td>0.5453</td>
+
+      <td>0.293267</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_sloth-4</td>
+
+      <td>1.6396</td>
+
+      <td>-5.6393</td>
+
+      <td>0.9436</td>
+
+      <td>0.5452</td>
+
+      <td>0.436296</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_sloth-4</td>
+
+      <td>1.4042</td>
+
+      <td>-6.9463</td>
+
+      <td>0.9305</td>
+
+      <td>0.5380</td>
+
+      <td>0.577444</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_snail-4</td>
+
+      <td>1.3180</td>
+
+      <td>-1.1913</td>
+
+      <td>0.9881</td>
+
+      <td>0.5975</td>
+
+      <td>0.0883691</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_robot</td>
+
+      <td>1.2620</td>
+
+      <td>14.5831</td>
+
+      <td>1.1458</td>
+
+      <td>1.3146</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_meerkat-20</td>
+
+      <td>1.1428</td>
+
+      <td>14.0389</td>
+
+      <td>1.1404</td>
+
+      <td>0.7765</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <p>Top ten cumulatively through this cutoff:</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>period_pct</th>
+
+      <th>cumulative_pct</th>
+
+      <th>nav</th>
+
+      <th>period_mdd_pct</th>
+
+      <th>raw_p</th>
+
+      <th>bonferroni_p</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-5-1</td>
+
+      <td>0.7773</td>
+
+      <td>17.9147</td>
+
+      <td>1.1791</td>
+
+      <td>3.5457</td>
+
+      <td>0.00193998</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_eagle-11-2</td>
+
+      <td>3.6996</td>
+
+      <td>17.2182</td>
+
+      <td>1.1722</td>
+
+      <td>1.0608</td>
+
+      <td>2.99997e-05</td>
+
+      <td>0.0251997</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_rabbit-1</td>
+
+      <td>1.0692</td>
+
+      <td>16.0513</td>
+
+      <td>1.1605</td>
+
+      <td>3.2716</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-11-2</td>
+
+      <td>1.9965</td>
+
+      <td>15.8664</td>
+
+      <td>1.1587</td>
+
+      <td>2.2879</td>
+
+      <td>5.99994e-05</td>
+
+      <td>0.0503995</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_robot</td>
+
+      <td>1.2620</td>
+
+      <td>14.5831</td>
+
+      <td>1.1458</td>
+
+      <td>1.3146</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_meerkat-20</td>
+
+      <td>1.1428</td>
+
+      <td>14.0389</td>
+
+      <td>1.1404</td>
+
+      <td>0.7765</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_rabbit-2</td>
+
+      <td>0.8674</td>
+
+      <td>13.8826</td>
+
+      <td>1.1388</td>
+
+      <td>2.8287</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_eagle-44-6</td>
+
+      <td>0.4501</td>
+
+      <td>13.4432</td>
+
+      <td>1.1344</td>
+
+      <td>0.7876</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_rabbit-1</td>
+
+      <td>0.2387</td>
+
+      <td>13.1669</td>
+
+      <td>1.1317</td>
+
+      <td>3.1597</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_eagle-44-6</td>
+
+      <td>0.6914</td>
+
+      <td>12.2250</td>
+
+      <td>1.1222</td>
+
+      <td>0.3555</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.00839992</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <p>Bottom five for the segment:</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>period_pct</th>
+
+      <th>cumulative_pct</th>
+
+      <th>nav</th>
+
+      <th>period_mdd_pct</th>
+
+      <th>raw_p</th>
+
+      <th>bonferroni_p</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_A_meerkat-80</td>
+
+      <td>-3.5767</td>
+
+      <td>-13.5662</td>
+
+      <td>0.8643</td>
+
+      <td>3.5767</td>
+
+      <td>0.97554</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D_meerkat-80</td>
+
+      <td>-3.6037</td>
+
+      <td>-14.1035</td>
+
+      <td>0.8590</td>
+
+      <td>3.6037</td>
+
+      <td>0.98289</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C_meerkat-90</td>
+
+      <td>-3.6740</td>
+
+      <td>-15.2158</td>
+
+      <td>0.8478</td>
+
+      <td>3.6740</td>
+
+      <td>0.99211</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B_koala</td>
+
+      <td>-3.8492</td>
+
+      <td>-31.1544</td>
+
+      <td>0.6885</td>
+
+      <td>3.8492</td>
+
+      <td>1</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_A_koala</td>
+
+      <td>-4.0171</td>
+
+      <td>-24.5139</td>
+
+      <td>0.7549</td>
+
+      <td>4.0171</td>
+
+      <td>1</td>
+
+      <td>1</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h2>Six full-season contestants: A–F</h2>
+
+      <p>Each row includes all 28 animals; no selection of winning combinations. Later
+      entrants are reported separately below.</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>contestant</th>
+
+      <th>mean_pct</th>
+
+      <th>median_pct</th>
+
+      <th>positive</th>
+
+      <th>best_pct</th>
+
+      <th>worst_pct</th>
+
+      <th>mean_mdd_pct</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_A</td>
+
+      <td>-1.3251</td>
+
+      <td>-1.1162</td>
+
+      <td>3</td>
+
+      <td>0.3513</td>
+
+      <td>-4.0171</td>
+
+      <td>3.2003</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_B</td>
+
+      <td>-0.5392</td>
+
+      <td>0.1902</td>
+
+      <td>16</td>
+
+      <td>1.9965</td>
+
+      <td>-3.8492</td>
+
+      <td>1.7513</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_C</td>
+
+      <td>-0.7552</td>
+
+      <td>-0.3148</td>
+
+      <td>10</td>
+
+      <td>0.7822</td>
+
+      <td>-3.6740</td>
+
+      <td>1.9583</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_D</td>
+
+      <td>0.0457</td>
+
+      <td>0.5589</td>
+
+      <td>18</td>
+
+      <td>4.2175</td>
+
+      <td>-3.6037</td>
+
+      <td>1.4803</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_E</td>
+
+      <td>-2.0778</td>
+
+      <td>-2.1193</td>
+
+      <td>0</td>
+
+      <td>-1.4127</td>
+
+      <td>-3.1140</td>
+
+      <td>2.2267</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_F</td>
+
+      <td>-1.4901</td>
+
+      <td>-1.5128</td>
+
+      <td>1</td>
+
+      <td>0.0663</td>
+
+      <td>-3.2088</td>
+
+      <td>1.8638</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h2>All animal policies</h2>
+
+      <p>Each row summarizes segment returns across the six full-season contestants;
+      the range describes contestant-policy interaction.</p>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>animal</th>
+
+      <th>mean_pct</th>
+
+      <th>median_pct</th>
+
+      <th>best_pct</th>
+
+      <th>worst_pct</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>eagle-11-2</td>
+
+      <td>0.3718</td>
+
+      <td>-0.3289</td>
+
+      <td>3.6996</td>
+
+      <td>-1.8085</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-44-6</td>
+
+      <td>-0.5358</td>
+
+      <td>0.0167</td>
+
+      <td>0.6914</td>
+
+      <td>-2.9449</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-5-1</td>
+
+      <td>-0.0659</td>
+
+      <td>-0.2171</td>
+
+      <td>4.2175</td>
+
+      <td>-2.7191</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-66-9</td>
+
+      <td>-0.7456</td>
+
+      <td>-0.7534</td>
+
+      <td>0.2062</td>
+
+      <td>-1.8289</td>
+
+      </tr>
+
+      <tr>
+
+      <td>eagle-88-12</td>
+
+      <td>-1.0433</td>
+
+      <td>-1.0817</td>
+
+      <td>-0.1599</td>
+
+      <td>-1.8154</td>
+
+      </tr>
+
+      <tr>
+
+      <td>koala</td>
+
+      <td>-3.2489</td>
+
+      <td>-3.2869</td>
+
+      <td>-2.0626</td>
+
+      <td>-4.0171</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-10</td>
+
+      <td>-0.8073</td>
+
+      <td>-0.8953</td>
+
+      <td>0.4263</td>
+
+      <td>-1.8276</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-20</td>
+
+      <td>-0.6624</td>
+
+      <td>-0.6656</td>
+
+      <td>1.1428</td>
+
+      <td>-2.0744</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-30</td>
+
+      <td>-0.9867</td>
+
+      <td>-0.4169</td>
+
+      <td>0.1046</td>
+
+      <td>-3.1140</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-40</td>
+
+      <td>-1.7372</td>
+
+      <td>-1.7497</td>
+
+      <td>-1.0784</td>
+
+      <td>-2.3023</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-50</td>
+
+      <td>-2.5527</td>
+
+      <td>-2.5551</td>
+
+      <td>-2.1643</td>
+
+      <td>-2.9386</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-60</td>
+
+      <td>-2.4410</td>
+
+      <td>-2.6237</td>
+
+      <td>-1.5176</td>
+
+      <td>-3.2624</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-70</td>
+
+      <td>-2.3216</td>
+
+      <td>-2.3288</td>
+
+      <td>-1.4117</td>
+
+      <td>-3.2595</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-80</td>
+
+      <td>-3.0325</td>
+
+      <td>-3.3569</td>
+
+      <td>-1.7900</td>
+
+      <td>-3.6037</td>
+
+      </tr>
+
+      <tr>
+
+      <td>meerkat-90</td>
+
+      <td>-2.6790</td>
+
+      <td>-3.0089</td>
+
+      <td>-0.8130</td>
+
+      <td>-3.6740</td>
+
+      </tr>
+
+      <tr>
+
+      <td>rabbit-1</td>
+
+      <td>-0.2982</td>
+
+      <td>-0.1926</td>
+
+      <td>1.0692</td>
+
+      <td>-1.4127</td>
+
+      </tr>
+
+      <tr>
+
+      <td>rabbit-2</td>
+
+      <td>-0.6038</td>
+
+      <td>-0.3893</td>
+
+      <td>0.8674</td>
+
+      <td>-2.0655</td>
+
+      </tr>
+
+      <tr>
+
+      <td>robot</td>
+
+      <td>0.1105</td>
+
+      <td>0.2515</td>
+
+      <td>2.1362</td>
+
+      <td>-2.5508</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-1</td>
+
+      <td>-0.3701</td>
+
+      <td>-0.3215</td>
+
+      <td>1.0274</td>
+
+      <td>-2.1832</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-2</td>
+
+      <td>-0.4698</td>
+
+      <td>-0.2806</td>
+
+      <td>0.9994</td>
+
+      <td>-2.2832</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-3</td>
+
+      <td>-0.4527</td>
+
+      <td>-0.2441</td>
+
+      <td>0.8100</td>
+
+      <td>-1.8443</td>
+
+      </tr>
+
+      <tr>
+
+      <td>sloth-4</td>
+
+      <td>0.1719</td>
+
+      <td>0.4740</td>
+
+      <td>1.6396</td>
+
+      <td>-1.5396</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-1</td>
+
+      <td>-0.3675</td>
+
+      <td>-0.3155</td>
+
+      <td>1.0277</td>
+
+      <td>-2.1911</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-2</td>
+
+      <td>-0.5043</td>
+
+      <td>-0.2981</td>
+
+      <td>1.0004</td>
+
+      <td>-2.3109</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-3</td>
+
+      <td>-0.4457</td>
+
+      <td>-0.1881</td>
+
+      <td>0.7915</td>
+
+      <td>-1.8075</td>
+
+      </tr>
+
+      <tr>
+
+      <td>snail-4</td>
+
+      <td>0.1383</td>
+
+      <td>0.4466</td>
+
+      <td>1.6502</td>
+
+      <td>-1.6033</td>
+
+      </tr>
+
+      <tr>
+
+      <td>turtle</td>
+
+      <td>-1.3791</td>
+
+      <td>-1.7754</td>
+
+      <td>1.0302</td>
+
+      <td>-2.5188</td>
+
+      </tr>
+
+      <tr>
+
+      <td>whale-shark</td>
+
+      <td>-1.7030</td>
+
+      <td>-1.7153</td>
+
+      <td>-1.2435</td>
+
+      <td>-2.1816</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h2>Mechanisms and interpretation</h2>
+
+      <p>The leading Eagle-5-1 path is a contestant–handler result in this window.
+      The six-contestant and all-animal tables retain the other outcomes; a selected
+      concentrated winner does not establish a benefit for every contestant. The data
+      above do not identify an industry, factor or liquidity cause for the negative
+      median.</p>
+
+      <h2>Random-control and execution contract</h2>
+
+      <p>The displayed p values test cumulative July 3–November 13 returns, not this
+      five-session week. Each matched random specification has N=100,000; upper-tail
+      p=(k+1)/(N+1) includes ties, with minimum 1/100001. The deterministic reference
+      has p N/A. At this cutoff, 72/168 full-season paths in this pool have raw p&lt;0.05
+      and 37/168 have Bonferroni p&lt;0.05 within the complete 840-item family. These
+      are descriptive cutoff statistics; repeated reviews and hidden research selection
+      are not jointly covered.</p>
+
+      <p>Earlier signals, NAV, trades and daily control curves remain unchanged. Historical
+      quotes retain their frozen vintage; only new sessions use the refreshed source.
+      This remains retrospective daily-bar research without complete verified corporate
+      actions, opening direction-limit or capacity coverage. A completed report does
+      not establish a pre-market commitment.</p>
+
+      <h2>Observation participants: reporting and since-entry comparisons</h2>
+
+      <p>These paths are excluded from full-season standings and the 840-item tests.
+      The declared source participant is used as the reference when available, with
+      the same animal and identical close anchors. Differences are observation returns
+      minus reference returns in percentage points. Each window uses its own NAV ratio;
+      the segment return difference is not the change in a cumulative gap. No inherited
+      random-control p value is assigned. All animals remain visible, and variants
+      are not independent market samples. Inherited signal queues can leave delayed
+      animals temporarily equal to their source; this does not identify long-term
+      retraining benefits.</p>
+
+      <p>CONTESTANT_G is a retrained branch of CONTESTANT_A.</p>
+
+      <p>CONTESTANT_H is a retrained branch of CONTESTANT_G.</p>
+
+      <h3>Reporting segment</h3>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>anchor</th>
+
+      <th>cutoff</th>
+
+      <th>return_sessions</th>
+
+      <th>return_pct</th>
+
+      <th>mdd_pct</th>
+
+      <th>reference_path</th>
+
+      <th>reference_return_pct</th>
+
+      <th>reference_mdd_pct</th>
+
+      <th>difference_pp</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.2812</td>
+
+      <td>2.9398</td>
+
+      <td>CONTESTANT_A_robot</td>
+
+      <td>-0.6871</td>
+
+      <td>4.4003</td>
+
+      <td>0.9683</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.3700</td>
+
+      <td>2.4354</td>
+
+      <td>CONTESTANT_A_sloth-1</td>
+
+      <td>-0.5239</td>
+
+      <td>4.0394</td>
+
+      <td>0.1539</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8169</td>
+
+      <td>1.5477</td>
+
+      <td>CONTESTANT_A_sloth-2</td>
+
+      <td>-1.5266</td>
+
+      <td>3.5609</td>
+
+      <td>0.7097</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.5812</td>
+
+      <td>1.1987</td>
+
+      <td>CONTESTANT_A_sloth-3</td>
+
+      <td>-0.7397</td>
+
+      <td>2.2358</td>
+
+      <td>0.1585</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6237</td>
+
+      <td>1.9713</td>
+
+      <td>CONTESTANT_A_sloth-4</td>
+
+      <td>0.2641</td>
+
+      <td>1.0496</td>
+
+      <td>-0.8878</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.3509</td>
+
+      <td>2.4211</td>
+
+      <td>CONTESTANT_A_snail-1</td>
+
+      <td>-0.5153</td>
+
+      <td>3.9541</td>
+
+      <td>0.1644</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8479</td>
+
+      <td>1.5346</td>
+
+      <td>CONTESTANT_A_snail-2</td>
+
+      <td>-1.6386</td>
+
+      <td>3.4426</td>
+
+      <td>0.7907</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6259</td>
+
+      <td>1.2436</td>
+
+      <td>CONTESTANT_A_snail-3</td>
+
+      <td>-0.7341</td>
+
+      <td>2.2443</td>
+
+      <td>0.1083</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6688</td>
+
+      <td>2.0069</td>
+
+      <td>CONTESTANT_A_snail-4</td>
+
+      <td>0.3513</td>
+
+      <td>1.1067</td>
+
+      <td>-1.0202</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.1259</td>
+
+      <td>5.1405</td>
+
+      <td>CONTESTANT_A_rabbit-1</td>
+
+      <td>-0.4809</td>
+
+      <td>5.7320</td>
+
+      <td>0.6068</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.0092</td>
+
+      <td>5.0414</td>
+
+      <td>CONTESTANT_A_rabbit-2</td>
+
+      <td>-0.5143</td>
+
+      <td>5.8665</td>
+
+      <td>0.5236</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.5237</td>
+
+      <td>3.6401</td>
+
+      <td>CONTESTANT_A_turtle</td>
+
+      <td>-2.5188</td>
+
+      <td>4.6787</td>
+
+      <td>0.9951</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.8687</td>
+
+      <td>3.2176</td>
+
+      <td>CONTESTANT_A_koala</td>
+
+      <td>-4.0171</td>
+
+      <td>4.0171</td>
+
+      <td>1.1484</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.3056</td>
+
+      <td>0.6809</td>
+
+      <td>CONTESTANT_A_meerkat-10</td>
+
+      <td>-1.4252</td>
+
+      <td>1.4937</td>
+
+      <td>1.7308</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.9131</td>
+
+      <td>1.7412</td>
+
+      <td>CONTESTANT_A_meerkat-20</td>
+
+      <td>0.0166</td>
+
+      <td>1.1198</td>
+
+      <td>-0.9297</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.0543</td>
+
+      <td>1.6164</td>
+
+      <td>CONTESTANT_A_meerkat-30</td>
+
+      <td>-0.0267</td>
+
+      <td>0.8720</td>
+
+      <td>-1.0276</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.4960</td>
+
+      <td>1.3121</td>
+
+      <td>CONTESTANT_A_meerkat-40</td>
+
+      <td>-1.7515</td>
+
+      <td>2.3455</td>
+
+      <td>1.2555</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.8813</td>
+
+      <td>1.8813</td>
+
+      <td>CONTESTANT_A_meerkat-50</td>
+
+      <td>-2.3994</td>
+
+      <td>2.8619</td>
+
+      <td>0.5182</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-3.6653</td>
+
+      <td>3.6653</td>
+
+      <td>CONTESTANT_A_meerkat-60</td>
+
+      <td>-1.5176</td>
+
+      <td>1.7648</td>
+
+      <td>-2.1477</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-3.3991</td>
+
+      <td>3.3991</td>
+
+      <td>CONTESTANT_A_meerkat-70</td>
+
+      <td>-2.6573</td>
+
+      <td>2.6573</td>
+
+      <td>-0.7418</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.9603</td>
+
+      <td>2.9603</td>
+
+      <td>CONTESTANT_A_meerkat-80</td>
+
+      <td>-3.5767</td>
+
+      <td>3.5767</td>
+
+      <td>0.6164</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-3.0610</td>
+
+      <td>3.0610</td>
+
+      <td>CONTESTANT_A_meerkat-90</td>
+
+      <td>-3.0075</td>
+
+      <td>3.0075</td>
+
+      <td>-0.0536</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8519</td>
+
+      <td>4.3170</td>
+
+      <td>CONTESTANT_A_eagle-5-1</td>
+
+      <td>-2.7191</td>
+
+      <td>8.8813</td>
+
+      <td>1.8672</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.2913</td>
+
+      <td>5.1766</td>
+
+      <td>CONTESTANT_A_eagle-11-2</td>
+
+      <td>-0.4352</td>
+
+      <td>7.3746</td>
+
+      <td>0.7265</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.1639</td>
+
+      <td>2.0562</td>
+
+      <td>CONTESTANT_A_eagle-44-6</td>
+
+      <td>-0.4167</td>
+
+      <td>2.2108</td>
+
+      <td>0.2529</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8951</td>
+
+      <td>1.5530</td>
+
+      <td>CONTESTANT_A_eagle-66-9</td>
+
+      <td>-0.9277</td>
+
+      <td>1.8953</td>
+
+      <td>0.0327</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6374</td>
+
+      <td>1.0510</td>
+
+      <td>CONTESTANT_A_eagle-88-12</td>
+
+      <td>-1.3046</td>
+
+      <td>1.5446</td>
+
+      <td>0.6672</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.3057</td>
+
+      <td>1.4381</td>
+
+      <td>CONTESTANT_A_whale-shark</td>
+
+      <td>-1.6743</td>
+
+      <td>1.6743</td>
+
+      <td>0.3686</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_robot</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.3806</td>
+
+      <td>3.5422</td>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>0.2812</td>
+
+      <td>2.9398</td>
+
+      <td>0.0994</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.4090</td>
+
+      <td>2.3249</td>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>-0.3700</td>
+
+      <td>2.4354</td>
+
+      <td>-0.0390</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8169</td>
+
+      <td>1.5477</td>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>-0.8169</td>
+
+      <td>1.5477</td>
+
+      <td>-0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-3</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.5812</td>
+
+      <td>1.1987</td>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>-0.5812</td>
+
+      <td>1.1987</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-4</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6237</td>
+
+      <td>1.9713</td>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>-0.6237</td>
+
+      <td>1.9713</td>
+
+      <td>-0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.3790</td>
+
+      <td>2.3111</td>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>-0.3509</td>
+
+      <td>2.4211</td>
+
+      <td>-0.0281</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8479</td>
+
+      <td>1.5346</td>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>-0.8479</td>
+
+      <td>1.5346</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-3</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6259</td>
+
+      <td>1.2436</td>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>-0.6259</td>
+
+      <td>1.2436</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-4</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.6688</td>
+
+      <td>2.0069</td>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>-0.6688</td>
+
+      <td>2.0069</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_rabbit-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.0604</td>
+
+      <td>3.8209</td>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>0.1259</td>
+
+      <td>5.1405</td>
+
+      <td>-0.0655</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_rabbit-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.0987</td>
+
+      <td>3.8227</td>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>0.0092</td>
+
+      <td>5.0414</td>
+
+      <td>0.0895</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_turtle</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.4816</td>
+
+      <td>3.5044</td>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>-1.5237</td>
+
+      <td>3.6401</td>
+
+      <td>0.0421</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_koala</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.3399</td>
+
+      <td>3.1349</td>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>-2.8687</td>
+
+      <td>3.2176</td>
+
+      <td>0.5287</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-10</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.8832</td>
+
+      <td>1.1052</td>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>0.3056</td>
+
+      <td>0.6809</td>
+
+      <td>-1.1888</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-20</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.8504</td>
+
+      <td>2.5219</td>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>-0.9131</td>
+
+      <td>1.7412</td>
+
+      <td>-0.9372</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-30</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.0406</td>
+
+      <td>1.7539</td>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>-1.0543</td>
+
+      <td>1.6164</td>
+
+      <td>0.0137</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-40</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.1915</td>
+
+      <td>1.3626</td>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>-0.4960</td>
+
+      <td>1.3121</td>
+
+      <td>0.3045</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-50</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.3343</td>
+
+      <td>2.3343</td>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>-1.8813</td>
+
+      <td>1.8813</td>
+
+      <td>-0.4530</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-60</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.6346</td>
+
+      <td>2.6833</td>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>-3.6653</td>
+
+      <td>3.6653</td>
+
+      <td>1.0307</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-70</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.5858</td>
+
+      <td>2.5858</td>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>-3.3991</td>
+
+      <td>3.3991</td>
+
+      <td>0.8133</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-80</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-2.3139</td>
+
+      <td>2.4900</td>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>-2.9603</td>
+
+      <td>2.9603</td>
+
+      <td>0.6464</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-90</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-3.1204</td>
+
+      <td>3.1204</td>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>-3.0610</td>
+
+      <td>3.0610</td>
+
+      <td>-0.0594</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-5-1</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.2352</td>
+
+      <td>5.2733</td>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>-0.8519</td>
+
+      <td>4.3170</td>
+
+      <td>-0.3832</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-11-2</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>0.5564</td>
+
+      <td>4.9472</td>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>0.2913</td>
+
+      <td>5.1766</td>
+
+      <td>0.2651</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-44-6</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-0.2902</td>
+
+      <td>1.9044</td>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>-0.1639</td>
+
+      <td>2.0562</td>
+
+      <td>-0.1263</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-66-9</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.1685</td>
+
+      <td>1.9149</td>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>-0.8951</td>
+
+      <td>1.5530</td>
+
+      <td>-0.2734</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-88-12</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.1870</td>
+
+      <td>1.5076</td>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>-0.6374</td>
+
+      <td>1.0510</td>
+
+      <td>-0.5496</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_whale-shark</td>
+
+      <td>2026-11-06</td>
+
+      <td>2026-11-13</td>
+
+      <td>5</td>
+
+      <td>-1.5382</td>
+
+      <td>1.5382</td>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>-1.3057</td>
+
+      <td>1.4381</td>
+
+      <td>-0.2325</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>
+
+      <h3>Since entry</h3>
+
+      <table>
+
+      <thead>
+
+      <tr>
+
+      <th>path</th>
+
+      <th>anchor</th>
+
+      <th>cutoff</th>
+
+      <th>return_sessions</th>
+
+      <th>return_pct</th>
+
+      <th>mdd_pct</th>
+
+      <th>reference_path</th>
+
+      <th>reference_return_pct</th>
+
+      <th>reference_mdd_pct</th>
+
+      <th>difference_pp</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.1229</td>
+
+      <td>2.9398</td>
+
+      <td>CONTESTANT_A_robot</td>
+
+      <td>-5.0099</td>
+
+      <td>5.7954</td>
+
+      <td>4.8871</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.6469</td>
+
+      <td>2.5397</td>
+
+      <td>CONTESTANT_A_sloth-1</td>
+
+      <td>-1.6884</td>
+
+      <td>4.0394</td>
+
+      <td>1.0414</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.7039</td>
+
+      <td>2.9218</td>
+
+      <td>CONTESTANT_A_sloth-2</td>
+
+      <td>-3.5695</td>
+
+      <td>3.8465</td>
+
+      <td>2.8656</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.7922</td>
+
+      <td>2.5415</td>
+
+      <td>CONTESTANT_A_sloth-3</td>
+
+      <td>-1.2540</td>
+
+      <td>2.3347</td>
+
+      <td>0.4618</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-3.5674</td>
+
+      <td>5.5199</td>
+
+      <td>CONTESTANT_A_sloth-4</td>
+
+      <td>-2.7059</td>
+
+      <td>5.5199</td>
+
+      <td>-0.8615</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.7714</td>
+
+      <td>2.5290</td>
+
+      <td>CONTESTANT_A_snail-1</td>
+
+      <td>-1.5572</td>
+
+      <td>3.9541</td>
+
+      <td>0.7858</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.6427</td>
+
+      <td>2.9098</td>
+
+      <td>CONTESTANT_A_snail-2</td>
+
+      <td>-2.8216</td>
+
+      <td>3.4426</td>
+
+      <td>2.1789</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.8975</td>
+
+      <td>2.6750</td>
+
+      <td>CONTESTANT_A_snail-3</td>
+
+      <td>-1.3160</td>
+
+      <td>2.4658</td>
+
+      <td>0.4185</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-3.6851</td>
+
+      <td>5.6050</td>
+
+      <td>CONTESTANT_A_snail-4</td>
+
+      <td>-2.6959</td>
+
+      <td>5.6050</td>
+
+      <td>-0.9892</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-7.0435</td>
+
+      <td>9.4072</td>
+
+      <td>CONTESTANT_A_rabbit-1</td>
+
+      <td>-4.5008</td>
+
+      <td>8.9026</td>
+
+      <td>-2.5427</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-6.3782</td>
+
+      <td>9.0600</td>
+
+      <td>CONTESTANT_A_rabbit-2</td>
+
+      <td>-3.5951</td>
+
+      <td>8.6057</td>
+
+      <td>-2.7830</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-11.4060</td>
+
+      <td>11.4060</td>
+
+      <td>CONTESTANT_A_turtle</td>
+
+      <td>-14.4713</td>
+
+      <td>14.4713</td>
+
+      <td>3.0652</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-6.2847</td>
+
+      <td>8.7628</td>
+
+      <td>CONTESTANT_A_koala</td>
+
+      <td>-6.0242</td>
+
+      <td>7.6148</td>
+
+      <td>-0.2604</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>2.7173</td>
+
+      <td>2.0082</td>
+
+      <td>CONTESTANT_A_meerkat-10</td>
+
+      <td>0.1686</td>
+
+      <td>2.8303</td>
+
+      <td>2.5487</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>1.8328</td>
+
+      <td>3.0861</td>
+
+      <td>CONTESTANT_A_meerkat-20</td>
+
+      <td>2.0056</td>
+
+      <td>2.4347</td>
+
+      <td>-0.1729</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>0.3300</td>
+
+      <td>3.2902</td>
+
+      <td>CONTESTANT_A_meerkat-30</td>
+
+      <td>-0.7415</td>
+
+      <td>4.2684</td>
+
+      <td>1.0715</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>1.9918</td>
+
+      <td>2.1530</td>
+
+      <td>CONTESTANT_A_meerkat-40</td>
+
+      <td>1.3679</td>
+
+      <td>3.0262</td>
+
+      <td>0.6239</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-1.9672</td>
+
+      <td>3.4163</td>
+
+      <td>CONTESTANT_A_meerkat-50</td>
+
+      <td>-2.2784</td>
+
+      <td>3.2327</td>
+
+      <td>0.3112</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-6.3816</td>
+
+      <td>6.3816</td>
+
+      <td>CONTESTANT_A_meerkat-60</td>
+
+      <td>-4.1214</td>
+
+      <td>5.5113</td>
+
+      <td>-2.2602</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-9.3753</td>
+
+      <td>9.9949</td>
+
+      <td>CONTESTANT_A_meerkat-70</td>
+
+      <td>-6.1865</td>
+
+      <td>7.5309</td>
+
+      <td>-3.1889</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-5.1115</td>
+
+      <td>7.0505</td>
+
+      <td>CONTESTANT_A_meerkat-80</td>
+
+      <td>-7.1992</td>
+
+      <td>7.7183</td>
+
+      <td>2.0876</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-5.1364</td>
+
+      <td>6.7039</td>
+
+      <td>CONTESTANT_A_meerkat-90</td>
+
+      <td>-6.2467</td>
+
+      <td>8.3688</td>
+
+      <td>1.1103</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>0.0226</td>
+
+      <td>4.3170</td>
+
+      <td>CONTESTANT_A_eagle-5-1</td>
+
+      <td>-28.3275</td>
+
+      <td>28.3275</td>
+
+      <td>28.3500</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-4.7947</td>
+
+      <td>7.3343</td>
+
+      <td>CONTESTANT_A_eagle-11-2</td>
+
+      <td>-16.5709</td>
+
+      <td>16.7352</td>
+
+      <td>11.7761</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>0.7801</td>
+
+      <td>2.3547</td>
+
+      <td>CONTESTANT_A_eagle-44-6</td>
+
+      <td>-1.0093</td>
+
+      <td>3.1799</td>
+
+      <td>1.7895</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>0.9007</td>
+
+      <td>2.2929</td>
+
+      <td>CONTESTANT_A_eagle-66-9</td>
+
+      <td>0.2562</td>
+
+      <td>2.0988</td>
+
+      <td>0.6445</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>1.4582</td>
+
+      <td>2.0170</td>
+
+      <td>CONTESTANT_A_eagle-88-12</td>
+
+      <td>-0.0694</td>
+
+      <td>2.1262</td>
+
+      <td>1.5275</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>2026-10-09</td>
+
+      <td>2026-11-13</td>
+
+      <td>25</td>
+
+      <td>-0.1473</td>
+
+      <td>2.3798</td>
+
+      <td>CONTESTANT_A_whale-shark</td>
+
+      <td>-1.2599</td>
+
+      <td>2.5807</td>
+
+      <td>1.1126</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_robot</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-0.0841</td>
+
+      <td>3.5422</td>
+
+      <td>CONTESTANT_G_robot</td>
+
+      <td>0.5235</td>
+
+      <td>2.9398</td>
+
+      <td>-0.6076</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.0087</td>
+
+      <td>2.3249</td>
+
+      <td>CONTESTANT_G_sloth-1</td>
+
+      <td>0.0479</td>
+
+      <td>2.4354</td>
+
+      <td>-0.0392</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.2845</td>
+
+      <td>1.5477</td>
+
+      <td>CONTESTANT_G_sloth-2</td>
+
+      <td>0.2845</td>
+
+      <td>1.5477</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-3</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.2199</td>
+
+      <td>1.1987</td>
+
+      <td>CONTESTANT_G_sloth-3</td>
+
+      <td>1.2199</td>
+
+      <td>1.1987</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_sloth-4</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.7270</td>
+
+      <td>1.9713</td>
+
+      <td>CONTESTANT_G_sloth-4</td>
+
+      <td>1.7270</td>
+
+      <td>1.9713</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-0.0087</td>
+
+      <td>2.3111</td>
+
+      <td>CONTESTANT_G_snail-1</td>
+
+      <td>0.0195</td>
+
+      <td>2.4211</td>
+
+      <td>-0.0282</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.2261</td>
+
+      <td>1.5346</td>
+
+      <td>CONTESTANT_G_snail-2</td>
+
+      <td>0.2261</td>
+
+      <td>1.5346</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-3</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.2477</td>
+
+      <td>1.2436</td>
+
+      <td>CONTESTANT_G_snail-3</td>
+
+      <td>1.2477</td>
+
+      <td>1.2436</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_snail-4</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.7479</td>
+
+      <td>2.0069</td>
+
+      <td>CONTESTANT_G_snail-4</td>
+
+      <td>1.7479</td>
+
+      <td>2.0069</td>
+
+      <td>0.0000</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_rabbit-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.1731</td>
+
+      <td>3.8209</td>
+
+      <td>CONTESTANT_G_rabbit-1</td>
+
+      <td>-0.7277</td>
+
+      <td>5.1405</td>
+
+      <td>1.9008</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_rabbit-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.2322</td>
+
+      <td>3.8227</td>
+
+      <td>CONTESTANT_G_rabbit-2</td>
+
+      <td>-0.2597</td>
+
+      <td>5.0414</td>
+
+      <td>1.4919</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_turtle</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-1.7003</td>
+
+      <td>3.9842</td>
+
+      <td>CONTESTANT_G_turtle</td>
+
+      <td>-0.5911</td>
+
+      <td>3.9193</td>
+
+      <td>-1.1092</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_koala</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>2.9681</td>
+
+      <td>3.8960</td>
+
+      <td>CONTESTANT_G_koala</td>
+
+      <td>1.9399</td>
+
+      <td>4.2056</td>
+
+      <td>1.0283</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-10</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.8857</td>
+
+      <td>1.2436</td>
+
+      <td>CONTESTANT_G_meerkat-10</td>
+
+      <td>1.2743</td>
+
+      <td>0.9505</td>
+
+      <td>-0.3886</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-20</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-0.1094</td>
+
+      <td>2.5219</td>
+
+      <td>CONTESTANT_G_meerkat-20</td>
+
+      <td>0.3720</td>
+
+      <td>1.7412</td>
+
+      <td>-0.4814</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-30</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.4508</td>
+
+      <td>1.7539</td>
+
+      <td>CONTESTANT_G_meerkat-30</td>
+
+      <td>1.3119</td>
+
+      <td>1.6164</td>
+
+      <td>0.1389</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-40</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.8328</td>
+
+      <td>1.3626</td>
+
+      <td>CONTESTANT_G_meerkat-40</td>
+
+      <td>1.6954</td>
+
+      <td>1.3121</td>
+
+      <td>0.1375</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-50</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.3593</td>
+
+      <td>2.7820</td>
+
+      <td>CONTESTANT_G_meerkat-50</td>
+
+      <td>1.2814</td>
+
+      <td>2.5349</td>
+
+      <td>0.0779</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-60</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.0416</td>
+
+      <td>3.2836</td>
+
+      <td>CONTESTANT_G_meerkat-60</td>
+
+      <td>-2.1927</td>
+
+      <td>4.5193</td>
+
+      <td>2.2342</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-70</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.7160</td>
+
+      <td>3.9204</td>
+
+      <td>CONTESTANT_G_meerkat-70</td>
+
+      <td>0.6884</td>
+
+      <td>4.6097</td>
+
+      <td>1.0276</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-80</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.3752</td>
+
+      <td>3.3709</td>
+
+      <td>CONTESTANT_G_meerkat-80</td>
+
+      <td>1.6909</td>
+
+      <td>3.8948</td>
+
+      <td>-0.3157</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_meerkat-90</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>1.0445</td>
+
+      <td>4.4956</td>
+
+      <td>CONTESTANT_G_meerkat-90</td>
+
+      <td>1.3871</td>
+
+      <td>4.1299</td>
+
+      <td>-0.3426</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-5-1</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-0.5595</td>
+
+      <td>5.2733</td>
+
+      <td>CONTESTANT_G_eagle-5-1</td>
+
+      <td>0.2811</td>
+
+      <td>4.3170</td>
+
+      <td>-0.8406</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-11-2</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-2.5689</td>
+
+      <td>5.1868</td>
+
+      <td>CONTESTANT_G_eagle-11-2</td>
+
+      <td>-2.1042</td>
+
+      <td>5.1766</td>
+
+      <td>-0.4648</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-44-6</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>-0.5586</td>
+
+      <td>1.9044</td>
+
+      <td>CONTESTANT_G_eagle-44-6</td>
+
+      <td>-0.1910</td>
+
+      <td>2.0562</td>
+
+      <td>-0.3676</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-66-9</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.5783</td>
+
+      <td>1.9149</td>
+
+      <td>CONTESTANT_G_eagle-66-9</td>
+
+      <td>0.7650</td>
+
+      <td>1.5530</td>
+
+      <td>-0.1867</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_eagle-88-12</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.1698</td>
+
+      <td>1.6064</td>
+
+      <td>CONTESTANT_G_eagle-88-12</td>
+
+      <td>0.7610</td>
+
+      <td>1.0510</td>
+
+      <td>-0.5912</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_H_whale-shark</td>
+
+      <td>2026-10-30</td>
+
+      <td>2026-11-13</td>
+
+      <td>10</td>
+
+      <td>0.0921</td>
+
+      <td>1.6976</td>
+
+      <td>CONTESTANT_G_whale-shark</td>
+
+      <td>0.5890</td>
+
+      <td>1.5695</td>
+
+      <td>-0.4969</td>
+
+      </tr>
+
+      </tbody>
+
+      </table>'
 execution_policy:
   profile: daily_bar_research
   greedy_allocation: false

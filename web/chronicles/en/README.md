@@ -1,9 +1,10 @@
 # Arena dispatch index
 
-Current results end at **2026-11-06**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
+Current results end at **2026-11-13**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
 
 ## csirun300 weekly episodes
 
+- [Episode 19 — The Week's Eagle, the Season's Crown](episode_19_weekly_review.md)
 - [Episode 18 — Weekly review through 2026-11-06](episode_18_weekly_review.md)
 - [Episode 17 — Weekly review through 2026-10-30](episode_17_weekly_review.md)
 - [Episode 16 — A Split Week, a Second Branch Test](episode_16_weekly_review.md)
@@ -17,6 +18,10 @@ Current results end at **2026-11-06**. The original full-season comparison famil
 
 ## Other four pools: dated dispatches
 
+- [CSI 300 — D Takes the Week, B Takes the Lead (2026-11-13)](season_csi300_20261113.md)
+- [CSI 500 — One Eagle Claims Both Clocks (2026-11-13)](season_csi500_20261113.md)
+- [CSI 800 — An 11.03% Week, a Different Crown (2026-11-13)](season_csi800_20261113.md)
+- [CSI 1000 — A Winning Eagle Above a Falling Median (2026-11-13)](season_csi1000_20261113.md)
 - [CSI300 — review through 2026-11-06](season_csi300_20261106.md)
 - [CSI500 — review through 2026-11-06](season_csi500_20261106.md)
 - [CSI800 — review through 2026-11-06](season_csi800_20261106.md)

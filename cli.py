@@ -210,6 +210,7 @@ def cmd_step(args):
         season_id=season_id,
         run_dir=run_dir,
         auth_store_path=getattr(args, 'auth_store_path', None),
+        market_provider=getattr(args, 'market_provider', None),
     )
 
     print("\n" + "=" * 70)
@@ -767,6 +768,8 @@ def main():
     p_rf.add_argument("--no-audit", action="store_true", help="跳过末尾本地零泄密隐私审计")
     p_rf.add_argument("--output", type=str, default=None, help="指定输出根目录")
     p_rf.add_argument("--generation", default=None, help="已准备的候选代次")
+    p_rf.add_argument("--preserve-market-vintage", action="store_true",
+                      help="保留已发布行情，仅兼容已验证的 float32 数值漂移并追加新日期")
 
     args = parser.parse_args()
     if not args.subcommand:
