@@ -45,6 +45,55 @@ def test_continuation_keeps_exact_history_new_quotes_and_stale_marks():
     assert pickle.dumps(old)==before_old and pickle.dumps(fresh)==before_fresh
 
 
+@pytest.mark.parametrize('factor',[np.nan,1.])
+def test_empty_untradable_padding_keeps_the_published_absence(factor):
+    old,fresh=providers();key=('STOCK_01','2026-07-07')
+    fresh._cache[key]={field:np.nan for field in next(iter(old._cache.values()))}
+    fresh._cache[key]['factor']=factor
+    fresh._tradable_cache[key]=False
+    continued,receipt=continue_market_vintage(old,fresh,'2026-07-10')
+    assert key not in continued._cache and key not in continued._tradable_cache
+    assert '2026-07-07' not in continued._history['STOCK_01']
+    assert receipt['ignored_empty_history_rows']==1
+    assert continued._cache[('STOCK_01','2026-07-06')]==old._cache[('STOCK_01','2026-07-06')]
+    assert continued._cache[('STOCK_01','2026-07-13')]==fresh._cache[('STOCK_01','2026-07-13')]
+
+
+def test_empty_padding_preserves_last_valid_mark_for_existing_name():
+    old,fresh=providers();key=('STOCK_01','2026-07-07')
+    fresh._cache[key]={field:np.nan for field in next(iter(old._cache.values()))}
+    fresh._cache[key]['factor']=1.
+    fresh._tradable_cache[key]=False
+    continued,_=continue_market_vintage(old,fresh,'2026-07-10')
+    assert key not in continued._cache
+    quote=continued.quote('STOCK_01','2026-07-07')
+    assert quote.price==old.quote('STOCK_01','2026-07-07').price==10.25
+    assert quote.source_date=='2026-07-06' and quote.stale
+    assert continued.get_real_price('STOCK_01','2026-07-13','close')==11.25
+
+
+@pytest.mark.parametrize('field',['real_open','real_close','adj_open','adj_close','tradable'])
+def test_historical_padding_with_any_information_still_requires_review(field):
+    old,fresh=providers();key=('STOCK_01','2026-07-07')
+    fresh._cache[key]={name:np.nan for name in next(iter(old._cache.values()))}
+    fresh._tradable_cache[key]=False
+    if field=='tradable':fresh._tradable_cache[key]=True
+    else:fresh._cache[key][field]=1.
+    with pytest.raises(ValueError,match='coverage changed'):
+        continue_market_vintage(old,fresh,'2026-07-10')
+
+
+def test_explicit_new_member_scope_retains_its_quotes_without_revising_old_members():
+    old,fresh=providers();key=('STOCK_02','2026-07-06')
+    fresh._cache[key]=dict(fresh._cache[('STOCK_01','2026-07-06')])
+    fresh._tradable_cache[key]=True
+    with pytest.raises(ValueError,match='scope changed'):
+        continue_market_vintage(old,fresh,'2026-07-06')
+    result,record=continue_market_vintage(old,fresh,'2026-07-06',{'STOCK_02'})
+    assert result._cache[key]==fresh._cache[key] and record['added_instruments']==1
+    assert result._cache[('STOCK_01','2026-07-06')]==old._cache[('STOCK_01','2026-07-06')]
+
+
 @pytest.mark.parametrize('change',[
     'price_revision','subcent_revision','cent_boundary','validity','tradability',
     'missing_row','extra_row','coverage','direction','event',
@@ -102,7 +151,15 @@ def test_native_continuation_verifies_provenance_and_resumed_inputs(tmp_path,mon
         'cutoff':'2026-07-06','files':{f'inputs/{sid}_market.pkl':expected}}))
     monkeypatch.setattr(evaluation,'REPO_ROOT',tmp_path)
     monkeypatch.setattr(evaluation,'RUNS_DIR',tmp_path/'runs')
-    monkeypatch.setattr(evaluation.SeasonManager,'get_season_config',lambda s:SimpleNamespace(anchor_date='2026-07-03'))
+    monkeypatch.setattr(evaluation.SeasonManager,'get_season_config',lambda s:SimpleNamespace(anchor_date='2026-07-03',universe_code='csirun300'))
+    from arena import contestants
+    from arena.inference import cache
+    prediction=tmp_path/'predictions.pkl'
+    prediction.write_bytes(pickle.dumps({'CONTESTANT_A':{
+        day:pd.Series([1.],index=['STOCK_01']) for day in ['2026-07-03','2026-07-10']}}))
+    monkeypatch.setattr(cache,'prediction_cache_path',lambda market:prediction)
+    monkeypatch.setattr(contestants,'ContestantRegistry',lambda:SimpleNamespace(
+        list_contestants=lambda:[SimpleNamespace(contestant_id='CONTESTANT_A')],get_anonymous_id=lambda cid:cid))
     def load(self,*args):self.__dict__.update(deepcopy(fresh.__dict__))
     monkeypatch.setattr(MarketDataProvider,'load_qlib_data',load)
     target=tmp_path/'candidate'

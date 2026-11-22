@@ -32,13 +32,18 @@ def targets():
     return [s for s in SeasonManager.list_seasons() if SeasonManager.get_season_config(s).status in ('ACTIVE','PREVIEW','DEMO')]
 
 
-def verify_execution_sources(run_dir):
+def verify_execution_sources(run_dir, allow_control_upgrade=False):
     path=Path(run_dir)/'public/evaluation_manifest.json'
     if not path.exists():
         return  # Cold-start diagnostics have no published generation to continue.
     metadata=json.loads(path.read_text())
     for relative,expected in metadata.get('execution_source_hashes',{}).items():
         if digest(REPO_ROOT/relative)!=expected:
+            from arena.controls.continuation import LEGACY_COMPACT_SOURCE_SHA256,LEGACY_KERNEL_SHA256
+            if (allow_control_upgrade and relative=='arena/controls/compact.py'
+                    and expected==LEGACY_COMPACT_SOURCE_SHA256
+                    and digest(REPO_ROOT/'arena/controls/compact_kernel.cpp')==LEGACY_KERNEL_SHA256):
+                continue
             raise ValueError('Published execution sources changed; create an explicit full refresh')
 
 
@@ -299,14 +304,28 @@ def continuation_market(root, sid, end):
         raise ValueError('Published frozen market digest changed')
     with source.open('rb') as stream: previous=pickle.load(stream)
     cfg=SeasonManager.get_season_config(sid)
+    from arena.inference.cache import prediction_cache_path
+    from arena.calendar import TradingCalendar
+    from arena.contestants import ContestantRegistry
+    registry=ContestantRegistry()
+    with prediction_cache_path(cfg.universe_code).open('rb') as stream: predictions=pickle.load(stream)
+    names={key[0] for key in previous._cache}
+    original_names=set(names)
+    for cycle in TradingCalendar().build_weekly_cycles(cfg.anchor_date,end):
+        if cycle.settle_date<=metadata['cutoff']:continue
+        for contestant in registry.list_contestants():
+            days=predictions.get(contestant.contestant_id,predictions.get(registry.get_anonymous_id(contestant.contestant_id),{}))
+            if cycle.decision_date not in days:
+                raise ValueError('Continuation is missing a required decision forecast')
+            names.update(days[cycle.decision_date].index)
     current=MarketDataProvider(use_real_qlib=True)
-    current.load_qlib_data(sorted({key[0] for key in previous._cache}),cfg.anchor_date,end)
+    current.load_qlib_data(sorted(names),cfg.anchor_date,end)
     signature=hashlib.sha256()
     for key,row in sorted(current._cache.items()):
         signature.update(json.dumps([key,row,bool(current._tradable_cache.get(key))],
                                     sort_keys=True,separators=(',',':')).encode())
     current_digest=signature.hexdigest()
-    market,record=continue_market_vintage(previous,current,metadata['cutoff'])
+    market,record=continue_market_vintage(previous,current,metadata['cutoff'],names-original_names)
     market.preflight('daily_bar_research',end)
     record.update(source_evaluation=evaluation_id,source_sha256=expected,
                   current_snapshot_sha256=current_digest,requested_cutoff=end)
@@ -388,7 +407,8 @@ def advance(args):
             cmd_step(argparse.Namespace(season=sid,run_id=None,output=str(root/'staging/runs'),
                 anchor_date=SeasonManager.get_season_config(sid).anchor_date,end_date=end,
                 initial_cash=500000.,mock=False,monkeys=True,monkey_count=args.monkey_count,contestants=None,
-                registry=registry,auth_store_path=auth_store,market_provider=market))
+                registry=registry,auth_store_path=auth_store,market_provider=market,
+                upgrade_controls=getattr(args,'upgrade_controls',False)))
         files={}
         inputs=root/'inputs';inputs.mkdir(exist_ok=True)
         for sid in sids:

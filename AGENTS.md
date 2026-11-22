@@ -82,8 +82,7 @@ python3 scripts/audit_privacy.py
 必须在包含 Qlib 与 PyTorch 的环境执行，固定使用 Conda 环境：
 ```bash
 conda activate qlib_cupy
-# 或直接使用该环境的 Python 解释器:
-# /home/tonny/anaconda3/envs/qlib_cupy/bin/python
+# 以下命令均使用该环境中的 Python 解释器。
 ```
 
 ### 2. 标准两步走执行管线 (The Standard 2-Step Pipeline)
@@ -130,4 +129,10 @@ python scripts/audit_privacy.py
 - 🔴 **禁令 1：严禁编写临时 ad-hoc 外挂脚本**：绝不可在 `scratch/` 或根目录下编写任何拼装更新脚本；
 - 🔴 **禁令 2：严禁增量维护时全量重跑 `pipeline`**：增量维护必须基于快照 `latest_state.pkl` 进行，重跑全量会破坏历史不可变原则；
 - 🔴 **禁令 3：严禁后台挂死与盲目等待**：`cli.py rollforward` 应在前台执行或设置明确超时与监控。完整五池猴群重估可能更久，必须依据各池快照、NAV 末日和统计产物判定进度与完成，切勿盲目后台挂起。
+
+### 6. 上线平台与提交边界（用户已确认）
+
+- **网站使用 Cloudflare Pages，静态发布目录为 `web/`。** 上线检查应覆盖该目录的完整数据包、战报、浏览器依赖及 `_headers`、`_redirects`。
+- 仓库中的 GitHub Pages 工作流不代表当前部署入口；不得据此判断 Cloudflare Pages 的生产分支或上线条件。远端构建配置须以 Cloudflare 项目实际设置为准，未读取时不得声称已核验。
+- 用户要求“完成提交，我来推送”时，完成本地检查与 Git 提交后交还用户，不执行推送、部署或远端配置修改。
 

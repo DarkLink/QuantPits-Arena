@@ -11,6 +11,7 @@ import numpy as np
 from arena.config import REPO_ROOT
 from arena.controls.monkey import CANONICAL_STRATEGY_SPECS
 from arena.state import atomic_write
+from arena.controls.continuation import instrument_axis, axis_fingerprints, legacy_upgrade_allowed, validate_prefix, remap_holdings
 
 
 @dataclass
@@ -103,24 +104,32 @@ def run_compact(runner, directory, count, batch_size=1000, threads=8, timeout=72
     directory=Path(directory); directory.mkdir(parents=True,exist_ok=True)
     price,tradability=runner._setup_market_provider(runner.registry.list_contestants(),None,None)
     inputs,days=pack_inputs(runner,runner.cycles,price,tradability)
-    source = hashlib.sha256(Path(__file__).with_name('compact_kernel.cpp').read_bytes() + Path(__file__).read_bytes()).hexdigest()
+    source = hashlib.sha256(Path(__file__).with_name('compact_kernel.cpp').read_bytes() + Path(__file__).read_bytes()
+                            + Path(__file__).with_name('continuation.py').read_bytes()).hexdigest()
     digest=hashlib.sha256((runner.execution_policy.signature+str(runner.initial_cash)+source).encode())
     for key,value in inputs.items(): digest.update(key.encode()+value.tobytes())
     signature=digest.hexdigest()
-    manifest={'version':'compact-v3','signature':signature,'count':count,'batch_size':batch_size,
+    axis=instrument_axis(runner,runner.cycles)
+    axis_keys=axis_fingerprints(axis)
+    axis_signature=hashlib.sha256(json.dumps(axis_keys,separators=(',',':')).encode()).hexdigest()
+    manifest={'version':'compact-v4','signature':signature,'count':count,'batch_size':batch_size,
               'seed':2026,'cutoff':days[-1],'random_specs':10,'deterministic_references':1,
               'nav_frequency':'daily','anchor_date':runner.anchor_date,'anchor_nav':1.,
-              'policy_signature':runner.execution_policy.signature,'code_signature':source}
+              'policy_signature':runner.execution_policy.signature,'code_signature':source,
+              'instrument_fingerprints':axis_keys,'instrument_axis_sha256':axis_signature}
     manifest['days']=days
     manifest['decision_dates']=[c.decision_date for c in runner.cycles]
     old_path=directory/'manifest.json'
     prior_inputs=directory/f'input_{signature}.npz'
     append_from=None
+    mapping=None
+    old=None
     if old_path.exists():
         old=json.loads(old_path.read_text())
-        if old.get('code_signature')!=source:
+        if old.get('code_signature')!=source and not legacy_upgrade_allowed(old,getattr(runner,'allow_control_upgrade',False)):
             raise ValueError('Control implementation changed; use a new evaluation directory')
-        if old['batch_size']!=batch_size or old['policy_signature']!=manifest['policy_signature']:
+        if (old['batch_size']!=batch_size or old['policy_signature']!=manifest['policy_signature']
+                or old['count']!=count or old.get('seed')!=2026):
             raise ValueError('Control policy or batch layout changed; use a new evaluation directory')
         if old['signature']!=signature:
             old_days=old.get('days',[])
@@ -129,12 +138,14 @@ def run_compact(runner, directory, count, batch_size=1000, threads=8, timeout=72
                 raise ValueError('Historical control dates changed')
             with np.load(prior_inputs) as prior:
                 old_c=len(prior['cycle_ids'])
-                for key in ('universe','sizes','opening','buy_ok','sell_ok','cycle_ids'):
-                    if not np.array_equal(prior[key],inputs[key][:old_c],equal_nan=True):
-                        raise ValueError('Historical control decision or market data changed')
-                if not np.array_equal(prior['marks'],inputs['marks'][:len(old_days)],equal_nan=True):
-                    raise ValueError('Historical valuation inputs changed')
+                previous_axis=old.get('instrument_fingerprints',axis_fingerprints(instrument_axis(runner,runner.cycles[:old_c])))
+                if old.get('version')=='compact-v4' and hashlib.sha256(json.dumps(previous_axis,separators=(',',':')).encode()).hexdigest()!=old.get('instrument_axis_sha256'):
+                    raise ValueError('Historical control instrument axis digest changed')
+                mapping=validate_prefix(prior,inputs,previous_axis,axis_keys,len(old_days))
             append_from=len(old_days)
+            manifest['continuation']={'previous_version':old['version'],'previous_signature':old['signature'],
+                                      'historical_inputs':'exact_after_identity_projection',
+                                      'added_instruments':len(axis)-len(previous_axis)}
     if not old_path.exists():
         temporary=prior_inputs.with_suffix('.tmp.npz')
         np.savez(temporary,**inputs)
@@ -150,9 +161,21 @@ def run_compact(runner, directory, count, batch_size=1000, threads=8, timeout=72
         size=min(batch_size,count-first)
         path=directory/f'batch_{first:08d}_{size:05d}.npz'
         needs_append=False
+        if not path.exists() and append_from is not None:
+            raise ValueError('Historical control batch is missing')
         if path.exists() and append_from is not None:
             with np.load(path) as prior_batch:
                 needs_append=str(prior_batch['cutoff'])!=days[-1]
+                if not needs_append and ('instrument_axis_sha256' not in prior_batch
+                        or str(prior_batch['instrument_axis_sha256'])!=axis_signature
+                        or 'input_signature' not in prior_batch or str(prior_batch['input_signature'])!=signature):
+                    raise ValueError('Resumed control instrument axis or inputs changed')
+                if needs_append and old.get('version')=='compact-v4' and (
+                        'instrument_axis_sha256' not in prior_batch
+                        or str(prior_batch['instrument_axis_sha256'])!=old.get('instrument_axis_sha256')):
+                    raise ValueError('Historical control batch instrument axis changed')
+            if needs_append and hashlib.sha256(path.read_bytes()).hexdigest()!=old['batch_hashes'].get(path.name):
+                raise ValueError('Historical control batch digest changed')
         if not path.exists() or needs_append:
             if time.monotonic()-started>timeout: raise TimeoutError('Control evaluation time budget reached; completed batches are resumable')
             if needs_append:
@@ -166,6 +189,7 @@ def run_compact(runner, directory, count, batch_size=1000, threads=8, timeout=72
                     subset['rebalance'][j]=bool(c.has_rebalance and c.trade_date>days[old_count-1])
                 with np.load(path) as stored:
                     state={key:stored[key] for key in ('cash','ids','qty')}
+                    state['ids']=remap_holdings(state['ids'],mapping)
                     old_nav=stored['weekly_nav']
                     old_daily_nav=stored['daily_nav']
                 values=evaluate_batch(subset,runner.execution_policy,runner.initial_cash,first,size,threads=threads,state=state)
@@ -174,6 +198,8 @@ def run_compact(runner, directory, count, batch_size=1000, threads=8, timeout=72
             else:
                 values=evaluate_batch(inputs,runner.execution_policy,runner.initial_cash,first,size,threads=threads)
             values['cutoff']=np.array(days[-1])
+            values['instrument_axis_sha256']=np.array(axis_signature)
+            values['input_signature']=np.array(signature)
             temporary=path.with_suffix('.tmp.npz')
             np.savez(temporary,**values)
             with temporary.open('rb') as stream: os.fsync(stream.fileno())

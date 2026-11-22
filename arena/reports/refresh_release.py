@@ -461,7 +461,7 @@ def publish(root,sids,end_date,count):
     family_corrections(root,sids)
     common_sources=['arena/data/market.py','arena/portfolio/engine.py','arena/portfolio/policy.py',
         'arena/portfolio/types.py','arena/portfolio/costs.py','arena/runner/weekly_cycle.py',
-        'arena/calendar.py','arena/controls/compact.py','arena/controls/compact_kernel.cpp',
+        'arena/calendar.py','arena/controls/compact.py','arena/controls/compact_kernel.cpp','arena/controls/continuation.py',
         'arena/benchmarks/index.py','arena/reports/statistics.py',
         'arena/contestants/adapters/historical.py']
     common_sources += [str(p.relative_to(REPO_ROOT)) for p in sorted((REPO_ROOT/'arena/animals').glob('*.py'))]

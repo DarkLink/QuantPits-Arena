@@ -3,7 +3,7 @@ from copy import deepcopy
 import numpy as np
 
 
-def continue_market_vintage(previous, current, cutoff):
+def continue_market_vintage(previous, current, cutoff, added_instruments=()):
     """Keep exact historical quotes; accept only unchanged economic observations.
 
     Refreshed float32 adjusted prices and factors can change their quotient by
@@ -16,8 +16,18 @@ def continue_market_vintage(previous, current, cutoff):
     if not old or any(date > cutoff for _, date in old):
         raise ValueError('Published market vintage has an invalid cutoff')
     first = min(date for _, date in old)
-    historical = {key for key in current._cache if first <= key[1] <= cutoff}
-    if historical != set(old):
+    old_names = {key[0] for key in old}
+    added_names = set(added_instruments)
+    if added_names & old_names or {key[0] for key in current._cache} != old_names | added_names:
+        raise ValueError('Market continuation instrument scope changed')
+    historical = {key for key in current._cache if key[0] in old_names and first <= key[1] <= cutoff}
+    padding = historical - set(old)
+    if set(old) - historical or any(
+        current._tradable_cache.get(key) or
+        not all(np.isnan(float(current._cache[key][field]))
+                for field in ('real_open','real_close','adj_open','adj_close'))
+        for key in padding
+    ):
         raise ValueError('Historical market coverage changed')
     if previous.metadata_coverage != current.metadata_coverage:
         raise ValueError('Historical market metadata coverage changed')
@@ -41,10 +51,20 @@ def continue_market_vintage(previous, current, cutoff):
             changed += 1
             maximum = max(maximum, relative)
     continued = deepcopy(current)
+    # A refreshed source can add unquoted rows with a factor but no prices.
+    # Keep the published absence, including its last-valid-quote behavior.
+    for key in padding:
+        del continued._cache[key]
+        continued._tradable_cache.pop(key, None)
     continued._cache.update(deepcopy(old))
     continued._tradable_cache.update(deepcopy(previous._tradable_cache))
     continued._reindex()
     continued.snapshot_frozen = True
-    return continued, dict(policy='published_history_plus_new_sessions', cutoff=cutoff,
-                           historical_rows=len(old), changed_source_quotes=changed,
-                           max_relative_source_drift=maximum)
+    record = dict(policy='published_history_plus_new_sessions', cutoff=cutoff,
+                  historical_rows=len(old), changed_source_quotes=changed,
+                  max_relative_source_drift=maximum)
+    if padding:
+        record['ignored_empty_history_rows'] = len(padding)
+    if added_names:
+        record['added_instruments'] = len(added_names)
+    return continued, record

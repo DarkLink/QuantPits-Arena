@@ -184,7 +184,7 @@ def cmd_step(args):
     base_dir = Path(args.output) if args.output else RUNS_DIR
     run_dir = base_dir / run_id
     from arena.evaluation import verify_execution_sources
-    verify_execution_sources(run_dir)
+    verify_execution_sources(run_dir,allow_control_upgrade=getattr(args,'upgrade_controls',False))
     cp_dir = run_dir / "checkpoints"
     latest_path = cp_dir / "latest_state.pkl"
 
@@ -218,6 +218,7 @@ def cmd_step(args):
     print(f"    赛季: [{season_cfg.season_id}] {season_cfg.title}")
     print(f"    读取快照: {latest_path}")
     runner.load_checkpoint_from_disk(latest_path)
+    runner.allow_control_upgrade=getattr(args,'upgrade_controls',False)
     print(f"    已恢复至周期: Cycle {runner.last_completed_cycle_idx}")
 
     next_idx = runner.last_completed_cycle_idx + 1
@@ -770,6 +771,8 @@ def main():
     p_rf.add_argument("--generation", default=None, help="已准备的候选代次")
     p_rf.add_argument("--preserve-market-vintage", action="store_true",
                       help="保留已发布行情，仅兼容已验证的 float32 数值漂移并追加新日期")
+    p_rf.add_argument("--upgrade-controls", action="store_true",
+                      help="显式迁移已知旧版对照缓存，保留历史净值并映射新增证券列轴")
 
     args = parser.parse_args()
     if not args.subcommand:
