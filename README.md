@@ -8,55 +8,47 @@
 
 ## Current Repository Snapshot
 
-The bundled data cover **2026-07-03 through 2026-11-27** across five testbeds. Each full-season record has **99 return sessions and 100 NAV observations**, starting at NAV **1.0000** on July 3. G starts its observation window on October 9 and H on October 30.
+**2026-07-03 through 2026-12-04** across five testbeds. Each pool has **105 NAV observations / 104 return sessions** for A–F, **41 / 40** for G from October 9, and **26 / 25** for H from October 30. Each pool's **224 paths** include 168 full-season A–F paths and 56 G/H observation paths. Full-season paths start at NAV **1.0000**.
 
-Each testbed contains **8 anonymous contestants × 28 animal policies = 224 participant paths**, or **1,120 across five pools**: **168 full-season A–F paths** and **56 G/H observation paths** per pool. The original cumulative test family remains **840 comparisons**. G and H have no inherited full-season rank or random-control p value. Each pool retains **10 random TopK/DropN specifications × 100,000 paths plus one deterministic passive reference**: **5,000,000 random paths plus five references** in total. Benchmark records are excluded from participant counts.
+The five pools contain **5,000,000 random paths plus five deterministic references**. The full-season test family has **840 comparisons**. See the [execution and statistical contract](docs/EVALUATION_V2.md).
 
 | Testbed | Cumulative A–F leader | NAV | Cumulative return | Latest dispatch |
-| :--- | :--- | ---: | ---: | :--- |
-| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2113 | +21.13% | [November 27 review](chronicles/en/episode_21_weekly_review.md) |
-| CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.2979 | +29.79% | [November 27 review](chronicles/en/season_csi300_20261127.md) |
-| CSI 500 | CONTESTANT_B_eagle-5-1 | 1.2866 | +28.66% | [November 27 review](chronicles/en/season_csi500_20261127.md) |
-| CSI 800 | CONTESTANT_B_rabbit-2 | 1.1792 | +17.92% | [November 27 review](chronicles/en/season_csi800_20261127.md) |
-| CSI 1000 | CONTESTANT_B_eagle-5-1 | 1.0533 | +5.33% | [November 27 review](chronicles/en/season_csi1000_20261127.md) |
+| --- | --- | --- | --- | --- |
+| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2645 | +26.45% | [December 4 review](chronicles/en/episode_22_weekly_review.md) |
+| CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.3145 | +31.45% | [December 4 review](chronicles/en/season_csi300_20261204.md) |
+| CSI 500 | CONTESTANT_B_eagle-5-1 | 1.3458 | +34.58% | [December 4 review](chronicles/en/season_csi500_20261204.md) |
+| CSI 800 | CONTESTANT_B_rabbit-1 | 1.2204 | +22.04% | [December 4 review](chronicles/en/season_csi800_20261204.md) |
+| CSI 1000 | CONTESTANT_B_eagle-5-1 | 1.1611 | +16.11% | [December 4 review](chronicles/en/season_csi1000_20261204.md) |
 
-These standings use the full A–F observation period. Later entrants use common-window comparisons with the same animal. The release preserves historical NAV, trades and signals under the repaired daily-bar research policy. Historical replay does not establish a pre-market commitment. See the [execution and statistical contract](docs/EVALUATION_V2.md).
+### Latest Week: November 30–December 4
 
-### Latest Week: November 23–27
-
-Weekly returns use November 20 close as the anchor and November 27 close as the cutoff, covering **5 return sessions and 6 NAV observations**. The November 20 close decision was executed at November 23 open.
+Weekly returns use November 27 close as the anchor and December 4 close as the cutoff. The November 27 decision was executed at November 30 open. Five trading sessions contribute to the week.
 
 | Testbed | Market index | Taotie | A–F paths positive / 168 | A–F weekly leader | Weekly return |
-| :--- | ---: | ---: | ---: | :--- | ---: |
-| csirun300 subset (246 stocks) | +2.74% | -0.05% | 133 | CONTESTANT_A_eagle-11-2 | +10.53% |
-| CSI 300 full universe (300 stocks) | +2.74% | -0.07% | 147 | CONTESTANT_B_rabbit-1 | +11.96% |
-| CSI 500 | +5.12% | +0.47% | 165 | CONTESTANT_B_eagle-5-1 | +15.82% |
-| CSI 800 | +3.34% | +0.10% | 160 | CONTESTANT_B_rabbit-1 | +12.43% |
-| CSI 1000 | +5.92% | +0.34% | 167 | CONTESTANT_D_eagle-5-1 | +15.20% |
+| --- | --- | --- | --- | --- | --- |
+| csirun300 subset (246 stocks) | -1.41% | -0.61% | 64 | CONTESTANT_B_eagle-5-1 | +4.39% |
+| CSI 300 full universe (300 stocks) | -1.41% | -0.65% | 62 | CONTESTANT_B_eagle-5-1 | +3.63% |
+| CSI 500 | +1.61% | -0.38% | 115 | CONTESTANT_A_eagle-5-1 | +17.89% |
+| CSI 800 | -0.64% | -0.24% | 102 | CONTESTANT_A_eagle-11-2 | +9.57% |
+| CSI 1000 | +1.46% | -0.16% | 142 | CONTESTANT_B_eagle-5-1 | +10.23% |
 
-All four market indices rose and **772/840** full-season paths gained on the week. Across the five pools, only **1/840** gained on November 25 and **831/840** gained on November 27. CSI 1000 went from 0 to 167 positive paths across the two weekly windows. B now holds the cumulative lead in every pool, across three animal policies. The CSI 1000 article reports Taotie's **86.79%** mean closing cash ratio alongside the benchmark returns.
+Across the five pools, **485/840** full-season paths gained on the week. Daily gainers fell from **815/840** on November 30 to **29/840** on December 4. All five weekly winners are Eagles. CSI 500 had the highest weekly winner at **+17.89%**.
 
-At this cutoff, **348/840** full-season paths have raw cumulative p < 0.05 and **144/840** have Bonferroni-adjusted p < 0.05. The November 20 counts were 322 and 124. These tests use returns from July 3. Counts across cutoffs describe repeated monitoring.
+At December 4, **367/840** raw cumulative p values and **159/840** Bonferroni-adjusted p values are below 0.05. These tests use returns from July 3. Counts across cutoffs describe repeated monitoring.
 
 ### Observation participants: G and H
 
-G has an independent observation window from October 9 close and first simulated execution on October 12. G now has **35 return sessions / 36 NAV observations**.
+G and H retain their separate entry windows. The charts and articles cover all 28 animals over the week and since entry. The H/G Sloth-4 and Snail-4 pairs that matched last week now differ across all five pools. The Compare presets offer **A/G, G/H and A/H**. Selecting all three aligns to October 30. See the [participant lifecycle rules](docs/PARTICIPANT_LIFECYCLE.md).
 
-H inherited its five-pool portfolio states and delayed signal queues at **October 30 close**, with first execution on **November 2**. Its own record now has **20 return sessions / 21 NAV observations**. Later revisions continue H's own holdings, fees and NAV. Actual version activations follow the declared decision and execution schedule.
+Robot returns differ by the following percentage points on matching dates.
 
-H/G Sloth-4 and Snail-4 still match over the October 30–November 27 common window, for **10 pairs across five pools**. The three-week delay pairs diverged this week. These variants share market history and inherited signal queues. G and H use their own observation records.
-
-For the fixed **Robot** handler, differences are in percentage points:
-
-| Testbed | G−A: this week | G−A: since October 9 | H−G: this week | H−G: since October 30 | H−A: since October 30 |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| csirun300 subset (246 stocks) | -0.75 | +5.56 | -2.04 | -2.09 | +1.03 |
-| CSI 300 full universe (300 stocks) | +3.58 | +6.01 | -4.40 | -2.95 | +3.21 |
-| CSI 500 | +2.34 | -5.25 | +1.98 | +1.87 | -3.04 |
-| CSI 800 | +0.84 | -5.39 | +3.35 | +4.62 | -0.16 |
-| CSI 1000 | +0.10 | +0.35 | +2.51 | +1.55 | +2.55 |
-
-The articles cover all 28 animals for G and H over the reporting week and their respective entry windows. H's two windows are November 20–27 and October 30–November 27. The Compare presets offer **A/G, G/H and A/H**. Selecting all three aligns to October 30. Differences can be added when their dates match. See the [participant lifecycle rules](docs/PARTICIPANT_LIFECYCLE.md).
+| Testbed | G−A this week | G−A since October 9 | H−G this week | H−G since October 30 | H−A since October 30 |
+| --- | --- | --- | --- | --- | --- |
+| csirun300 subset (246 stocks) | +0.21 | +5.79 | -0.39 | -2.50 | +0.85 |
+| CSI 300 full universe (300 stocks) | -0.94 | +5.09 | -0.42 | -3.38 | +1.80 |
+| CSI 500 | -2.38 | -7.77 | +1.13 | +3.13 | -4.54 |
+| CSI 800 | -0.11 | -5.76 | -2.92 | +1.64 | -3.50 |
+| CSI 1000 | -0.35 | +0.07 | +0.68 | +2.29 | +2.99 |
 
 The flagship's [Episode 13](chronicles/en/episode_13_the_three_day_trial.md) covers September 28–30, and [Episode 14](chronicles/en/episode_14_the_two_day_return.md) covers October 8–9. **September 28 had a rebalance; October 8–9 only valued the same holdings, with zero new trades.** Separate dispatches and settlements do not imply separate rebalances.
 

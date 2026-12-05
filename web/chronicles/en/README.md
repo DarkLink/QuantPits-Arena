@@ -1,9 +1,10 @@
 # Arena dispatch index
 
-Current results end at **2026-11-27**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
+Current results end at **2026-12-04**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
 
 ## csirun300 weekly episodes
 
+- [Episode 22 — From 815 Gainers to 29](episode_22_weekly_review.md)
 - [Episode 21 — From One Gainer to 831](episode_21_weekly_review.md)
 - [Episode 20 — Two Meerkats, Two Crowns](episode_20_weekly_review.md)
 - [Episode 19 — The Week's Eagle, the Season's Crown](episode_19_weekly_review.md)
@@ -20,6 +21,10 @@ Current results end at **2026-11-27**. The original full-season comparison famil
 
 ## Other four pools: dated dispatches
 
+- [CSI 300 — Eagle Wins the Week, Rabbit Holds the Lead (2026-12-04)](season_csi300_20261204.md)
+- [CSI 500 — Two Eagles Lead Different Windows (2026-12-04)](season_csi500_20261204.md)
+- [CSI 800 — Rabbit-1 Takes the Cumulative Lead (2026-12-04)](season_csi800_20261204.md)
+- [CSI 1000 — 142 Gain on the Week (2026-12-04)](season_csi1000_20261204.md)
 - [CSI 300 — Rabbit-1 Takes Both Crowns (2026-11-27)](season_csi300_20261127.md)
 - [CSI 500 — 165 Gainers and a Double Crown (2026-11-27)](season_csi500_20261127.md)
 - [CSI 800 — One Contestant, Two Rabbits (2026-11-27)](season_csi800_20261127.md)
