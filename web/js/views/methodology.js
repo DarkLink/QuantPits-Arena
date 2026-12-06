@@ -6,6 +6,7 @@ window.MethodologyView = {
     const meta = adapter.getCurrentSeasonMeta();
     const n = meta.monkeys_per_random_spec || 100000;
     const participation = adapter.getGlobalKPIs();
+    const familySize = participation.testFamilySize;
     const animals = adapter.getAllAnimals();
     const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
     const groups = [
@@ -35,7 +36,7 @@ window.MethodologyView = {
           <div><strong>${participation.totalPaths}</strong><span>Participant paths in this pool</span></div>
           <div><strong>${animals.length}</strong><span>Animal execution policies</span></div>
           <div><strong>${n.toLocaleString()}</strong><span>Random paths per specification</span></div>
-          <div><strong>840</strong><span>Original five-pool test family</span></div>
+          <div><strong>${familySize?.toLocaleString('en-US') ?? 'N/A'}</strong><span>Five-pool test family</span></div>
         </div>
       </header>
 
@@ -44,10 +45,10 @@ window.MethodologyView = {
           <div class="methodology-section-heading"><span aria-hidden="true">⚖️</span><h2>Participation and test coverage</h2></div>
           <p>This pool contains ${participation.totalPaths} participant paths across ${participation.contestantCount} contestants: ${participation.fullSeasonPaths} full-season paths and ${participation.observationPaths} observation paths. The ${participation.referencePaths} benchmark reference paths are counted separately.</p>
           <div class="methodology-grid">
-            <div class="methodology-panel"><h3>Each participant keeps its own history</h3><p>Original contestants retain the full season. A later entrant starts at its own entry date with NAV 1.0000. Retrained participants have their own records; their parents' earlier performance is not inherited.</p></div>
+            <div class="methodology-panel"><h3>Each participant keeps its own history</h3><p>Full-season paths start at the season anchor with NAV 1.0000. Participants with a later observation anchor start at NAV 1.0000 on their entry date.</p></div>
             <div class="methodology-panel"><h3>Compare over a shared period</h3><p>For a parent and its retrained branch, use the same animal and the common observation window. <a href="#decision-audit">Compare Participants →</a> aligns available dates and rebases both paths to NAV 1.0000.</p></div>
           </div>
-          <p class="methodology-callout">The original full-season test family remains unchanged when a new observation participant joins. Observation paths receive no inherited random-control p value. Historical reputation contributes no weight to Arena rankings.</p>
+          <p class="methodology-callout">The test family covers all full-season paths in the current release. Retrospective results use the same daily-bar simulation and matched controls.</p>
         </section>
 
         <section class="card methodology-section methodology-section--cyan">
@@ -92,9 +93,9 @@ window.MethodologyView = {
 
         <section class="card methodology-section methodology-section--amber">
           <div class="methodology-section-heading"><span aria-hidden="true">🔬</span><h2>Declared comparison family</h2></div>
-          <div class="methodology-formula"><span class="methodology-eyebrow">Original cumulative cutoff family</span><code>5 pools × 6 contestants × 28 animals = 840 comparisons</code></div>
-          <p>Bonferroni uses adjusted p = min(840p, 1), with strict significance at adjusted p &lt; 0.05. The raw threshold is ${(0.05/840).toExponential(5)}. Holm, BH and BY are also reported; BH/BY target false discovery rate. The visible family does not account for hidden earlier research selection.</p>
-          <p>At N = 100,000, Bonferroni can pass with at most 4 exceedances. Monte Carlo intervals describe uncertainty in the simulated tail, not uncertainty from additional market history. Monthly and repeated weekly reviews remain descriptive monitoring; they are not additional predeclared confirmatory tests.</p>
+          ${familySize ? `<div class="methodology-formula"><span class="methodology-eyebrow">Cumulative cutoff family</span><code>${familySize.toLocaleString('en-US')} comparisons</code></div>
+          <p>Bonferroni adjusts p by the number of comparisons, up to 1. The raw threshold is p &lt; ${(0.05/familySize).toExponential(5)}. The same family is used for Holm, BH and BY corrections.</p>` : ''}
+          <p>Monte Carlo intervals describe uncertainty in the simulated tail. Daily and weekly reviews provide descriptive monitoring.</p>
           <p class="methodology-callout">An unusual result under a specified random-ranking null does not establish persistent future alpha, causal superiority or freedom from earlier research selection.</p>
         </section>
 

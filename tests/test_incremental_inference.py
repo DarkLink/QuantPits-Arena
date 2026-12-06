@@ -124,6 +124,32 @@ def test_missing_assets_fail_before_inference(cache_setup, monkeypatch):
     assert path.read_bytes() == baseline_bytes
 
 
+def test_registered_full_season_participant_backfills_from_its_anchor(cache_setup, monkeypatch):
+    from arena.inference import registered
+
+    path, dates, member = cache_setup
+    legacy = incremental.ContestantRegistry().list_contestants()[0]
+    newcomer = SimpleNamespace(contestant_id='CONTESTANT_I', members=[member],
+                               inference_adapter='registered', arena_eligible_from=dates[1])
+    registry = SimpleNamespace(list_contestants=lambda: [legacy, newcomer],
+                               get_anonymous_id=lambda cid: 'CONTESTANT_A' if cid == legacy.contestant_id else cid)
+    legacy_scores = {date: pd.Series([.2, .8], index=['STOCK_01', 'STOCK_02']) for date in dates}
+    install_inference(monkeypatch, legacy_scores)
+    calls = []
+
+    def infer(subject, market, start, end):
+        calls.append((subject.contestant_id, market, start, end))
+        return {date: legacy_scores[date] for date in dates[1:]}
+
+    monkeypatch.setattr(registered, 'infer_registered', infer)
+    incremental.extend_predictions('csirun300', dates[-1], registry=registry)
+    with path.open('rb') as stream:
+        coverage = pickle.load(stream)
+    assert calls == [('CONTESTANT_I', 'csirun300', dates[1], dates[-1])]
+    assert set(coverage['CONTESTANT_I']) == set(dates[1:])
+    pd.testing.assert_series_equal(coverage['CONTESTANT_A'][dates[0]], legacy_scores[dates[0]])
+
+
 @pytest.mark.parametrize('new_version_fails',[False,True])
 def test_monthly_activation_splits_inference_and_commits_all_or_nothing(cache_setup,monkeypatch,new_version_fails):
     from arena.inference import registered

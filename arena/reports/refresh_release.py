@@ -12,7 +12,7 @@ import pandas as pd
 import yaml
 from arena.config import REPO_ROOT, RUNS_DIR
 from arena.seasons import SeasonManager
-from arena.evaluation import effective_config, load_replayed, save_json, digest
+from arena.evaluation import comparison_paths, effective_config, load_replayed, save_json, digest
 from arena.reports.statistics import empirical, adjust
 from arena.state import atomic_write, clone_run_tree
 
@@ -117,6 +117,7 @@ def build_monitoring(root,sids,count):
     specs=[s.spec_id for s in CANONICAL_STRATEGY_SPECS.values() if not s.passive_pool]
     spec_index={s:i for i,s in enumerate(specs)}
     collected=[]; datasets={}
+    expected = set()
     for sid in sids:
         runner,paths,exporter=load_replayed(root,sid,json.loads((root/'inputs/manifest.json').read_text())['cutoff'])
         nav=pd.read_csv(exporter.public_dir/'daily_nav_curves.csv',index_col='datetime', float_precision="round_trip")
@@ -127,6 +128,10 @@ def build_monitoring(root,sids,count):
         dataset=dict(runner=runner,paths=paths,exporter=exporter,nav=nav,dates=dates,daily_dates=daily_dates,
                      spec_index=spec_index,cfg=effective_config(sid))
         datasets[sid]=dataset
+        path_ids = {f'{cid}_{aid}' for cid, aid in comparison_paths(runner.registry)}
+        if not path_ids.issubset(nav.columns):
+            raise ValueError('Full-season NAV coverage is incomplete')
+        expected.update((sid, name) for name in path_ids)
         snapshots={}
         settlements={}
         histograms={}
@@ -140,9 +145,7 @@ def build_monitoring(root,sids,count):
             settlements[spec]={date:snapshots[spec][date] for date in dates}
             hist,edges=np.histogram((values[-1]-1)*100,bins=64)
             histograms[spec]=dict(edges_pct=edges.tolist(),counts=hist.tolist())
-            eligible={runner.registry.get_anonymous_id(c.contestant_id) for c in runner.registry.list_contestants()
-                      if getattr(c,'statistics_eligible',True)}
-            matching=[name for name in public_paths(nav) if '_'.join(name.split('_')[:2]) in eligible
+            matching=[name for name in public_paths(nav) if name in path_ids
                       and map_animal_to_spec_id(name.split('_',2)[2])==spec]
             for c,date in enumerate(daily_dates):
                 null_values=np.zeros(count) if c==0 else values[c-1]-1
@@ -170,10 +173,12 @@ def build_monitoring(root,sids,count):
     frame=pd.DataFrame(collected)
     for cutoff in sorted(frame.cutoff.unique()):
         indices=frame.index[frame.cutoff==cutoff]
-        if len(indices)!=840: raise ValueError('Monitoring family is incomplete')
+        group = frame.loc[indices]
+        if len(group) != len(expected) or set(zip(group.season_id, group.path_id)) != expected:
+            raise ValueError('Monitoring family is incomplete')
         for method,values in adjust(frame.loc[indices,'empirical_p_value'].to_numpy()).items():
             frame.loc[indices,{'bonferroni':'bonferroni_p','holm':'holm_p','bh':'bh_q','by':'by_q'}[method]]=values
-    frame['family_size']=840
+    frame['family_size']=len(expected)
     frame['interpretation']='descriptive_repeated_monitoring'
     frame.to_csv(root/'staging/public/monitoring_statistics.csv',index=False)
     for sid in sids:
@@ -250,6 +255,10 @@ def public_participant_contexts(root=None):
 
 def dispatch(data,start,end,title,language='en',append_october=False,contexts=None):
     sub,metrics,lookup=section_data(data,start,end)
+    if contexts is None:
+        contexts = public_participant_contexts()
+    tested_paths = len(metrics)
+    family_size = int(lookup.iloc[0].family_size)
     period=metrics.sort_values('period_pct',ascending=False); cumulative=metrics.sort_values('cumulative_pct',ascending=False)
     best,leader=period.iloc[0],cumulative.iloc[0]
     tao=data['nav'].loc[start:end,'BENCHMARK_taotie'];ghost=data['nav'].loc[start:end,'BENCHMARK_ghost_taotie']
@@ -274,43 +283,55 @@ def dispatch(data,start,end,title,language='en',append_october=False,contexts=No
         f'{start} → {end}: {len(sub)-1} return sessions, {len(sub)} NAV observations including the reporting anchor; {rebalances} scheduled rebalance'+('s.' if rebalances!=1 else '.'),
         f'Period leader {best.path}: {best.period_pct:+.4f}%; end NAV {best.nav:.6f}.',
         f'Cumulative leader {leader.path}: {leader.cumulative_pct:+.4f}%; end NAV {leader.nav:.6f}.',
-        f'{positive}/168 full-season contestant paths gained during this segment; median path return {metrics.period_pct.median():+.4f}%.',
+        f'{positive}/{tested_paths} full-season paths gained during this segment. The median was {metrics.period_pct.median():+.4f}%.',
         f'Taotie {tao_ret:+.4f}% for the segment, end NAV {tao.iloc[-1]:.6f}; Ghost scenario {ghost_ret:+.4f}%, NAV {ghost.iloc[-1]:.6f}.',
         f'Cumulative leader raw p={ptext(leader.raw_p)}, Bonferroni p={ptext(leader.bonferroni_p)}; N={count:,} per matched random spec.',
-        f'At this cutoff: {raw}/168 full-season paths with raw p<0.05 and {bonf}/168 with Bonferroni p<0.05 in this pool, within the visible 840-item family.'
+        f'At this cutoff, {raw}/{tested_paths} paths had raw p<0.05 and {bonf}/{tested_paths} had Bonferroni p<0.05 within the {family_size:,}-item five-pool family.'
     ]
     if market_ret is not None: facts.insert(4,f'Market index segment return {market_ret:+.4f}%; end normalized NAV {market.loc[end]:.6f}.')
     if zh:
         facts=[f'{start} 至 {end}：{len(sub)-1} 个收益交易日，含报告锚点共 {len(sub)} 个净值观察；{rebalances} 次计划调仓。',
             f'区间第一 {best.path}：{best.period_pct:+.4f}%，期末 NAV {best.nav:.6f}。',
             f'累计第一 {leader.path}：{leader.cumulative_pct:+.4f}%，期末 NAV {leader.nav:.6f}。',
-            f'168 条全季动物路径中 {positive} 条区间盈利；区间收益中位数 {metrics.period_pct.median():+.4f}%。',
+            f'{tested_paths} 条全季动物路径中 {positive} 条区间盈利，区间收益中位数为 {metrics.period_pct.median():+.4f}%。',
             f'Taotie 区间 {tao_ret:+.4f}%，期末 NAV {tao.iloc[-1]:.6f}；Ghost 情景 {ghost_ret:+.4f}%，NAV {ghost.iloc[-1]:.6f}。',
             f'累计领先路径原始 p={ptext(leader.raw_p)}，Bonferroni p={ptext(leader.bonferroni_p)}；对应随机规格 N={count:,}。',
-            f'本池全季路径截至该日：{raw}/168 原始 p<0.05，{bonf}/168 Bonferroni p<0.05；校正族仍包含全部五池 840 项。']
+            f'本池 {raw}/{tested_paths} 条全季路径的原始 p<0.05，{bonf}/{tested_paths} 条在五池 {family_size:,} 项校正中 Bonferroni p<0.05。']
         if market_ret is not None:facts.insert(4,f'市场指数区间 {market_ret:+.4f}%，期末归一化 NAV {market.loc[end]:.6f}。')
     intro=(f'本篇采用统一修复版日线引擎与冻结输入；历史重建使用留存的周原始信号，后续增量保留此前净值与成交。报告窗口锚点 {start}，截止 {end}。全部收益采用净值比率；收益差为百分点。历史回放或事后完成的报告不构成执行前已作承诺的证据。' if zh else
         f'This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed history uses preserved weekly raw signals; subsequent increments retain earlier NAV and trades. Reporting anchor: {start}; cutoff: {end}. Period returns are NAV ratios; differences in returns are percentage points. A historical replay or completed report does not establish a pre-market commitment.')
+    retrospective = [cid for cid in model.contestant if contexts.get(cid, {}).get('integrity_class') == 'RETROSPECTIVE']
+    if retrospective:
+        names = ', '.join(retrospective)
+        anchor = data['nav'].index[0]
+        intro += (f' {names} 自 {anchor} 起参加全季历史回放。' if zh else
+                  f' {names} enter the full-season standings through retrospective replay from {anchor}.')
+        month = contexts[retrospective[0]].get('training_month')
+        if (isinstance(month, str) and re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', month)
+                and all(contexts[cid].get('training_mode') == 'fusion' and contexts[cid].get('training_month') == month
+                        for cid in retrospective)):
+            date = pd.Timestamp(month)
+            intro += (f' 这些参赛者均为 {date.year} 年 {date.month} 月训练的融合模型。' if zh else
+                      f' They are fusion models trained in {date:%B %Y}.')
     text=f'# {title}\n\n{intro}\n\n'+('## ⚡ 战报速读 (TL;DR)' if zh else '## ⚡ TL;DR')+'\n\n'+'\n'.join('- '+f for f in facts)+'\n\n'
     text+=('## 区间与累计排名\n\n区间前十：\n\n' if zh else '## Period and cumulative standings\n\nTop ten for the reporting segment:\n\n')+table(period.head(10)[top_columns])+'\n\n'
     text+=('累计前十（截至本篇截止）：\n\n' if zh else 'Top ten cumulatively through this cutoff:\n\n')+table(cumulative.head(10)[top_columns])+'\n\n'
     text+=('区间后五：\n\n' if zh else 'Bottom five for the segment:\n\n')+table(period.tail(5)[top_columns])+'\n\n'
-    text+=('## 六个全季参与者 A–F\n\n每个参与者包含全部 28 个动物，不按获胜组合筛选；后入场参与者在下文按独立窗口报告。\n\n' if zh else '## Six full-season contestants: A–F\n\nEach row includes all 28 animals; no selection of winning combinations. Later entrants are reported separately below.\n\n')+table(model)+'\n\n'
-    text+=('## 全部动物策略\n\n每行汇总六个全季模型的区间收益；范围体现模型与策略的交互。\n\n' if zh else '## All animal policies\n\nEach row summarizes segment returns across the six full-season contestants; the range describes contestant-policy interaction.\n\n')+table(animals)+'\n\n'
-    mechanism=(f'TopK=5/DropN=1 在六模型间的区间收益跨度为 {spread:.4f} 个百分点；仅凭单个优胜路径不能认定集中度有普遍优势。Rabbit 的 DropN 控制每周可替换数量，并不是更高的交易频率。Sloth 的延迟及冷启动现金和 Snail 的暖启动旧信号会同时改变敞口与路径，因此这里只评价完整策略，不将差额归因于纯预测半衰期。Meerkat 分位带与反向 Koala 的表现应结合上表全模型分布阅读。\n\n模型级均值衡量跨动物的一致性，最优行只描述本窗口的实现收益。宽池与窄池的可选集合、费用、整手约束、现金暴露及模型信号截面共同影响结果；这些结果不识别单一宏观原因，也不揭示模型架构。' if zh else
+    text+=('## 全季参与者\n\n每行汇总一位参与者的全部 28 个动物。\n\n' if zh else '## Full-season contestants\n\nEach row includes all 28 animals for one contestant.\n\n')+table(model)+'\n\n'
+    text+=('## 全部动物策略\n\n每行汇总一个动物在所有全季参与者中的区间收益。\n\n' if zh else '## All animal policies\n\nEach row summarizes segment returns for one animal across all full-season contestants.\n\n')+table(animals)+'\n\n'
+    mechanism=(f'TopK=5/DropN=1 在全季参与者之间的区间收益跨度为 {spread:.4f} 个百分点。Rabbit 的 DropN 控制每周可替换数量。Sloth 的延迟与冷启动现金、Snail 的暖启动信号会同时改变敞口与路径。Meerkat 分位带与反向 Koala 的表现可结合上表全季参与者分布阅读。\n\n模型级均值衡量跨动物的一致性，最优行描述本窗口的实现收益。股票池、费用、整手约束、现金暴露及信号截面共同影响结果。' if zh else
         f'The TopK=5/DropN=1 segment spread across contestants is {spread:.4f} percentage points. A winning concentrated path does not establish a universal concentration advantage. Rabbit DropN changes weekly replacement capacity, not trading frequency. Sloth delay and cold-start cash, and Snail warm-start stale signals, jointly alter exposure and path dependence; these are whole-strategy comparisons, not an identified prediction half-life. Percentile Meerkats and inverted Koala should be read against the full contestant distribution above.\n\nContestant averages describe consistency across animals; the best row describes realized performance in this window. Pool membership, fees, lots, cash exposure and signal cross-sections all contribute to differences across environments. The results do not identify a single macro cause or disclose contestant architecture.')
     text+=('## 机制解释与边界\n\n' if zh else '## Mechanisms and interpretation\n\n')+mechanism+'\n\n'
-    method=(f'猴群只按 TopK/DropN 匹配，保留十随机规格和一确定性被动参考，不增加延迟、暖冷启动、反向或分位专用种类。上表 p 使用从开场锚点累计的收益，并非区间收益 p；上尾 k 包含相等，p=(k+1)/(N+1)。N={count:,} 的最小 p 为 {1/(count+1):.8g}，不能写成零。Bonferroni/Holm/BH/BY 另行保存，840 项阈值为 {0.05/840:.8g}，严格小于。当前正式数量下至多 4 个超越可通过 Bonferroni。猴群现金与持仓跨周延续，按每个交易日保存真实净值和分位数，周结值用于报告切段。过去截止与反复日度或周度监测为描述性统计，未对所有历史窗口再次控制联合家族错误，也未计入隐含研究筛选。Monte Carlo 区间只衡量模拟尾概率误差，不增加真实市场样本。\n\n撮合采用当日有限正报价，缺价不卖出注销持仓；估值允许最近有效收盘价并记陈旧次数。成员身份与可负担筛选分离；周五冻结意图，周一撮合。Taotie 使用普通账户资本比例 1.0 与相同分配机制，Ghost 是较低资本粒度摩擦情景，不是无费用纯等权。换手口径为买卖双边成交总额除以周初资产。\n\n本版仍属日线研究：全日成交量只是事后可交易性代理；缺少完整可靠的企业行为、开盘方向限制及容量信息。没有把因子变化猜成分红，也没有混用复权单位与未调整股数来宣称修复总回报。严格执行模式在数据覆盖不足时拒绝运行。' if zh else
-        f'Matching uses TopK/DropN only: ten random specifications and one deterministic passive reference. Delay, warm/cold starts, inversion and percentile selection do not introduce extra species. The p values above test cumulative returns from inception, not segment returns. The upper tail includes ties: p=(k+1)/(N+1). At N={count:,}, minimum p is {1/(count+1):.8g}, never zero. Bonferroni/Holm/BH/BY are stored separately. The 840-item raw threshold is {0.05/840:.8g}, with strict inequality; at the formal count, up to four exceedances can pass Bonferroni. The same monkeys retain cash and positions across weeks; actual daily NAV and pointwise quantiles are saved, while weekly settlements define reporting segments. Earlier cutoffs and repeated daily or weekly reviews are descriptive monitoring. Correction does not cover all historical windows jointly or hidden prior research selection. Monte Carlo intervals measure simulation tail uncertainty and add no market history.\n\nExecution requires finite positive same-day quotes; missing-price sells retain the position. Valuation may carry the last valid close with stale-mark counts. Pool membership is separate from affordability. Decision-close intent is frozen before Monday execution. Taotie uses a 1.0 standard-account capital ratio and the same allocation policy. Ghost is a capital-granularity scenario, not a costless equal-weight index. Turnover is gross buys plus gross sells divided by starting assets.\n\nThis remains daily-bar research: full-day volume is a retrospective tradability proxy. Complete verified corporate-action, opening direction-limit and capacity data are unavailable. Factor changes are not guessed into dividend payments, and adjusted prices are not mixed with unchanged nominal shares to claim a total-return repair. Strict execution fails its preflight without required coverage.')
+    method=(f'猴群只按 TopK/DropN 匹配，保留十随机规格和一确定性被动参考，不增加延迟、暖冷启动、反向或分位专用种类。上表 p 使用从开场锚点累计的收益，并非区间收益 p；上尾 k 包含相等，p=(k+1)/(N+1)。N={count:,} 的最小 p 为 {1/(count+1):.8g}，不能写成零。Bonferroni/Holm/BH/BY 另行保存，{family_size:,} 项的 Bonferroni 原始 p 阈值为 {0.05/family_size:.8g}，取严格小于。猴群现金与持仓跨周延续，按每个交易日保存真实净值和分位数，周结值用于报告切段。过去截止与反复日度或周度监测为描述性统计，未对所有历史窗口再次控制联合家族错误，也未计入隐含研究筛选。Monte Carlo 区间只衡量模拟尾概率误差，不增加真实市场样本。\n\n撮合采用当日有限正报价，缺价不卖出注销持仓；估值允许最近有效收盘价并记陈旧次数。成员身份与可负担筛选分离；周五冻结意图，周一撮合。Taotie 使用普通账户资本比例 1.0 与相同分配机制，Ghost 是较低资本粒度摩擦情景，不是无费用纯等权。换手口径为买卖双边成交总额除以周初资产。\n\n本版仍属日线研究：全日成交量只是事后可交易性代理；缺少完整可靠的企业行为、开盘方向限制及容量信息。没有把因子变化猜成分红，也没有混用复权单位与未调整股数来宣称修复总回报。严格执行模式在数据覆盖不足时拒绝运行。' if zh else
+        f'Matching uses TopK/DropN only: ten random specifications and one deterministic passive reference. Delay, warm/cold starts, inversion and percentile selection do not introduce extra species. The p values above test cumulative returns from inception, not segment returns. The upper tail includes ties: p=(k+1)/(N+1). At N={count:,}, minimum p is {1/(count+1):.8g}, never zero. Bonferroni/Holm/BH/BY are stored separately. The Bonferroni raw threshold for {family_size:,} paths is {0.05/family_size:.8g}, with strict inequality. The same monkeys retain cash and positions across weeks; actual daily NAV and pointwise quantiles are saved, while weekly settlements define reporting segments. Earlier cutoffs and repeated daily or weekly reviews are descriptive monitoring. Correction does not cover all historical windows jointly or hidden prior research selection. Monte Carlo intervals measure simulation tail uncertainty and add no market history.\n\nExecution requires finite positive same-day quotes; missing-price sells retain the position. Valuation may carry the last valid close with stale-mark counts. Pool membership is separate from affordability. Decision-close intent is frozen before Monday execution. Taotie uses a 1.0 standard-account capital ratio and the same allocation policy. Ghost is a capital-granularity scenario, not a costless equal-weight index. Turnover is gross buys plus gross sells divided by starting assets.\n\nThis remains daily-bar research: full-day volume is a retrospective tradability proxy. Complete verified corporate-action, opening direction-limit and capacity data are unavailable. Factor changes are not guessed into dividend payments, and adjusted prices are not mixed with unchanged nominal shares to claim a total-return repair. Strict execution fails its preflight without required coverage.')
     text+=('## 随机检验与执行口径\n\n' if zh else '## Random-control and execution contract\n\n')+method+'\n\n'
     if append_october:
         sub_oct,oct_metrics,_=section_data(data,'2026-09-30','2026-10-09')
         text+=('## 十月独立附录\n\n9月30日收盘至10月9日包含2个收益交易日；周一休市不补调仓。下表单独报告十月区间，未混入九月收益。\n\n' if zh else '## Separate October appendix\n\nSeptember 30 close to October 9 contains two return sessions. The holiday Monday produces no makeup rebalance. October is reported separately from September.\n\n')+table(oct_metrics.sort_values('period_pct',ascending=False).head(10)[top_columns])+'\n'
-    if contexts is None:contexts=public_participant_contexts()
     observations=observation_windows(data['nav'],lookup.index,start,end,contexts)
     if observations:
-        text+=('## 观察参与者：本期与入场以来的同窗比较\n\n以下路径不进入全季累计排名和 840 项检验。参照对象采用公开声明的来源参与者（如有）、相同动物和完全相同的收盘锚点；差值为观察对象收益减参照收益，单位为百分点。两个窗口分别按净值比率计算，不能当作累计差距本期的变化；没有继承的随机检验 p 值。全部动物完整列出，变体不是独立市场样本。继承的旧信号队列可使延迟动物暂时与来源参与者相同，不能据此识别重训的长期效果。\n\n' if zh else
-               '## Observation participants: reporting and since-entry comparisons\n\nThese paths are excluded from full-season standings and the 840-item tests. The declared source participant is used as the reference when available, with the same animal and identical close anchors. Differences are observation returns minus reference returns in percentage points. Each window uses its own NAV ratio; the segment return difference is not the change in a cumulative gap. No inherited random-control p value is assigned. All animals remain visible, and variants are not independent market samples. Inherited signal queues can leave delayed animals temporarily equal to their source; this does not identify long-term retraining benefits.\n\n')
+        text+=('## 观察参与者：本期与入场以来的同窗比较\n\n以下路径不进入全季累计排名和全季累计检验。参照对象采用公开声明的来源参与者（如有）、相同动物和完全相同的收盘锚点；差值为观察对象收益减参照收益，单位为百分点。两个窗口分别按净值比率计算，不能当作累计差距本期的变化；没有继承的随机检验 p 值。全部动物完整列出，变体不是独立市场样本。继承的旧信号队列可使延迟动物暂时与来源参与者相同，不能据此识别重训的长期效果。\n\n' if zh else
+               '## Observation participants: reporting and since-entry comparisons\n\nThese paths are excluded from full-season standings and cumulative full-season tests. The declared source participant is used as the reference when available, with the same animal and identical close anchors. Differences are observation returns minus reference returns in percentage points. Each window uses its own NAV ratio; the segment return difference is not the change in a cumulative gap. No inherited random-control p value is assigned. All animals remain visible, and variants are not independent market samples. Inherited signal queues can leave delayed animals temporarily equal to their source; this does not identify long-term retraining benefits.\n\n')
         for participant in sorted({r['path'].rsplit('_',1)[0] for r in observations}):
             context=contexts.get(participant,{})
             if context.get('retrained_from'):
@@ -320,7 +341,7 @@ def dispatch(data,start,end,title,language='en',append_october=False,contexts=No
             if not selected:continue
             heading=('本期共同窗口' if label=='reporting_segment' else '入场以来共同窗口') if zh else ('Reporting segment' if label=='reporting_segment' else 'Since entry')
             text+=f'### {heading}\n\n'+table(pd.DataFrame(selected).drop(columns='window'))+'\n\n'
-    return text.rstrip()+"\n",dict(leader=leader.path,nav=float(leader.nav),return_pct=float(leader.cumulative_pct),period_leader=best.path,period_return_pct=float(best.period_pct),positive=positive,sessions=len(sub)-1,raw=raw,bonferroni=bonf)
+    return text.rstrip()+"\n",dict(leader=leader.path,nav=float(leader.nav),return_pct=float(leader.cumulative_pct),period_leader=best.path,period_return_pct=float(best.period_pct),positive=positive,sessions=len(sub)-1,raw=raw,bonferroni=bonf,tested_paths=tested_paths,family_size=family_size)
 
 
 def write_dispatch_index(directory, end_date, language='en'):
@@ -357,8 +378,8 @@ def write_dispatch_index(directory, end_date, language='en'):
         reports.append((key,title,path.name))
     reports.sort(key=lambda item:item[0],reverse=True)
     heading='斗技场战报索引' if zh else 'Arena dispatch index'
-    intro=(f'当前结果截止 **{end_date}**。原始全季比较族仍为五池 840 项；后入场参与者采用独立观察窗口。每池十个随机 TopK/DropN 规格、每规格 100,000 条路径，另有一条确定性参考（p 为 N/A）。周收益与累计检验不混用；历史回放不构成事前承诺。' if zh else
-           f'Current results end at **{end_date}**. The original full-season comparison family remains 840 across five pools; later entrants use separate observation windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.')
+    intro=(f'当前结果截止 **{end_date}**。五池共同校正覆盖当前全季参赛路径。观察参与者采用各自的入场窗口。每池十个随机 TopK/DropN 规格、每规格 100,000 条路径，另有一条确定性参考（p 为 N/A）。周收益与累计检验不混用；历史回放不构成事前承诺。' if zh else
+           f'Current results end at **{end_date}**. Joint correction covers the current full-season paths across all five pools. Observation participants have their own entry windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.')
     sections=[]
     for group,label in ((2,'主池周报' if zh else 'csirun300 weekly episodes'),
                         (1,'其他四池周报' if zh else 'Other four pools: dated dispatches'),
@@ -371,8 +392,16 @@ def write_dispatch_index(directory, end_date, language='en'):
 def build_dispatches(root,datasets):
     staged=root/'staging'; summaries={}
     contexts=public_participant_contexts(root)
+    for old in (root/'legacy/chronicles/zh').glob('*.md'):
+        target = staged/'chronicles/zh'/old.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(old, target)
     for sid,data in datasets.items():
         cfg=data['cfg']; entries=cfg.raw_dict.setdefault('dispatches',{}).setdefault('episodes',[])
+        participants = data['runner'].registry.list_contestants()
+        pool_description = cfg.description.split(';', 1)[0].split('. Each participant', 1)[0]
+        cfg.description = f'{pool_description}. Each participant runs all 28 policies. Current field has {len(participants)} anonymous participants.'
+        cfg.raw_dict['description'] = cfg.description
         latest_end=data['dates'][-1]
         if not any(str(e.get('date'))==latest_end for e in entries):
             if sid=='season_01':
@@ -393,9 +422,6 @@ def build_dispatches(root,datasets):
                 shutil.copy2(prior_source,target)
                 web=staged/'web'/file;web.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(prior_source,web)
-                for old in (root/'legacy/chronicles/zh').glob('*.md'):
-                    target=staged/'chronicles/zh'/old.name
-                    target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(old,target)
                 continue
             if end=='2026-08-28': start='2026-07-03'
             elif '_m3' in file: start='2026-08-28'
@@ -430,14 +456,14 @@ def build_dispatches(root,datasets):
             'nature_label':'Retrospective repair using preserved historical signals; daily-bar execution research.',
             'leader_summary':f"Full-season leader {latest['leader']} at NAV {latest['nav']:.4f} ({latest['return_pct']:+.2f}%). Reporting segment {latest_start} to {latest_end}: {latest['period_leader']} at {latest['period_return_pct']:+.2f}%."}
         d['climate']={'tag':'Reporting Window Review','status_badge':'Released','title':f'{latest_start} to {latest_end}',
-            'summary':f"{latest_start} ~ {latest_end}: {latest['positive']}/168 full-season contestant paths positive. All statistics use the repaired execution policy and 100,000 matched random controls per spec.",
-            'bullets':[f"{latest['raw']}/168 full-season paths with raw cumulative p<0.05 in this pool; {latest['bonferroni']}/168 with Bonferroni p<0.05 within the complete 840-item family.",
+            'summary':f"From {latest_start} to {latest_end}, {latest['positive']}/{latest['tested_paths']} full-season paths gained. Statistics use 100,000 matched random controls per specification.",
+            'bullets':[f"Raw cumulative p<0.05 for {latest['raw']}/{latest['tested_paths']} paths in this pool. Bonferroni p<0.05 for {latest['bonferroni']}/{latest['tested_paths']} paths within the {latest['family_size']:,}-item family.",
                 'Past dispatches are retrospectively recalculated; historical pre-market commitment is not established.',
                 'Daily-bar research lacks complete verified corporate actions and opening direction-limit data.'],
             'decrypt_label':f'Current results through {latest_end}; earlier dispatches retain their cutoffs'}
-        cfg.raw_dict.setdefault('banner',{})['proof_text']='Repaired daily-bar research: 10 random TopK/DropN specs × 100,000 controls per pool, plus one deterministic passive reference. Complete visible family: 840 comparisons.'
-        path=staged/'seasons'/sid/'season_config.yaml';path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(yaml.safe_dump(cfg.raw_dict,sort_keys=False,allow_unicode=True))
+        cfg.raw_dict.setdefault('banner',{})['proof_text'] = (
+            'Daily-bar research with 100,000 controls per random specification and one deterministic passive reference per pool. '
+            f'The five-pool test family contains {latest["family_size"]:,} comparisons.')
     # Draft season retains its future horizon, receives only effective rule configuration.
     for sid in set(SeasonManager.list_seasons())-set(datasets):
         cfg=effective_config(sid)
@@ -489,6 +515,9 @@ def publish(root,sids,end_date,count):
         public_manifests=root/'staging/manifests/public'
         data['exporter'].export_web_payload(data['cfg'],web_output_path=output,publish_auxiliary=False,
             manifests_public_dir=public_manifests if public_manifests.exists() else None)
+        season_config = root/'staging/seasons'/sid/'season_config.yaml'
+        season_config.parent.mkdir(parents=True, exist_ok=True)
+        season_config.write_text(yaml.safe_dump(data['cfg'].raw_dict, sort_keys=False, allow_unicode=True))
         content=output.read_text();outputs.append(content)
         payload=json.loads(content.split(f'window.ARENA_SEASONS_DATA["{sid}"] = ',1)[1].rstrip().rstrip(';'))
         meta=payload['meta']

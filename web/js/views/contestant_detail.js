@@ -89,6 +89,7 @@ window.ContestantDetailView = {
       const fingerprints = window.arenaAdapter.getContestantFingerprints(this.activeContestantId);
       const paths = window.arenaAdapter.getFilteredPaths({ contestantId: this.activeContestantId });
       const observed=!!contestant.observation_start;
+      const retrospective = contestant.integrity_class === 'RETROSPECTIVE';
       const observationStart=contestant.observation_start||seasonMeta.anchor_date;
 
       // Calculate stats
@@ -109,12 +110,12 @@ window.ContestantDetailView = {
               <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap;">
                 <h1 class="view-title">${contestant.anonymous_name || contestant.display_name || contestant.contestant_id}</h1>
                 <span class="badge ${contestant.status === 'RETIRED' ? 'badge-danger' : 'badge-primary'}">${contestant.status || 'BENCHMARKED'}</span>
-                <span class="badge badge-neutral">${contestant.family || 'Alpha Family'}</span>
+                ${retrospective ? '' : `<span class="badge badge-neutral">${contestant.family || 'Alpha Family'}</span>
                 <button class="chart-spec-pill" onclick="window.ArenaSpecDrawer && window.ArenaSpecDrawer.open('Contestants')">
                   <span>🧬 Field Guide Model Specs</span>
-                </button>
+                </button>`}
               </div>
-              <p class="view-subtitle">${observed ? (contestant.retrained_from ? 'Retrained from '+contestant.retrained_from+' · ' : '')+'Observation since '+observationStart : 'Participant background and 28-animal execution stress tests'}</p>
+              <p class="view-subtitle">${retrospective ? [contestant.bio, `Full-season replay from ${observationStart}`].filter(Boolean).join(' ') : observed ? (contestant.retrained_from ? 'Retrained from '+contestant.retrained_from+' · ' : '')+'Observation since '+observationStart : 'Participant background and 28-animal execution stress tests'}</p>
             </div>
 
             <!-- Model Switcher Chips -->
@@ -128,7 +129,7 @@ window.ContestantDetailView = {
                   return `
                     <button class="btn identity-badge ${isActive ? 'is-active' : ''} contestant-switch-btn"
                             data-cid="${cid}" style="--identity-color:${window.ArenaColors.subject(cid)}; padding: 4px 10px; font-size: 11px; font-weight: 600;">
-                      ${c.display_name || c.anonymous_name || cid} <span style="font-size: 10px; opacity: 0.75; margin-left: 2px;">[${familyTag}]</span>
+                      ${c.display_name || c.anonymous_name || cid} ${c.integrity_class === 'RETROSPECTIVE' ? '' : `<span style="font-size: 10px; opacity: 0.75; margin-left: 2px;">[${familyTag}]</span>`}
                     </button>
                   `;
                 }).join('')}
@@ -138,8 +139,8 @@ window.ContestantDetailView = {
         </div>
 
         <!-- Two Pillars: Historical Context vs Arena OOS Performance -->
-        <div class="grid-2col" style="margin-bottom: 24px;">
-          ${observed ? this.renderRetrainingContext(contestant,seasonMeta) : `          <!-- 1. Historical Biography: Context Prior to Arena -->
+        <div class="${retrospective ? '' : 'grid-2col'}" style="margin-bottom: 24px;">
+          ${retrospective ? '' : observed ? this.renderRetrainingContext(contestant,seasonMeta) : `          <!-- 1. Historical Biography: Context Prior to Arena -->
           <div class="card" style="border-left: 4px solid var(--accent-warning);">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
               <h3 style="font-size: 15px; font-weight: 700; color: var(--accent-warning); display: flex; align-items: center; gap: 8px; margin: 0;">

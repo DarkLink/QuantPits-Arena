@@ -162,6 +162,16 @@ class ArenaDataAdapter {
         c.retire_date=null;c.retire_reason=null;c.architecture_type=null;
         c.lineage='Anonymous';c.historical_metric_basis=null;
       }
+      if (c.integrity_class === 'RETROSPECTIVE') {
+        c.status = 'REPLAY';
+        c.bio = null;
+        if (c.training_mode === 'fusion' && /^\d{4}-(0[1-9]|1[0-2])$/.test(c.training_month)) {
+          const date = new Date(`${c.training_month}-01T00:00:00Z`);
+          const month = date.toLocaleDateString('en-US', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+          c.bio = `Fusion model trained in ${month}.`;
+        }
+        c.retire_date = c.retire_reason = c.architecture_type = c.historical_metric_basis = null;
+      }
 
       this.contestantMap.set(c.contestant_id, c);
       this.contestantMap.set(c.id, c);
@@ -1148,6 +1158,7 @@ class ArenaDataAdapter {
       observationPaths: observationPaths.length,
       referencePaths: this.paths.filter(p => p.contestant_id === 'BENCHMARK').length,
       testedPaths: tested.length,
+      testFamilySize: tested.find(p => p.family_size > 0)?.family_size ?? null,
       statSignificantCount: sigCount,
       statSignificantPct: sigPct,
       topReturn: topRet,

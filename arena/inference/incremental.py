@@ -19,6 +19,11 @@ from arena.inference.batch_infer import run_batch_inference
 from arena.inference.cache import prediction_cache_path
 
 
+def registered_start(contestant):
+    return getattr(contestant, 'observation_start', None) or (
+        contestant.arena_eligible_from if getattr(contestant, 'inference_adapter', None) == 'registered' else None)
+
+
 def extend_predictions(market: str, end_date: str, output_file=None, registry=None) -> Path:
     """Validate a complete extension before atomically replacing the local cache.
 
@@ -45,7 +50,7 @@ def extend_predictions(market: str, end_date: str, output_file=None, registry=No
         cid = contestant.contestant_id
         alias = registry.get_anonymous_id(cid)
         cached = existing.get(cid, existing.get(alias))
-        first_signal = getattr(contestant, 'observation_start', None)
+        first_signal = registered_start(contestant)
         if not cached and not first_signal:
             raise ValueError(f"{alias}: missing historical prediction cache")
         cached = cached or {}
@@ -80,7 +85,7 @@ def extend_predictions(market: str, end_date: str, output_file=None, registry=No
     with tempfile.TemporaryDirectory(prefix="incremental_", dir=out_file.parent) as staging:
         staged_file = Path(staging) / "predictions.pkl"
         legacy_missing = set().union(*(missing_by_id[c.contestant_id] for c in contestants
-                                      if not getattr(c, 'observation_start', None)))
+                                      if not registered_start(c)))
         inferred = {}
         if legacy_missing:
             from arena.state import atomic_pickle
@@ -88,7 +93,7 @@ def extend_predictions(market: str, end_date: str, output_file=None, registry=No
             signature.update((Path(__file__).with_name('batch_infer.py')).read_bytes())
             signature.update((Path(__file__).with_name('registered.py')).read_bytes())
             for participant in contestants:
-                if getattr(participant, 'observation_start', None):
+                if registered_start(participant):
                     continue
                 for member in participant.members:
                     paths = [REPO_ROOT/member.workflow_yaml]
@@ -115,9 +120,13 @@ def extend_predictions(market: str, end_date: str, output_file=None, registry=No
                 with staged_file.open("rb") as stream:
                     inferred = pickle.load(stream)
                 atomic_pickle(resume_file, dict(signature=signature.hexdigest(),predictions=inferred))
+        if any(missing_by_id[c.contestant_id] and 'score_plan' in getattr(c, 'adapter_config', {})
+               for c in contestants):
+            from arena.inference.batch_infer import patch_graph_temporal_adapter
+            patch_graph_temporal_adapter()
         for contestant in contestants:
             missing = missing_by_id[contestant.contestant_id]
-            if getattr(contestant, 'observation_start', None) and missing:
+            if registered_start(contestant) and missing:
                 from arena.inference.registered import infer_registered
                 # An append may straddle a monthly activation. Route each missing
                 # interval to its dated assets while installing the cache once.

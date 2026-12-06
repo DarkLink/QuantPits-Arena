@@ -20,7 +20,7 @@ window.LandingView = {
         </div>
         <h1 class="hero-title">Where Quantitative Strategies Face the Execution Zoo</h1>
         <p class="hero-description">
-          An empirical laboratory for anonymous quantitative participants across 28 handlers. Every observation window starts at NAV 1.0000. The six full-season participants retain their 840-item comparison family across five pools; later entrants have separate observation windows and can be compared from a common start. Each pool contains ten random specifications with 100,000 controls each, plus a deterministic passive reference. Results remain daily-bar research.
+          An empirical laboratory for anonymous quantitative participants across 28 handlers. Full-season comparisons share the same starting NAV of 1.0000. Each pool has ten random specifications with 100,000 controls each and a deterministic passive reference.
         </p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="window.appRouter.navigate('overview')">

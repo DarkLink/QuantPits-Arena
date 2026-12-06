@@ -354,6 +354,15 @@ class DualTierExporter:
                 with open(mf, "r", encoding="utf-8") as f:
                     data = yaml.safe_load(f) or {}
                     cid = data.get("contestant_id", mf.stem)
+                    if data.get('integrity_class') == 'RETROSPECTIVE':
+                        contestants.append(dict(contestant_id=cid, display_name=cid, family='Anonymous',
+                            integrity_class='RETROSPECTIVE', arena_eligible_from=data['arena_eligible_from'],
+                            statistics_eligible=data.get('statistics_eligible', True)))
+                        month = data.get('training_month', '')
+                        if (data.get('training_mode') == 'fusion' and isinstance(month, str)
+                                and re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])', month)):
+                            contestants[-1].update(training_mode='fusion', training_month=month)
+                        continue
                     contestants.append({
                         "contestant_id": cid,
                         "display_name": data.get("display_name", cid),

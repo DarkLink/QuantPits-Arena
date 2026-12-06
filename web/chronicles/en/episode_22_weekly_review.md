@@ -1,25 +1,17 @@
-# Episode 22 — From 815 Gainers to 29
+# Episode 22 — Weekly review through 2026-12-04
 
-This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed history uses preserved weekly raw signals; subsequent increments retain earlier NAV and trades. Reporting anchor: 2026-11-27; cutoff: 2026-12-04. Period returns are NAV ratios; differences in returns are percentage points. A historical replay or completed report does not establish a pre-market commitment.
+This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed history uses preserved weekly raw signals; subsequent increments retain earlier NAV and trades. Reporting anchor: 2026-11-27; cutoff: 2026-12-04. Period returns are NAV ratios; differences in returns are percentage points. A historical replay or completed report does not establish a pre-market commitment. CONTESTANT_I, CONTESTANT_J, CONTESTANT_K enter the full-season standings through retrospective replay from 2026-07-03. They are fusion models trained in June 2026.
 
 ## ⚡ TL;DR
 
 - 2026-11-27 → 2026-12-04: 5 return sessions, 6 NAV observations including the reporting anchor; 1 scheduled rebalance.
 - Period leader CONTESTANT_B_eagle-5-1: +4.3929%; end NAV 1.264497.
 - Cumulative leader CONTESTANT_B_eagle-5-1: +26.4497%; end NAV 1.264497.
-- 64/168 full-season contestant paths gained during this segment; median path return -0.3531%.
+- 117/252 full-season paths gained during this segment. The median was -0.0853%.
 - Market index segment return -1.4095%; end normalized NAV 0.827272.
 - Taotie -0.6065% for the segment, end NAV 0.991126; Ghost scenario -0.4682%, NAV 0.925761.
-- Cumulative leader raw p=0.000169998, Bonferroni p=0.142799; N=100,000 per matched random spec.
-- At this cutoff: 76/168 full-season paths with raw p<0.05 and 44/168 with Bonferroni p<0.05 in this pool, within the visible 840-item family.
-
-## This week in the pool
-
-The November 27 close decision was executed at November 30 open. 64 of 168 full-season paths gained through December 4 close. The index returned -1.4095% and Taotie -0.6065%. Taotie averaged 43.1116% cash at the five closes and held 158 names at the cutoff.
-
-Across all five pools, 815 of 840 full-season paths gained on November 30 and 29 gained on December 4. Eagles won the week in all five pools. B’s Eagle-5-1 kept the csirun300 cumulative lead and ended 3.4431 percentage points ahead of second place.
-
-For Robot, G minus A was +0.2129 percentage points this week and +5.7873 from October 9. H minus G was -0.3934 points this week and -2.4961 from October 30. The formerly equal H/G Sloth-4 and Snail-4 curves now differ on their common window.
+- Cumulative leader raw p=0.000169998, Bonferroni p=0.214198; N=100,000 per matched random spec.
+- At this cutoff, 142/252 paths had raw p<0.05 and 78/252 had Bonferroni p<0.05 within the 1,260-item five-pool family.
 
 ## Period and cumulative standings
 
@@ -27,31 +19,31 @@ Top ten for the reporting segment:
 
 | path | period_pct | cumulative_pct | nav | period_mdd_pct | raw_p | bonferroni_p |
 | --- | --- | --- | --- | --- | --- | --- |
-| CONTESTANT_B_eagle-5-1 | 4.3929 | 26.4497 | 1.2645 | 3.7204 | 0.000169998 | 0.142799 |
+| CONTESTANT_B_eagle-5-1 | 4.3929 | 26.4497 | 1.2645 | 3.7204 | 0.000169998 | 0.214198 |
+| CONTESTANT_J_eagle-5-1 | 3.2968 | 0.0374 | 1.0004 | 5.6256 | 0.153898 | 1 |
 | CONTESTANT_D_eagle-5-1 | 3.2289 | 17.1253 | 1.1713 | 4.1292 | 0.00279997 | 1 |
 | CONTESTANT_A_eagle-11-2 | 2.6542 | -4.8988 | 0.9510 | 6.0118 | 0.271017 | 1 |
 | CONTESTANT_C_eagle-5-1 | 2.6539 | 12.4452 | 1.1245 | 3.8096 | 0.0098899 | 1 |
-| CONTESTANT_D_eagle-11-2 | 2.5953 | 22.3553 | 1.2236 | 2.1894 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_D_rabbit-2 | 2.4845 | 15.8916 | 1.1589 | 0.3049 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_D_rabbit-1 | 2.4072 | 19.0621 | 1.1906 | 0.2979 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_A_rabbit-2 | 2.3495 | 9.9663 | 1.0997 | 1.1939 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_A_eagle-5-1 | 2.2135 | -20.7883 | 0.7921 | 5.3738 | 0.912331 | 1 |
-| CONTESTANT_B_rabbit-2 | 2.1472 | 20.7225 | 1.2072 | 0.3976 | 9.9999e-06 | 0.00839992 |
+| CONTESTANT_D_eagle-11-2 | 2.5953 | 22.3553 | 1.2236 | 2.1894 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_D_rabbit-2 | 2.4845 | 15.8916 | 1.1589 | 0.3049 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_D_rabbit-1 | 2.4072 | 19.0621 | 1.1906 | 0.2979 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_A_rabbit-2 | 2.3495 | 9.9663 | 1.0997 | 1.1939 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_J_eagle-11-2 | 2.2504 | 10.1937 | 1.1019 | 2.7481 | 0.00098999 | 1 |
 
 Top ten cumulatively through this cutoff:
 
 | path | period_pct | cumulative_pct | nav | period_mdd_pct | raw_p | bonferroni_p |
 | --- | --- | --- | --- | --- | --- | --- |
-| CONTESTANT_B_eagle-5-1 | 4.3929 | 26.4497 | 1.2645 | 3.7204 | 0.000169998 | 0.142799 |
-| CONTESTANT_B_eagle-11-2 | 1.9037 | 23.0066 | 1.2301 | 2.1433 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_B_rabbit-1 | 1.8143 | 22.5440 | 1.2254 | 0.7260 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_D_eagle-11-2 | 2.5953 | 22.3553 | 1.2236 | 2.1894 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_B_rabbit-2 | 2.1472 | 20.7225 | 1.2072 | 0.3976 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_B_robot | 1.1865 | 20.3181 | 1.2032 | 2.0709 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_D_rabbit-1 | 2.4072 | 19.0621 | 1.1906 | 0.2979 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_D_eagle-5-1 | 3.2289 | 17.1253 | 1.1713 | 4.1292 | 0.00279997 | 1 |
-| CONTESTANT_D_rabbit-2 | 2.4845 | 15.8916 | 1.1589 | 0.3049 | 9.9999e-06 | 0.00839992 |
-| CONTESTANT_B_eagle-44-6 | 0.2133 | 15.6500 | 1.1565 | 1.0994 | 9.9999e-06 | 0.00839992 |
+| CONTESTANT_B_eagle-5-1 | 4.3929 | 26.4497 | 1.2645 | 3.7204 | 0.000169998 | 0.214198 |
+| CONTESTANT_B_eagle-11-2 | 1.9037 | 23.0066 | 1.2301 | 2.1433 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_B_rabbit-1 | 1.8143 | 22.5440 | 1.2254 | 0.7260 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_D_eagle-11-2 | 2.5953 | 22.3553 | 1.2236 | 2.1894 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_B_rabbit-2 | 2.1472 | 20.7225 | 1.2072 | 0.3976 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_B_robot | 1.1865 | 20.3181 | 1.2032 | 2.0709 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_J_rabbit-1 | 0.3398 | 19.2251 | 1.1923 | 2.1655 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_D_rabbit-1 | 2.4072 | 19.0621 | 1.1906 | 0.2979 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_K_rabbit-1 | 0.3739 | 18.7228 | 1.1872 | 2.0515 | 9.9999e-06 | 0.0125999 |
+| CONTESTANT_K_robot | 0.9259 | 17.4708 | 1.1747 | 2.1175 | 9.9999e-06 | 0.0125999 |
 
 Bottom five for the segment:
 
@@ -63,9 +55,9 @@ Bottom five for the segment:
 | CONTESTANT_E_rabbit-2 | -2.2554 | -8.5193 | 0.9148 | 2.7338 | 0.386386 | 1 |
 | CONTESTANT_B_meerkat-60 | -2.7697 | -14.9621 | 0.8504 | 2.7697 | 0.97044 | 1 |
 
-## Six full-season contestants: A–F
+## Full-season contestants
 
-Each row includes all 28 animals; no selection of winning combinations. Later entrants are reported separately below.
+Each row includes all 28 animals for one contestant.
 
 | contestant | mean_pct | median_pct | positive | best_pct | worst_pct | mean_mdd_pct |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,41 +67,44 @@ Each row includes all 28 animals; no selection of winning combinations. Later en
 | CONTESTANT_D | 0.5270 | 0.5858 | 20 | 3.2289 | -1.6975 | 1.5395 |
 | CONTESTANT_E | -1.1036 | -1.1717 | 1 | 0.4614 | -2.2554 | 2.1565 |
 | CONTESTANT_F | -0.9440 | -1.0354 | 2 | 0.9782 | -2.1812 | 1.7415 |
+| CONTESTANT_I | 0.3652 | 0.2955 | 17 | 2.0946 | -0.8911 | 1.7070 |
+| CONTESTANT_J | 0.3918 | 0.4372 | 20 | 3.2968 | -0.9106 | 1.7642 |
+| CONTESTANT_K | 0.1426 | 0.0680 | 16 | 1.7897 | -1.1274 | 1.8865 |
 
 ## All animal policies
 
-Each row summarizes segment returns across the six full-season contestants; the range describes contestant-policy interaction.
+Each row summarizes segment returns for one animal across all full-season contestants.
 
 | animal | mean_pct | median_pct | best_pct | worst_pct |
 | --- | --- | --- | --- | --- |
-| eagle-11-2 | 1.0194 | 1.8980 | 2.6542 | -1.6526 |
-| eagle-44-6 | -0.2963 | 0.0513 | 0.5548 | -1.5799 |
-| eagle-5-1 | 1.8354 | 2.4337 | 4.3929 | -1.4557 |
-| eagle-66-9 | -0.3890 | -0.0601 | 0.6868 | -1.7778 |
-| eagle-88-12 | -0.5602 | -0.5586 | 0.2842 | -1.3645 |
-| koala | -0.1583 | -0.3531 | 0.8658 | -1.0516 |
-| meerkat-10 | -0.4332 | -0.3482 | 0.7092 | -1.8272 |
-| meerkat-20 | -0.2525 | -0.3760 | 0.9118 | -1.0846 |
-| meerkat-30 | -0.2968 | -0.4391 | 1.0040 | -1.1178 |
-| meerkat-40 | -0.7636 | -0.5914 | -0.1433 | -1.8741 |
-| meerkat-50 | -1.0402 | -1.1677 | -0.2904 | -1.6975 |
-| meerkat-60 | -1.2270 | -1.0802 | 0.1314 | -2.7697 |
-| meerkat-70 | -0.7417 | -0.7534 | 0.4321 | -1.6242 |
-| meerkat-80 | -0.5469 | -0.6142 | 0.1024 | -1.1117 |
-| meerkat-90 | 0.3515 | 0.3837 | 0.9782 | -0.3831 |
-| rabbit-1 | 0.2771 | 0.7536 | 2.4072 | -2.1812 |
-| rabbit-2 | 0.4156 | 1.0025 | 2.4845 | -2.2554 |
-| robot | 0.1357 | 0.5038 | 1.1865 | -1.4515 |
-| sloth-1 | -0.1873 | -0.1025 | 0.5884 | -0.9505 |
-| sloth-2 | -0.1947 | -0.0852 | 0.9895 | -1.6134 |
-| sloth-3 | -0.1278 | -0.3184 | 1.5189 | -1.4478 |
-| sloth-4 | -0.3219 | -0.3957 | 0.4789 | -1.3391 |
-| snail-1 | -0.2109 | -0.1157 | 0.4620 | -1.0018 |
-| snail-2 | -0.2225 | -0.1953 | 1.1159 | -1.6281 |
-| snail-3 | -0.1278 | -0.3858 | 1.5219 | -1.4276 |
-| snail-4 | -0.3697 | -0.4392 | 0.5634 | -1.4026 |
-| turtle | -0.0984 | -0.0721 | 0.9152 | -0.8188 |
-| whale-shark | -0.9327 | -1.0650 | -0.4230 | -1.2768 |
+| eagle-11-2 | 1.3107 | 1.8924 | 2.6542 | -1.6526 |
+| eagle-44-6 | -0.1857 | -0.0067 | 0.5548 | -1.5799 |
+| eagle-5-1 | 1.9568 | 2.2135 | 4.3929 | -1.4557 |
+| eagle-66-9 | -0.2294 | -0.0315 | 0.6868 | -1.7778 |
+| eagle-88-12 | -0.4078 | -0.1477 | 0.2842 | -1.3645 |
+| koala | -0.3481 | -0.4088 | 0.8658 | -1.0516 |
+| meerkat-10 | -0.0706 | 0.1563 | 1.4900 | -1.8272 |
+| meerkat-20 | -0.1090 | -0.2279 | 0.9118 | -1.0846 |
+| meerkat-30 | -0.1576 | -0.1293 | 1.0040 | -1.1178 |
+| meerkat-40 | -0.7877 | -0.6912 | -0.1433 | -1.8741 |
+| meerkat-50 | -0.8754 | -0.7089 | -0.2904 | -1.6975 |
+| meerkat-60 | -1.0684 | -0.9204 | 0.1314 | -2.7697 |
+| meerkat-70 | -0.7899 | -0.7633 | 0.4321 | -1.6242 |
+| meerkat-80 | -0.5166 | -0.5619 | 0.1024 | -1.1117 |
+| meerkat-90 | 0.1820 | 0.2849 | 0.9782 | -0.7810 |
+| rabbit-1 | 0.2793 | 0.3398 | 2.4072 | -2.1812 |
+| rabbit-2 | 0.6030 | 1.0768 | 2.4845 | -2.2554 |
+| robot | 0.4063 | 0.8041 | 1.1865 | -1.4515 |
+| sloth-1 | 0.0430 | 0.2194 | 0.9658 | -0.9505 |
+| sloth-2 | 0.1358 | 0.5611 | 1.2499 | -1.6134 |
+| sloth-3 | 0.3100 | 0.7240 | 1.5189 | -1.4478 |
+| sloth-4 | -0.1205 | 0.0838 | 0.5347 | -1.3391 |
+| snail-1 | 0.0214 | 0.2243 | 0.9637 | -1.0018 |
+| snail-2 | 0.1358 | 0.5333 | 1.2407 | -1.6281 |
+| snail-3 | 0.3158 | 0.8023 | 1.5219 | -1.4276 |
+| snail-4 | -0.1365 | 0.0522 | 0.5754 | -1.4026 |
+| turtle | 0.1440 | 0.1625 | 0.9152 | -0.8188 |
+| whale-shark | -0.8852 | -0.8508 | -0.4230 | -1.2768 |
 
 ## Mechanisms and interpretation
 
@@ -119,7 +114,7 @@ Contestant averages describe consistency across animals; the best row describes 
 
 ## Random-control and execution contract
 
-Matching uses TopK/DropN only: ten random specifications and one deterministic passive reference. Delay, warm/cold starts, inversion and percentile selection do not introduce extra species. The p values above test cumulative returns from inception, not segment returns. The upper tail includes ties: p=(k+1)/(N+1). At N=100,000, minimum p is 9.9999e-06, never zero. Bonferroni/Holm/BH/BY are stored separately. The 840-item raw threshold is 5.952381e-05, with strict inequality; at the formal count, up to four exceedances can pass Bonferroni. The same monkeys retain cash and positions across weeks; actual daily NAV and pointwise quantiles are saved, while weekly settlements define reporting segments. Earlier cutoffs and repeated daily or weekly reviews are descriptive monitoring. Correction does not cover all historical windows jointly or hidden prior research selection. Monte Carlo intervals measure simulation tail uncertainty and add no market history.
+Matching uses TopK/DropN only: ten random specifications and one deterministic passive reference. Delay, warm/cold starts, inversion and percentile selection do not introduce extra species. The p values above test cumulative returns from inception, not segment returns. The upper tail includes ties: p=(k+1)/(N+1). At N=100,000, minimum p is 9.9999e-06, never zero. Bonferroni/Holm/BH/BY are stored separately. The Bonferroni raw threshold for 1,260 paths is 3.968254e-05, with strict inequality. The same monkeys retain cash and positions across weeks; actual daily NAV and pointwise quantiles are saved, while weekly settlements define reporting segments. Earlier cutoffs and repeated daily or weekly reviews are descriptive monitoring. Correction does not cover all historical windows jointly or hidden prior research selection. Monte Carlo intervals measure simulation tail uncertainty and add no market history.
 
 Execution requires finite positive same-day quotes; missing-price sells retain the position. Valuation may carry the last valid close with stale-mark counts. Pool membership is separate from affordability. Decision-close intent is frozen before Monday execution. Taotie uses a 1.0 standard-account capital ratio and the same allocation policy. Ghost is a capital-granularity scenario, not a costless equal-weight index. Turnover is gross buys plus gross sells divided by starting assets.
 
@@ -127,7 +122,7 @@ This remains daily-bar research: full-day volume is a retrospective tradability 
 
 ## Observation participants: reporting and since-entry comparisons
 
-These paths are excluded from full-season standings and the 840-item tests. The declared source participant is used as the reference when available, with the same animal and identical close anchors. Differences are observation returns minus reference returns in percentage points. Each window uses its own NAV ratio; the segment return difference is not the change in a cumulative gap. No inherited random-control p value is assigned. All animals remain visible, and variants are not independent market samples. Inherited signal queues can leave delayed animals temporarily equal to their source; this does not identify long-term retraining benefits.
+These paths are excluded from full-season standings and cumulative full-season tests. The declared source participant is used as the reference when available, with the same animal and identical close anchors. Differences are observation returns minus reference returns in percentage points. Each window uses its own NAV ratio; the segment return difference is not the change in a cumulative gap. No inherited random-control p value is assigned. All animals remain visible, and variants are not independent market samples. Inherited signal queues can leave delayed animals temporarily equal to their source; this does not identify long-term retraining benefits.
 
 CONTESTANT_G is a retrained branch of CONTESTANT_A.
 

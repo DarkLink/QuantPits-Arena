@@ -8,11 +8,11 @@
 
 ## Current Repository Snapshot
 
-**2026-07-03 through 2026-12-04** across five testbeds. Each pool has **105 NAV observations / 104 return sessions** for A–F, **41 / 40** for G from October 9, and **26 / 25** for H from October 30. Each pool's **224 paths** include 168 full-season A–F paths and 56 G/H observation paths. Full-season paths start at NAV **1.0000**.
+**2026-07-03 through 2026-12-04** across five testbeds. Each pool has **105 NAV observations / 104 return sessions** for the nine full-season contestants, **41 / 40** for G from October 9, and **26 / 25** for H from October 30. The **308 participant paths** per pool include 252 full-season paths and 56 observation paths. I, J and K are fusion models trained in June 2026. They join through retrospective replay from the July 3 anchor at NAV **1.0000**.
 
-The five pools contain **5,000,000 random paths plus five deterministic references**. The full-season test family has **840 comparisons**. See the [execution and statistical contract](docs/EVALUATION_V2.md).
+The five pools contain **5,000,000 random paths plus five deterministic references**. At December 4, **666/1,260** raw cumulative p values and **269/1,260** Bonferroni-adjusted p values are below 0.05. The current tests use returns from July 3 and provide descriptive comparisons under the matched controls. See the [execution and statistical contract](docs/EVALUATION_V2.md).
 
-| Testbed | Cumulative A–F leader | NAV | Cumulative return | Latest dispatch |
+| Testbed | Full-season leader | NAV | Cumulative return | Latest dispatch |
 | --- | --- | --- | --- | --- |
 | csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2645 | +26.45% | [December 4 review](chronicles/en/episode_22_weekly_review.md) |
 | CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.3145 | +31.45% | [December 4 review](chronicles/en/season_csi300_20261204.md) |
@@ -20,21 +20,19 @@ The five pools contain **5,000,000 random paths plus five deterministic referenc
 | CSI 800 | CONTESTANT_B_rabbit-1 | 1.2204 | +22.04% | [December 4 review](chronicles/en/season_csi800_20261204.md) |
 | CSI 1000 | CONTESTANT_B_eagle-5-1 | 1.1611 | +16.11% | [December 4 review](chronicles/en/season_csi1000_20261204.md) |
 
-### Latest Week: November 30–December 4
+### Latest week · November 30–December 4
 
 Weekly returns use November 27 close as the anchor and December 4 close as the cutoff. The November 27 decision was executed at November 30 open. Five trading sessions contribute to the week.
 
-| Testbed | Market index | Taotie | A–F paths positive / 168 | A–F weekly leader | Weekly return |
+| Testbed | Market index | Taotie | Full-season paths positive / 252 | Weekly leader | Weekly return |
 | --- | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | -1.41% | -0.61% | 64 | CONTESTANT_B_eagle-5-1 | +4.39% |
-| CSI 300 full universe (300 stocks) | -1.41% | -0.65% | 62 | CONTESTANT_B_eagle-5-1 | +3.63% |
-| CSI 500 | +1.61% | -0.38% | 115 | CONTESTANT_A_eagle-5-1 | +17.89% |
-| CSI 800 | -0.64% | -0.24% | 102 | CONTESTANT_A_eagle-11-2 | +9.57% |
-| CSI 1000 | +1.46% | -0.16% | 142 | CONTESTANT_B_eagle-5-1 | +10.23% |
+| csirun300 subset (246 stocks) | -1.41% | -0.61% | 117 | CONTESTANT_B_eagle-5-1 | +4.39% |
+| CSI 300 full universe (300 stocks) | -1.41% | -0.65% | 112 | CONTESTANT_B_eagle-5-1 | +3.63% |
+| CSI 500 | +1.61% | -0.38% | 179 | CONTESTANT_A_eagle-5-1 | +17.89% |
+| CSI 800 | -0.64% | -0.24% | 168 | CONTESTANT_A_eagle-11-2 | +9.57% |
+| CSI 1000 | +1.46% | -0.16% | 210 | CONTESTANT_B_eagle-5-1 | +10.23% |
 
-Across the five pools, **485/840** full-season paths gained on the week. Daily gainers fell from **815/840** on November 30 to **29/840** on December 4. All five weekly winners are Eagles. CSI 500 had the highest weekly winner at **+17.89%**.
-
-At December 4, **367/840** raw cumulative p values and **159/840** Bonferroni-adjusted p values are below 0.05. These tests use returns from July 3. Counts across cutoffs describe repeated monitoring.
+Across the five pools, **786/1,260** full-season paths gained on the week. Daily gainers numbered **1,222/1,260** on November 30 and **40/1,260** on December 4.
 
 ### Observation participants: G and H
 
@@ -84,7 +82,7 @@ The five active seasons appear in this order: **csirun300, CSI300, CSI500, CSI80
 
 The full CSI 300 history was reconstructed on **2026-10-10**, from the common July 3 anchor through October 9. Its M1–M2 and M3 reports are retrospective; filling historical data does not constitute a prospective commitment. Other testbeds' July–August baseline was also simulated retrospectively. All current dispatches have been recalculated under the repaired policy; a completed report alone does not establish a verifiable pre-market commitment.
 
-The full CSI 300 definition has 300 constituents, but one has no supplied local market rows after September 14. The six full-season contestants therefore have 299 scored names thereafter. Missing quotes prevent trading; existing holdings use the last available price. This data limitation is recorded in the season and its M3 report.
+The full CSI 300 definition has 300 constituents, but one has no supplied local market rows after September 14. The earlier A–F release therefore had 299 scored names after that date. Missing quotes prevent trading; existing holdings use the last available price. This data limitation is recorded in the season and its M3 report.
 
 ### The 28-Animal Zoo
 

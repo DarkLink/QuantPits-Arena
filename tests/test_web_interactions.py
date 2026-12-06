@@ -254,13 +254,14 @@ const checks={
  participation_counts(){
   for(const sid of seasons){
    const adapter=pool(sid),baseline=adapter.getGlobalKPIs(),data=adapter.raw;
-   const count=data.contestants.length,total=count*28,observations=total-168,cid='CONTESTANT_TEST';
+   const count=data.contestants.length,total=count*28,cid='CONTESTANT_TEST';
+   const fullSeason=data.contestants.filter(c=>!c.observation_start).length*28,observations=total-fullSeason;
    assert.equal(baseline.totalPaths,total,'The participant total omitted observation branches or counted benchmark paths');
-   assert.equal(baseline.fullSeasonPaths,168);assert.equal(baseline.observationPaths,observations);
-   assert.equal(baseline.referencePaths,2);assert.equal(baseline.contestantCount,count);assert.equal(baseline.testedPaths,168);
+   assert.equal(baseline.fullSeasonPaths,fullSeason);assert.equal(baseline.observationPaths,observations);
+   assert.equal(baseline.referencePaths,2);assert.equal(baseline.contestantCount,count);assert.equal(baseline.testedPaths,fullSeason);
    window.OverviewView.render('root');
    assert(node('root').innerHTML.includes(`data-path-count="${total}"`));
-   assert(node('root').innerHTML.includes(`168 full-season + ${observations} observation`));
+   assert(node('root').innerHTML.includes(`${fullSeason} full-season + ${observations} observation`));
    const child={...data.contestants.find(c=>c.id==='CONTESTANT_G'),id:cid,contestant_id:cid,observation_start:'2999-01-01',retrained_from:'CONTESTANT_G'};
    data.contestants.push(child);
    const rows=data.paths.filter(p=>p.contestant_id==='CONTESTANT_G').map(p=>({...p,contestant_id:cid,path_id:p.path_id.replace('CONTESTANT_G',cid),observation_start:child.observation_start}));
@@ -269,7 +270,8 @@ const checks={
    child.observation_start=data.meta.cutoff;rows.forEach(p=>p.observation_start=child.observation_start);
    const expanded=adapter.getGlobalKPIs();
    assert.equal(expanded.totalPaths,total+28);assert.equal(expanded.observationPaths,observations+28);assert.equal(expanded.contestantCount,count+1);
-   assert.equal(expanded.fullSeasonPaths,168);assert.equal(expanded.testedPaths,168);
+   assert.equal(expanded.fullSeasonPaths,fullSeason);assert.equal(expanded.testedPaths,fullSeason);
+   assert.equal(expanded.testFamilySize,baseline.testFamilySize);
    for(const key of ['topReturn','medianReturn','bestSharpe','statSignificantCount','statSignificantPct'])assert.equal(expanded[key],baseline[key],'A new branch changed full-season statistics');
    window.OverviewView.render('root');assert(node('root').innerHTML.includes(`data-path-count="${total+28}"`));
    for(const parent of ['C','D','E','F']){
@@ -277,8 +279,8 @@ const checks={
     data.contestants.push({...child,id:'CONTESTANT_'+id,contestant_id:'CONTESTANT_'+id,retrained_from:'CONTESTANT_'+parent});
     data.paths.push(...rows.map(p=>({...p,contestant_id:'CONTESTANT_'+id,path_id:p.path_id.replace(cid,'CONTESTANT_'+id)})));
    }
-   const families=adapter.getGlobalKPIs();assert.equal(families.totalPaths,total+140);assert.equal(families.contestantCount,count+5);assert.equal(families.testedPaths,168);
-   assert.equal(families.fullSeasonPaths,168);assert.equal(families.observationPaths,observations+140);
+   const families=adapter.getGlobalKPIs();assert.equal(families.totalPaths,total+140);assert.equal(families.contestantCount,count+5);assert.equal(families.testedPaths,fullSeason);
+   assert.equal(families.fullSeasonPaths,fullSeason);assert.equal(families.observationPaths,observations+140);
    const onlyObserved=structuredClone(data);onlyObserved.paths=onlyObserved.paths.filter(p=>p.contestant_id==='CONTESTANT_G'||p.contestant_id==='BENCHMARK');
    window.arenaAdapter=new window.ArenaDataAdapter(onlyObserved);const observed=window.arenaAdapter.getGlobalKPIs();
    assert.equal(observed.totalPaths,28);assert.equal(observed.fullSeasonPaths,0);assert.equal(observed.topReturn,null);assert.equal(observed.statSignificantPct,'N/A');

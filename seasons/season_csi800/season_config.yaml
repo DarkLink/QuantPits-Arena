@@ -2,8 +2,8 @@ season_id: season_csi800
 title: CSI800
 short_title: CSI800
 status: ACTIVE
-description: 'CSI 800 full-universe research testbed; 7 anonymous contestants × 28
-  policies: 168 full-season A–F paths and 28 G observation paths'
+description: CSI 800 full-universe research testbed. Each participant runs all 28
+  policies. Current field has 11 anonymous participants.
 calendar:
   anchor_date: '2026-07-03'
   first_trade_date: '2026-07-06'
@@ -29,9 +29,9 @@ universe:
   benchmark_index: SH000906
   testbed_desc: 800-stock broad-cap testbed
 banner:
-  proof_text: 'Repaired daily-bar research: 10 random TopK/DropN specs × 100,000 controls
-    per pool, plus one deterministic passive reference. Complete visible family: 840
-    comparisons.'
+  proof_text: Daily-bar research with 100,000 controls per random specification and
+    one deterministic passive reference per pool. The five-pool test family contains
+    1,260 comparisons.
 benchmarks:
 - id: taotie
   type: EXECUTABLE
@@ -61,12 +61,11 @@ dispatches:
     tag: Reporting Window Review
     status_badge: Released
     title: 2026-11-27 to 2026-12-04
-    summary: '2026-11-27 ~ 2026-12-04: 102/168 full-season contestant paths positive.
-      All statistics use the repaired execution policy and 100,000 matched random
-      controls per spec.'
+    summary: From 2026-11-27 to 2026-12-04, 168/252 full-season paths gained. Statistics
+      use 100,000 matched random controls per specification.
     bullets:
-    - 70/168 full-season paths with raw cumulative p<0.05 in this pool; 27/168 with
-      Bonferroni p<0.05 within the complete 840-item family.
+    - Raw cumulative p<0.05 for 131/252 paths in this pool. Bonferroni p<0.05 for
+      52/252 paths within the 1,260-item family.
     - Past dispatches are retrospectively recalculated; historical pre-market commitment
       is not established.
     - Daily-bar research lacks complete verified corporate actions and opening direction-limit
@@ -25834,18 +25833,20 @@ dispatches:
     date: '2026-12-04'
     file: chronicles/en/season_csi800_20261204.md
     tab_label: 2026-12-04 Review
-    title: CSI 800 — Rabbit-1 Takes the Cumulative Lead
-    summary: 102 of 168 A–F paths gained from November 27 to December 4. CONTESTANT_A_eagle-11-2
-      led the week at +9.57%. CONTESTANT_B_rabbit-1 leads cumulatively at NAV 1.2204.
+    title: CSI800 — review through 2026-12-04
+    summary: '2026-11-27 to 2026-12-04: 5 return sessions; CONTESTANT_A_eagle-11-2
+      segment +9.57%. Cumulative leader CONTESTANT_B_rabbit-1 at NAV 1.2204.'
     badge: Recalculated
     read_time: 8 min read
-    content_html: '<h1>CSI 800 — Rabbit-1 Takes the Cumulative Lead</h1>
+    content_html: '<h1>CSI800 — review through 2026-12-04</h1>
 
       <p>This dispatch uses the repaired daily-bar engine and frozen inputs. Reconstructed
       history uses preserved weekly raw signals; subsequent increments retain earlier
       NAV and trades. Reporting anchor: 2026-11-27; cutoff: 2026-12-04. Period returns
       are NAV ratios; differences in returns are percentage points. A historical replay
-      or completed report does not establish a pre-market commitment.</p>
+      or completed report does not establish a pre-market commitment. CONTESTANT_I,
+      CONTESTANT_J, CONTESTANT_K enter the full-season standings through retrospective
+      replay from 2026-07-03. They are fusion models trained in June 2026.</p>
 
       <h2>⚡ TL;DR</h2>
 
@@ -25858,37 +25859,20 @@ dispatches:
 
       <li>Cumulative leader CONTESTANT_B_rabbit-1: +22.0448%; end NAV 1.220448.</li>
 
-      <li>102/168 full-season contestant paths gained during this segment; median
-      path return +0.4382%.</li>
+      <li>168/252 full-season paths gained during this segment. The median was +0.6667%.</li>
 
       <li>Market index segment return -0.6388%; end normalized NAV 0.800573.</li>
 
       <li>Taotie -0.2375% for the segment, end NAV 0.992350; Ghost scenario -0.1202%,
       NAV 0.852753.</li>
 
-      <li>Cumulative leader raw p=9.9999e-06, Bonferroni p=0.00839992; N=100,000 per
+      <li>Cumulative leader raw p=9.9999e-06, Bonferroni p=0.0125999; N=100,000 per
       matched random spec.</li>
 
-      <li>At this cutoff: 70/168 full-season paths with raw p&lt;0.05 and 27/168 with
-      Bonferroni p&lt;0.05 in this pool, within the visible 840-item family.</li>
+      <li>At this cutoff, 131/252 paths had raw p&lt;0.05 and 52/252 had Bonferroni
+      p&lt;0.05 within the 1,260-item five-pool family.</li>
 
       </ul>
-
-      <h2>This week in the pool</h2>
-
-      <p>The November 27 close decision was executed at November 30 open. 102 of 168
-      full-season paths gained through December 4 close. The index returned -0.6388%
-      and Taotie -0.2375%. Taotie averaged 83.6361% cash at the five closes and held
-      160 names at the cutoff.</p>
-
-      <p>B’s Rabbit-1 took the cumulative lead from Rabbit-2, with a margin of 0.6012
-      percentage points over second place. A’s Eagle-11-2 ended the week at NAV 0.930647
-      after leading the weekly ranking.</p>
-
-      <p>For Robot, G minus A was -0.1062 percentage points this week and -5.7596
-      from October 9. H minus G was -2.9189 points this week and +1.6358 from October
-      30. The formerly equal H/G Sloth-4 and Snail-4 curves now differ on their common
-      window.</p>
 
       <h2>Period and cumulative standings</h2>
 
@@ -25994,6 +25978,42 @@ dispatches:
 
       <tr>
 
+      <td>CONTESTANT_K_sloth-3</td>
+
+      <td>6.8424</td>
+
+      <td>4.1111</td>
+
+      <td>1.0411</td>
+
+      <td>4.7477</td>
+
+      <td>0.000129999</td>
+
+      <td>0.163798</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_K_snail-3</td>
+
+      <td>6.6815</td>
+
+      <td>5.5578</td>
+
+      <td>1.0556</td>
+
+      <td>5.0848</td>
+
+      <td>4.99995e-05</td>
+
+      <td>0.0629994</td>
+
+      </tr>
+
+      <tr>
+
       <td>CONTESTANT_A_sloth-4</td>
 
       <td>6.6132</td>
@@ -26030,6 +26050,24 @@ dispatches:
 
       <tr>
 
+      <td>CONTESTANT_J_sloth-4</td>
+
+      <td>6.2748</td>
+
+      <td>-1.7713</td>
+
+      <td>0.9823</td>
+
+      <td>3.7780</td>
+
+      <td>0.00714993</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
       <td>CONTESTANT_A_snail-3</td>
 
       <td>6.2013</td>
@@ -26041,60 +26079,6 @@ dispatches:
       <td>3.9101</td>
 
       <td>0.518545</td>
-
-      <td>1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_A_eagle-5-1</td>
-
-      <td>6.0415</td>
-
-      <td>-12.7545</td>
-
-      <td>0.8725</td>
-
-      <td>3.7462</td>
-
-      <td>0.393916</td>
-
-      <td>1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_A_rabbit-1</td>
-
-      <td>5.7487</td>
-
-      <td>4.0817</td>
-
-      <td>1.0408</td>
-
-      <td>3.3215</td>
-
-      <td>0.000159998</td>
-
-      <td>0.134399</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_C_eagle-5-1</td>
-
-      <td>5.5264</td>
-
-      <td>-8.6026</td>
-
-      <td>0.9140</td>
-
-      <td>3.3405</td>
-
-      <td>0.247688</td>
 
       <td>1</td>
 
@@ -26146,7 +26130,7 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26164,7 +26148,7 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26182,7 +26166,7 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26200,7 +26184,7 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26218,7 +26202,7 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26236,7 +26220,43 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_J_rabbit-1</td>
+
+      <td>0.8420</td>
+
+      <td>12.7382</td>
+
+      <td>1.1274</td>
+
+      <td>4.2509</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.0125999</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_I_rabbit-2</td>
+
+      <td>1.3860</td>
+
+      <td>12.6103</td>
+
+      <td>1.1261</td>
+
+      <td>2.8212</td>
+
+      <td>9.9999e-06</td>
+
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26254,61 +26274,25 @@ dispatches:
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
       <tr>
 
-      <td>CONTESTANT_D_rabbit-2</td>
+      <td>CONTESTANT_I_rabbit-1</td>
 
-      <td>2.9203</td>
+      <td>0.3928</td>
 
-      <td>10.9453</td>
+      <td>11.9891</td>
 
-      <td>1.1095</td>
+      <td>1.1199</td>
 
-      <td>0.3629</td>
-
-      <td>1.99998e-05</td>
-
-      <td>0.0167998</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_D_eagle-66-9</td>
-
-      <td>1.3744</td>
-
-      <td>10.7295</td>
-
-      <td>1.1073</td>
-
-      <td>1.4947</td>
+      <td>4.1031</td>
 
       <td>9.9999e-06</td>
 
-      <td>0.00839992</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_B_sloth-1</td>
-
-      <td>1.4095</td>
-
-      <td>10.6797</td>
-
-      <td>1.1068</td>
-
-      <td>3.2379</td>
-
-      <td>9.9999e-06</td>
-
-      <td>0.00839992</td>
+      <td>0.0125999</td>
 
       </tr>
 
@@ -26346,53 +26330,17 @@ dispatches:
 
       <tr>
 
-      <td>CONTESTANT_F_eagle-11-2</td>
+      <td>CONTESTANT_I_meerkat-40</td>
 
-      <td>-1.7637</td>
+      <td>-2.1731</td>
 
-      <td>-29.1233</td>
+      <td>-2.7453</td>
 
-      <td>0.7088</td>
+      <td>0.9725</td>
 
-      <td>1.9958</td>
+      <td>2.7470</td>
 
-      <td>0.9928</td>
-
-      <td>1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_A_meerkat-80</td>
-
-      <td>-1.7919</td>
-
-      <td>-23.2893</td>
-
-      <td>0.7671</td>
-
-      <td>3.3304</td>
-
-      <td>0.9928</td>
-
-      <td>1</td>
-
-      </tr>
-
-      <tr>
-
-      <td>CONTESTANT_C_meerkat-40</td>
-
-      <td>-2.0924</td>
-
-      <td>-8.1405</td>
-
-      <td>0.9186</td>
-
-      <td>2.0924</td>
-
-      <td>0.138879</td>
+      <td>0.0125699</td>
 
       <td>1</td>
 
@@ -26411,6 +26359,42 @@ dispatches:
       <td>5.9620</td>
 
       <td>1</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_K_koala</td>
+
+      <td>-2.4836</td>
+
+      <td>-31.7531</td>
+
+      <td>0.6825</td>
+
+      <td>6.4697</td>
+
+      <td>1</td>
+
+      <td>1</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_K_meerkat-60</td>
+
+      <td>-2.5434</td>
+
+      <td>-9.4391</td>
+
+      <td>0.9056</td>
+
+      <td>3.1060</td>
+
+      <td>0.214678</td>
 
       <td>1</td>
 
@@ -26438,10 +26422,9 @@ dispatches:
 
       </table>
 
-      <h2>Six full-season contestants: A–F</h2>
+      <h2>Full-season contestants</h2>
 
-      <p>Each row includes all 28 animals; no selection of winning combinations. Later
-      entrants are reported separately below.</p>
+      <p>Each row includes all 28 animals for one contestant.</p>
 
       <table>
 
@@ -26577,14 +26560,68 @@ dispatches:
 
       </tr>
 
+      <tr>
+
+      <td>CONTESTANT_I</td>
+
+      <td>1.6671</td>
+
+      <td>1.1485</td>
+
+      <td>22</td>
+
+      <td>5.0679</td>
+
+      <td>-2.1731</td>
+
+      <td>3.1771</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_J</td>
+
+      <td>2.1180</td>
+
+      <td>1.2812</td>
+
+      <td>23</td>
+
+      <td>6.2748</td>
+
+      <td>-1.5125</td>
+
+      <td>3.0333</td>
+
+      </tr>
+
+      <tr>
+
+      <td>CONTESTANT_K</td>
+
+      <td>1.9970</td>
+
+      <td>1.6483</td>
+
+      <td>21</td>
+
+      <td>6.8424</td>
+
+      <td>-2.5434</td>
+
+      <td>3.3211</td>
+
+      </tr>
+
       </tbody>
 
       </table>
 
       <h2>All animal policies</h2>
 
-      <p>Each row summarizes segment returns across the six full-season contestants;
-      the range describes contestant-policy interaction.</p>
+      <p>Each row summarizes segment returns for one animal across all full-season
+      contestants.</p>
 
       <table>
 
@@ -26612,9 +26649,9 @@ dispatches:
 
       <td>eagle-11-2</td>
 
-      <td>2.5628</td>
+      <td>3.0648</td>
 
-      <td>1.8332</td>
+      <td>3.3083</td>
 
       <td>9.5685</td>
 
@@ -26626,9 +26663,9 @@ dispatches:
 
       <td>eagle-44-6</td>
 
-      <td>1.5298</td>
+      <td>1.6008</td>
 
-      <td>2.1852</td>
+      <td>2.0148</td>
 
       <td>3.3090</td>
 
@@ -26640,9 +26677,9 @@ dispatches:
 
       <td>eagle-5-1</td>
 
-      <td>1.7472</td>
+      <td>2.2609</td>
 
-      <td>2.0627</td>
+      <td>3.1548</td>
 
       <td>6.0415</td>
 
@@ -26654,9 +26691,9 @@ dispatches:
 
       <td>eagle-66-9</td>
 
-      <td>0.9397</td>
+      <td>0.8287</td>
 
-      <td>1.1842</td>
+      <td>0.8379</td>
 
       <td>2.5001</td>
 
@@ -26668,9 +26705,9 @@ dispatches:
 
       <td>eagle-88-12</td>
 
-      <td>0.3391</td>
+      <td>0.5107</td>
 
-      <td>0.6594</td>
+      <td>0.8357</td>
 
       <td>1.3170</td>
 
@@ -26682,13 +26719,13 @@ dispatches:
 
       <td>koala</td>
 
-      <td>-1.0785</td>
+      <td>-1.3573</td>
 
-      <td>-0.8422</td>
+      <td>-1.5125</td>
 
       <td>-0.2606</td>
 
-      <td>-2.2094</td>
+      <td>-2.4836</td>
 
       </tr>
 
@@ -26696,11 +26733,11 @@ dispatches:
 
       <td>meerkat-10</td>
 
-      <td>0.3614</td>
+      <td>0.5097</td>
 
-      <td>0.2981</td>
+      <td>0.5958</td>
 
-      <td>1.2738</td>
+      <td>1.5504</td>
 
       <td>-0.6642</td>
 
@@ -26710,13 +26747,13 @@ dispatches:
 
       <td>meerkat-20</td>
 
-      <td>0.0579</td>
+      <td>-0.0224</td>
 
-      <td>0.0401</td>
+      <td>-0.2229</td>
 
       <td>0.7535</td>
 
-      <td>-0.5310</td>
+      <td>-0.6361</td>
 
       </tr>
 
@@ -26724,13 +26761,13 @@ dispatches:
 
       <td>meerkat-30</td>
 
-      <td>-0.2775</td>
+      <td>-0.3653</td>
 
-      <td>-0.3712</td>
+      <td>-0.3540</td>
 
       <td>0.4345</td>
 
-      <td>-0.7554</td>
+      <td>-1.5093</td>
 
       </tr>
 
@@ -26738,13 +26775,13 @@ dispatches:
 
       <td>meerkat-40</td>
 
-      <td>-0.8625</td>
+      <td>-0.5568</td>
 
-      <td>-1.1138</td>
+      <td>-0.6220</td>
 
-      <td>0.9795</td>
+      <td>2.0362</td>
 
-      <td>-2.0924</td>
+      <td>-2.1731</td>
 
       </tr>
 
@@ -26752,9 +26789,9 @@ dispatches:
 
       <td>meerkat-50</td>
 
-      <td>-0.7015</td>
+      <td>-0.6400</td>
 
-      <td>-0.5785</td>
+      <td>-0.7051</td>
 
       <td>0.0032</td>
 
@@ -26766,13 +26803,13 @@ dispatches:
 
       <td>meerkat-60</td>
 
-      <td>-0.7732</td>
+      <td>-0.8075</td>
 
-      <td>-0.9594</td>
+      <td>-0.9192</td>
 
       <td>0.4418</td>
 
-      <td>-1.4649</td>
+      <td>-2.5434</td>
 
       </tr>
 
@@ -26780,13 +26817,13 @@ dispatches:
 
       <td>meerkat-70</td>
 
-      <td>-0.4363</td>
+      <td>-0.5801</td>
 
-      <td>-0.6981</td>
+      <td>-0.8012</td>
 
       <td>1.3803</td>
 
-      <td>-1.5394</td>
+      <td>-1.9814</td>
 
       </tr>
 
@@ -26794,9 +26831,9 @@ dispatches:
 
       <td>meerkat-80</td>
 
-      <td>-0.4877</td>
+      <td>-0.1127</td>
 
-      <td>-0.7800</td>
+      <td>-0.1610</td>
 
       <td>1.8153</td>
 
@@ -26808,9 +26845,9 @@ dispatches:
 
       <td>meerkat-90</td>
 
-      <td>-0.0928</td>
+      <td>-0.1190</td>
 
-      <td>-0.2587</td>
+      <td>-0.2556</td>
 
       <td>0.6115</td>
 
@@ -26822,9 +26859,9 @@ dispatches:
 
       <td>rabbit-1</td>
 
-      <td>3.1759</td>
+      <td>2.3900</td>
 
-      <td>3.4961</td>
+      <td>2.8535</td>
 
       <td>5.7487</td>
 
@@ -26836,9 +26873,9 @@ dispatches:
 
       <td>rabbit-2</td>
 
-      <td>2.3606</td>
+      <td>1.9439</td>
 
-      <td>2.7674</td>
+      <td>1.6303</td>
 
       <td>4.8932</td>
 
@@ -26850,9 +26887,9 @@ dispatches:
 
       <td>robot</td>
 
-      <td>2.1570</td>
+      <td>2.2995</td>
 
-      <td>1.7569</td>
+      <td>2.0886</td>
 
       <td>5.1780</td>
 
@@ -26864,11 +26901,11 @@ dispatches:
 
       <td>sloth-1</td>
 
-      <td>1.5652</td>
+      <td>2.3268</td>
 
-      <td>0.9984</td>
+      <td>2.9395</td>
 
-      <td>4.2492</td>
+      <td>4.3017</td>
 
       <td>-0.0816</td>
 
@@ -26878,9 +26915,9 @@ dispatches:
 
       <td>sloth-2</td>
 
-      <td>1.7684</td>
+      <td>2.8484</td>
 
-      <td>1.1906</td>
+      <td>1.9166</td>
 
       <td>6.9325</td>
 
@@ -26892,9 +26929,9 @@ dispatches:
 
       <td>sloth-3</td>
 
-      <td>2.9488</td>
+      <td>3.8637</td>
 
-      <td>2.4945</td>
+      <td>3.7726</td>
 
       <td>7.6095</td>
 
@@ -26906,9 +26943,9 @@ dispatches:
 
       <td>sloth-4</td>
 
-      <td>2.6979</td>
+      <td>3.4733</td>
 
-      <td>2.3152</td>
+      <td>4.1318</td>
 
       <td>6.6132</td>
 
@@ -26920,11 +26957,11 @@ dispatches:
 
       <td>snail-1</td>
 
-      <td>1.7141</td>
+      <td>2.4419</td>
 
-      <td>1.5420</td>
+      <td>3.0711</td>
 
-      <td>3.9849</td>
+      <td>4.4254</td>
 
       <td>-0.1753</td>
 
@@ -26934,9 +26971,9 @@ dispatches:
 
       <td>snail-2</td>
 
-      <td>1.8524</td>
+      <td>2.9181</td>
 
-      <td>1.0766</td>
+      <td>2.2360</td>
 
       <td>7.2014</td>
 
@@ -26948,11 +26985,11 @@ dispatches:
 
       <td>snail-3</td>
 
-      <td>2.9919</td>
+      <td>3.8941</td>
 
-      <td>3.1122</td>
+      <td>3.8159</td>
 
-      <td>6.2013</td>
+      <td>6.6815</td>
 
       <td>0.6918</td>
 
@@ -26962,9 +26999,9 @@ dispatches:
 
       <td>snail-4</td>
 
-      <td>2.6067</td>
+      <td>3.4434</td>
 
-      <td>2.1768</td>
+      <td>4.3803</td>
 
       <td>6.4583</td>
 
@@ -26976,9 +27013,9 @@ dispatches:
 
       <td>turtle</td>
 
-      <td>0.9428</td>
+      <td>1.4938</td>
 
-      <td>0.3088</td>
+      <td>1.0528</td>
 
       <td>4.9936</td>
 
@@ -26990,9 +27027,9 @@ dispatches:
 
       <td>whale-shark</td>
 
-      <td>0.0586</td>
+      <td>0.2158</td>
 
-      <td>0.2910</td>
+      <td>0.4552</td>
 
       <td>0.7990</td>
 
@@ -27026,14 +27063,13 @@ dispatches:
       do not introduce extra species. The p values above test cumulative returns from
       inception, not segment returns. The upper tail includes ties: p=(k+1)/(N+1).
       At N=100,000, minimum p is 9.9999e-06, never zero. Bonferroni/Holm/BH/BY are
-      stored separately. The 840-item raw threshold is 5.952381e-05, with strict inequality;
-      at the formal count, up to four exceedances can pass Bonferroni. The same monkeys
-      retain cash and positions across weeks; actual daily NAV and pointwise quantiles
-      are saved, while weekly settlements define reporting segments. Earlier cutoffs
-      and repeated daily or weekly reviews are descriptive monitoring. Correction
-      does not cover all historical windows jointly or hidden prior research selection.
-      Monte Carlo intervals measure simulation tail uncertainty and add no market
-      history.</p>
+      stored separately. The Bonferroni raw threshold for 1,260 paths is 3.968254e-05,
+      with strict inequality. The same monkeys retain cash and positions across weeks;
+      actual daily NAV and pointwise quantiles are saved, while weekly settlements
+      define reporting segments. Earlier cutoffs and repeated daily or weekly reviews
+      are descriptive monitoring. Correction does not cover all historical windows
+      jointly or hidden prior research selection. Monte Carlo intervals measure simulation
+      tail uncertainty and add no market history.</p>
 
       <p>Execution requires finite positive same-day quotes; missing-price sells retain
       the position. Valuation may carry the last valid close with stale-mark counts.
@@ -27051,15 +27087,15 @@ dispatches:
 
       <h2>Observation participants: reporting and since-entry comparisons</h2>
 
-      <p>These paths are excluded from full-season standings and the 840-item tests.
-      The declared source participant is used as the reference when available, with
-      the same animal and identical close anchors. Differences are observation returns
-      minus reference returns in percentage points. Each window uses its own NAV ratio;
-      the segment return difference is not the change in a cumulative gap. No inherited
-      random-control p value is assigned. All animals remain visible, and variants
-      are not independent market samples. Inherited signal queues can leave delayed
-      animals temporarily equal to their source; this does not identify long-term
-      retraining benefits.</p>
+      <p>These paths are excluded from full-season standings and cumulative full-season
+      tests. The declared source participant is used as the reference when available,
+      with the same animal and identical close anchors. Differences are observation
+      returns minus reference returns in percentage points. Each window uses its own
+      NAV ratio; the segment return difference is not the change in a cumulative gap.
+      No inherited random-control p value is assigned. All animals remain visible,
+      and variants are not independent market samples. Inherited signal queues can
+      leave delayed animals temporarily equal to their source; this does not identify
+      long-term retraining benefits.</p>
 
       <p>CONTESTANT_G is a retrained branch of CONTESTANT_A.</p>
 

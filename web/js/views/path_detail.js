@@ -105,7 +105,7 @@ window.PathDetailView = {
               </div>
               <div style="font-size:0.75rem; color:var(--text-tertiary);">
                 Raw p: <b data-tooltip-term="p_value">${window.formatPValue(pVal)}</b><br>
-                Bonferroni p${path.observation_start ? '' : ' (M='+(path.family_size || 840)+')'}: <b>${window.formatPValue(path.bonferroni_p)}</b><br>
+                Bonferroni p${path.family_size ? ' (M='+path.family_size+')' : ''}: <b>${window.formatPValue(path.bonferroni_p)}</b><br>
                 ${path.monkey_count ? `k/N: ${path.exceedance_count}/${path.monkey_count}; resolution ${(path.p_resolution || 1/(path.monkey_count+1)).toExponential(3)}` : 'Random-control test: N/A'}
               </div>
             </div>

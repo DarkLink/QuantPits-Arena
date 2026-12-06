@@ -209,7 +209,18 @@ def load_replayed(root,sid,end_date):
     return runner,results,DualTierExporter(f'{sid}_run',base_dir=root/'staging/runs')
 
 
+def comparison_paths(registry):
+    """Full-season participant and policy pairs for the current evaluation."""
+    from arena.animals import get_all_animals
+    animals = get_all_animals()
+    return {(registry.get_anonymous_id(c.contestant_id), animal.animal_id)
+            for c in registry.list_contestants() if c.statistics_eligible and not c.observation_start
+            for animal in animals}
+
+
 def family_corrections(root,sids):
+    from arena.contestants.lifecycle import candidate_registry
+    pairs = comparison_paths(candidate_registry(root))
     frames=[]
     for sid in sids:
         path=root/'staging/runs'/f'{sid}_run/public/contestant_monkey_significance.csv'
@@ -217,24 +228,26 @@ def family_corrections(root,sids):
         valid=frame['exceedance_count'].notna() & (frame['monkey_count']>0)
         frame.loc[valid,'empirical_p_value']=(frame.loc[valid,'exceedance_count']+1)/(frame.loc[valid,'monkey_count']+1)
         frame.loc[valid,'percentile_rank']=100*(frame.loc[valid,'monkey_count']-frame.loc[valid,'exceedance_count'])/(frame.loc[valid,'monkey_count']+1)
+        actual = list(zip(frame.loc[valid, 'contestant_id'], frame.loc[valid, 'animal_id']))
+        if len(actual) != len(pairs) or set(actual) != pairs:
+            raise ValueError('Declared full-season comparison family is incomplete')
         frame['season_id']=sid;frames.append(frame)
     combined=pd.concat(frames,ignore_index=True)
-    eligible={f'CONTESTANT_{letter}' for letter in 'ABCDEF'}
-    mask=combined['contestant_id'].isin(eligible) & combined['empirical_p_value'].notna()
-    if int(mask.sum())!=840: raise ValueError('Declared 840-comparison family is incomplete')
+    mask = combined['empirical_p_value'].notna() & (combined['monkey_count'] > 0)
+    family_size = len(pairs) * len(sids)
     values=combined.loc[mask,'empirical_p_value'].to_numpy()
     for method,values_adj in adjust(values).items():
         key={'bonferroni':'bonferroni_p','holm':'holm_p','bh':'bh_q','by':'by_q'}[method]
         combined.loc[mask,key]=values_adj
     combined['family_size']=0
-    combined.loc[mask,'family_size']=840
+    combined.loc[mask,'family_size']=family_size
     combined['family_scope']='not_tested'
-    combined.loc[mask,'family_scope']='five_pools_six_contestants_28_animals_cumulative_cutoff'
+    combined.loc[mask,'family_scope']='full_season_paths_across_pools_at_cumulative_cutoff'
     for sid in sids:
         combined[combined.season_id==sid].drop(columns='season_id').to_csv(root/'staging/runs'/f'{sid}_run/public/contestant_monkey_significance.csv',index=False)
     out=root/'staging/public';out.mkdir(parents=True,exist_ok=True)
     combined.to_csv(out/'all_seasons_significance.csv',index=False)
-    summary=dict(family_size=840,alpha=.05,strict_threshold=.05/840,
+    summary=dict(family_size=family_size,alpha=.05,strict_threshold=.05/family_size,
         raw=int((values<.05).sum()),**{k:int((v<.05).sum()) for k,v in adjust(values).items()})
     save_json(out/'family_manifest.json',summary)
     return summary

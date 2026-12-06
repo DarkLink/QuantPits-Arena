@@ -1,6 +1,9 @@
 """Runtime verification of the complete website generation and real view paths."""
 import json
 import subprocess
+
+import yaml
+
 from arena.config import REPO_ROOT
 
 
@@ -15,7 +18,7 @@ global.window={addEventListener(){},location:{search:'',hash:'',href:'https://ar
 global.document={readyState:'loading',addEventListener(){},documentElement:{getAttribute(){return'dark';}},getElementById:node,querySelectorAll(){return[];},querySelector(){return node('query');}};
 global.setTimeout=cb=>{cb();return 0;};
 global.echarts={getInstanceByDom(){return null;},init(){return {setOption(option){global.lastChart=option;},resize(){},getOption(){return{series:[]};},on(){}};},graphic:{LinearGradient:function(){}}};
-for(const file of ['web/js/data/arena_release.js','web/js/adapter.js','web/js/components/charts.js','web/js/views/methodology.js','web/js/views/path_detail.js','web/js/views/contestant_detail.js','web/js/views/decision_audit.js','web/js/views/leaderboard_view.js','web/js/views/animals_view.js','web/js/app.js'])vm.runInThisContext(fs.readFileSync(file,'utf8'));
+for(const file of ['web/js/data/arena_release.js','web/js/adapter.js','web/js/components/glossary_service.js','web/js/components/charts.js','web/js/views/methodology.js','web/js/views/path_detail.js','web/js/views/contestant_detail.js','web/js/views/decision_audit.js','web/js/views/leaderboard_view.js','web/js/views/animals_view.js','web/js/app.js'])vm.runInThisContext(fs.readFileSync(file,'utf8'));
 const expected=['season_01','season_csi300','season_csi500','season_csi800','season_csi1000'];
 if(JSON.stringify(window.ARENA_SEASONS_INDEX.map(s=>s.id))!==JSON.stringify(expected))throw Error('season order differs');
 if(JSON.stringify(Object.keys(window.ARENA_SEASONS_DATA))!==JSON.stringify(expected))throw Error('bundle order differs');
@@ -113,19 +116,22 @@ for(const [sid,data] of Object.entries(window.ARENA_SEASONS_DATA)){
   if(path?.observation_start && data.nav_timeline.dates[first]!==path.observation_start)throw Error('observation anchor differs');
  }
  const tested=data.paths.filter(p=>p.test_status==='random_control');
- if(tested.length!==168)throw Error('comparison coverage differs');
+ const fullSeasonCount=data.contestants.filter(c=>!c.observation_start).length*28;
+ const familySize=fullSeasonCount*5;
+ if(tested.length!==fullSeasonCount)throw Error('comparison coverage differs');
  for(const p of tested){
   if(p.empirical_p_value!==(p.exceedance_count+1)/(p.monkey_count+1))throw Error('p precision or count differs');
   if(p.is_statistically_significant!==(p.empirical_p_value<.05))throw Error('flag differs');
+  if(p.family_size!==familySize||p.bonferroni_p!==Math.min(p.empirical_p_value*familySize,1))throw Error('comparison family differs');
  }
  if(data.paths.filter(p=>p.test_status==='not_applicable').some(p=>p.empirical_p_value!==null))throw Error('reference has random p');
  window.arenaAdapter=new window.ArenaDataAdapter(data);
  const participation=window.arenaAdapter.getGlobalKPIs();
- if(participation.totalPaths!==data.contestants.length*28||participation.fullSeasonPaths!==168||participation.referencePaths!==2)throw Error('participant and reference coverage were mixed');
+ if(participation.totalPaths!==data.contestants.length*28||participation.fullSeasonPaths!==fullSeasonCount||participation.referencePaths!==2)throw Error('participant and reference coverage were mixed');
  verifyZoo(data);
  window.MethodologyView.render('root');
  const methodology=node('root').innerHTML;
- if(!methodology.includes(`${participation.totalPaths} participant paths`)||!methodology.includes('840 comparisons'))throw Error('participation count or original test family is mislabeled');
+ if(!methodology.includes(`${participation.totalPaths} participant paths`)||!methodology.includes(`${familySize.toLocaleString('en-US')} comparisons`))throw Error('participation count or test family is mislabeled');
  const guideAnimals=[...methodology.matchAll(/href="#animals\/([^"]+)"/g)].map(m=>m[1]).sort();
  const animalIds=window.arenaAdapter.getAllAnimals().map(a=>a.id).sort();
  if(JSON.stringify(guideAnimals)!==JSON.stringify(animalIds))throw Error('Methodology lost an animal introduction or links to an unknown Zoo policy');
@@ -150,6 +156,18 @@ for(const [sid,data] of Object.entries(window.ARENA_SEASONS_DATA)){
  if(!tooltip.includes('Monkey Median')||tooltip.includes('null')||tooltip.includes('undefined'))throw Error('non-rebalance tooltip differs');
  window.PathDetailView.render('root',tested[0].path_id);
  window.PathDetailView.render('root',data.paths.find(p=>p.animal_id==='ghost_taotie').path_id);
+ for (const participant of data.contestants.filter(c=>c.integrity_class==='RETROSPECTIVE')) {
+  const own=tested.filter(p=>p.contestant_id===participant.contestant_id);
+  if(own.length!==28||own.some(p=>data.nav_timeline.curves[p.path_id][0]!==1))throw Error('retrospective full-season path coverage differs');
+  window.ContestantDetailView.render('root',participant.contestant_id);
+  const detail=node('root').innerHTML;
+  if(!detail.includes(`Full-season replay from ${dates[0]}`)||detail.includes('Historical Biography')||detail.includes('Training Cutoff'))throw Error('anonymous profile contains legacy model metadata');
+  if(['CONTESTANT_I','CONTESTANT_J','CONTESTANT_K'].includes(participant.contestant_id)){
+   const training='Fusion model trained in June 2026.';
+   const tooltip=window.ArenaGlossaryService.getDictionary().contestants[participant.contestant_id].tooltip;
+   if(participant.training_mode!=='fusion'||participant.training_month!=='2026-06'||!detail.includes(training)||!tooltip.includes(training))throw Error('published training description differs');
+  }
+ }
  const observers=data.paths.filter(p=>p.observation_start);
  if(observers.length){
   const retrained=data.contestants.find(c=>c.contestant_id==='CONTESTANT_G');
@@ -189,5 +207,10 @@ console.log(JSON.stringify(results));
     assert completed.returncode==0,completed.stderr
     results=json.loads(completed.stdout)
     assert len(results)==5
-    assert all(result['paths']==result['expectedPaths'] and result['tests']==168 and result['count']==100000 for result in results)
+    assert all(result['paths']==result['expectedPaths'] and result['count']==100000 for result in results)
+    assert len({result['tests'] for result in results})==1
     assert len({result['daily'] for result in results})==1
+    for result in results:
+        cfg = yaml.safe_load((REPO_ROOT/'seasons'/result['sid']/'season_config.yaml').read_text())
+        current = next(entry for entry in cfg['dispatches']['episodes'] if entry['date'] == cfg['calendar']['end_date'])
+        assert 'fusion models trained in June 2026.' in current['content_html']

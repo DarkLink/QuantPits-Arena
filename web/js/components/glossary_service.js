@@ -56,7 +56,7 @@ window.ArenaGlossaryService = {
       category: "Metrics",
       tagline: "Statistical Significance",
       tooltip: "Upper-tail probability under the specified random-ranking control. Raw p < 0.05 is nominal evidence; the declared family correction is assessed separately.",
-      details: "Upper-tail p = (k+1)/(N+1), where k counts random returns >= the actual return. Matching uses TopK/DropN only. Raw p < 0.05 is nominal; the declared cumulative family has 840 comparisons."
+      details: "Upper-tail p = (k+1)/(N+1), where k counts random returns at least as large as the actual return. Random paths are matched by TopK/DropN. See Methodology for the current comparison family."
     },
     "monkey_percentile": {
       id: "monkey_percentile",
@@ -114,13 +114,14 @@ window.ArenaGlossaryService = {
       const name = c.display_name || cid;
       const anchor = c.observation_start || seasonMeta.anchor_date || adapter.getNavDates()[0];
       const scope = c.observation_start ? 'observation' : 'full-season';
+      const training = c.integrity_class === 'RETROSPECTIVE' && c.bio ? ` ${c.bio}` : '';
       dict.contestants[cid] = {
         id: cid,
         term: cid,
         name,
         category: 'Contestants',
         tagline: c.observation_start ? 'Observation Participant' : 'Full-season Participant',
-        tooltip: `${name} is an anonymous ${scope} participant evaluated in ${seasonMeta.short_title || 'Arena'}.`,
+        tooltip: `${name} is an anonymous ${scope} participant evaluated in ${seasonMeta.short_title || 'Arena'}.${training}`,
         details: `Observation anchor: ${anchor}. Evaluated in ${seasonMeta.title || 'Arena'} across 28 execution containers. Comparisons use a common observation window.`
       };
     });

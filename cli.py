@@ -448,12 +448,20 @@ def cmd_infer_update(args):
     generation = getattr(args, 'generation', None)
     if generation:
         from arena.contestants.lifecycle import generation_root, candidate_registry, candidate_cache, verify_entry_source
+        from arena.contestants.backfill import backfill_inference_lock, verify_backfill_source
         root = generation_root(generation)
         verify_entry_source(root)
+        backfill = verify_backfill_source(root)
         from arena.state import operation_lock
-        with operation_lock(root / 'inference.lock'):
+        cache = candidate_cache(root, args.universe)
+        if backfill and args.end_date != backfill['spec']['end_date']:
+            raise ValueError('Historical admission inference must use the published cutoff')
+        lock = backfill_inference_lock(root, args.universe) if backfill else operation_lock(root / 'inference.lock')
+        with lock:
             extend_predictions(market=args.universe, end_date=args.end_date,
-                output_file=candidate_cache(root, args.universe), registry=candidate_registry(root))
+                output_file=cache, registry=candidate_registry(root))
+            if backfill:
+                verify_backfill_source(root)
     else:
         extend_predictions(market=args.universe, end_date=args.end_date)
 
@@ -731,6 +739,9 @@ def main():
     entry_mode = p_entry.add_mutually_exclusive_group()
     entry_mode.add_argument('--dry-run', action='store_true')
     entry_mode.add_argument('--prepare', action='store_true')
+    p_backfill = subparsers.add_parser('contestant-backfill', help='接入从赛季锚点参赛的参与者')
+    p_backfill.add_argument('--spec', required=True)
+    p_backfill.add_argument('--publish', action='store_true', help='回放并原子发布已核验的候选代次')
     p_verify = subparsers.add_parser('infer-verify', help='核验决策截面不受后续日期影响')
     p_verify.add_argument('--generation', required=True)
     p_verify.add_argument('--universe', required=True)
@@ -800,9 +811,21 @@ def main():
     elif args.subcommand == 'contestant-fork':
         from arena.contestants.lifecycle import prepare_entry
         prepare_entry(args.spec, prepare=args.prepare)
+    elif args.subcommand == 'contestant-backfill':
+        from arena.contestants.backfill import prepare_backfill, publish_backfill
+        if args.publish:
+            publish_backfill(args.spec)
+        else:
+            prepare_backfill(args.spec)
     elif args.subcommand == 'infer-verify':
-        from arena.inference.registered import verify_asof
-        verify_asof(args.generation,args.universe,args.date)
+        from arena.contestants.lifecycle import generation_root
+        root = generation_root(args.generation)
+        if (root / 'private/backfill.json').exists():
+            from arena.contestants.backfill import verify_backfill_asof
+            verify_backfill_asof(root, args.universe, args.date)
+        else:
+            from arena.inference.registered import verify_asof
+            verify_asof(args.generation,args.universe,args.date)
     elif args.subcommand == "run":
         cmd_run(args)
     elif args.subcommand == "step":
