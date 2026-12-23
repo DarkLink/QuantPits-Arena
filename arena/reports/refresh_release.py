@@ -265,7 +265,11 @@ def dispatch(data,start,end,title,language='en',append_october=False,contexts=No
     tao_ret=(tao.iloc[-1]/tao.iloc[0]-1)*100;ghost_ret=(ghost.iloc[-1]/ghost.iloc[0]-1)*100
     positive=int((metrics.period_pct>0).sum());raw=int((metrics.raw_p<.05).sum());bonf=int((metrics.bonferroni_p<.05).sum())
     cycles=[c for c in data['runner'].cycles if start<c.settle_date<=end]
-    rebalances=sum(c.has_rebalance and c.trade_date>start for c in cycles)
+    rebalance_dates=[c.trade_date for c in cycles if c.has_rebalance and c.trade_date>start]
+    rebalances=len(rebalance_dates)
+    dates_label=', '.join(rebalance_dates)
+    rebalance_label='rebalance' if rebalances==1 else 'rebalances'
+    execution_label=f' ({dates_label} at the open)' if rebalance_dates else ''
     count=int(lookup.iloc[0].monkey_count)
     market=data.get('market_curve')
     market_ret=(market.loc[end]/market.loc[start]-1)*100 if market is not None else None
@@ -280,7 +284,8 @@ def dispatch(data,start,end,title,language='en',append_october=False,contexts=No
     for f in ('raw_p','bonferroni_p'): period[f]=period[f].map(ptext);cumulative[f]=cumulative[f].map(ptext)
     zh=language=='zh'
     facts=[
-        f'{start} → {end}: {len(sub)-1} return sessions, {len(sub)} NAV observations including the reporting anchor; {rebalances} scheduled rebalance'+('s.' if rebalances!=1 else '.'),
+        f'From {start} to {end}, {len(sub)-1} return sessions and {len(sub)} NAV observations including the reporting anchor. '
+        f'{rebalances} scheduled {rebalance_label}{execution_label}.',
         f'Period leader {best.path}: {best.period_pct:+.4f}%; end NAV {best.nav:.6f}.',
         f'Cumulative leader {leader.path}: {leader.cumulative_pct:+.4f}%; end NAV {leader.nav:.6f}.',
         f'{positive}/{tested_paths} full-season paths gained during this segment. The median was {metrics.period_pct.median():+.4f}%.',
@@ -290,7 +295,9 @@ def dispatch(data,start,end,title,language='en',append_october=False,contexts=No
     ]
     if market_ret is not None: facts.insert(4,f'Market index segment return {market_ret:+.4f}%; end normalized NAV {market.loc[end]:.6f}.')
     if zh:
-        facts=[f'{start} 至 {end}：{len(sub)-1} 个收益交易日，含报告锚点共 {len(sub)} 个净值观察；{rebalances} 次计划调仓。',
+        execution_label=f'（{dates_label} 开盘）' if rebalance_dates else ''
+        facts=[f'从 {start} 至 {end} 有 {len(sub)-1} 个收益交易日，含报告锚点共 {len(sub)} 个净值观察。'
+            f'计划调仓 {rebalances} 次{execution_label}。',
             f'区间第一 {best.path}：{best.period_pct:+.4f}%，期末 NAV {best.nav:.6f}。',
             f'累计第一 {leader.path}：{leader.cumulative_pct:+.4f}%，期末 NAV {leader.nav:.6f}。',
             f'{tested_paths} 条全季动物路径中 {positive} 条区间盈利，区间收益中位数为 {metrics.period_pct.median():+.4f}%。',
@@ -469,7 +476,9 @@ def build_dispatches(root,datasets):
         cfg=effective_config(sid)
         path=staged/'seasons'/sid/'season_config.yaml';path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(yaml.safe_dump(cfg.raw_dict,sort_keys=False,allow_unicode=True))
-    write_dispatch_index(staged/'chronicles/en',latest_end)
+    english_dir=staged/'chronicles/en'
+    write_dispatch_index(english_dir,latest_end)
+    shutil.copy2(english_dir/'README.md',staged/'web/chronicles/en/README.md')
     write_dispatch_index(staged/'chronicles/zh',latest_end,language='zh')
     return summaries
 
@@ -484,7 +493,7 @@ def publish(root,sids,end_date,count):
     if staged_seasons.exists():
         for directory in staged_seasons.iterdir():
             if directory.is_dir() and directory.name not in registered:shutil.rmtree(directory)
-    family_corrections(root,sids)
+    family_size=family_corrections(root,sids)['family_size']
     common_sources=['arena/data/market.py','arena/portfolio/engine.py','arena/portfolio/policy.py',
         'arena/portfolio/types.py','arena/portfolio/costs.py','arena/runner/weekly_cycle.py',
         'arena/calendar.py','arena/controls/compact.py','arena/controls/compact_kernel.cpp','arena/controls/continuation.py',
@@ -494,7 +503,8 @@ def publish(root,sids,end_date,count):
     source_hashes={name:digest(REPO_ROOT/name) for name in common_sources}
     for sid in sids:
         path=root/'staging/runs'/f'{sid}_run/public/evaluation_manifest.json'
-        value=json.loads(path.read_text());value['execution_source_hashes']=source_hashes
+        value=json.loads(path.read_text())
+        value.update(execution_source_hashes=source_hashes,family_size=family_size)
         save_json(path,value)
     datasets=build_monitoring(root,sids,count)
     # Obtain independently exported market index curves before composing reports.

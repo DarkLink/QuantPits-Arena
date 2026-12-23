@@ -282,7 +282,8 @@ def refresh(args):
                     exporter.export_monkey_reports(distributions,results,runner.registry)
                     manifest=json.loads((exporter.public_dir/'evaluation_manifest.json').read_text())
                     manifest.update(monkeys_per_random_spec=count,random_paths=count*10,
-                        deterministic_references=1,p_resolution=1/(count+1),family_size=840,
+                        deterministic_references=1,p_resolution=1/(count+1),
+                        family_size=len(comparison_paths(runner.registry))*len(sids),
                         monkey_nav_frequency='daily')
                     save_json(exporter.public_dir/'evaluation_manifest.json',manifest)
                 del distributions
@@ -372,7 +373,7 @@ def advance(args):
     sids=targets()
     selected=getattr(args,'seasons',None)
     if selected not in (None,['all']) and set(selected)!=set(sids):
-        raise ValueError('A complete 840-item release requires the five active pools; use step for an isolated local run')
+        raise ValueError('A complete release requires the five active pools; use step for an isolated local run')
     if not getattr(args,'monkeys',True):
         raise ValueError('A published rollforward requires current controls; use step --no-monkeys for local diagnostics')
     if getattr(args,'mock',False):

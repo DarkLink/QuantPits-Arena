@@ -68,6 +68,9 @@ def test_generating_later_pools_preserves_current_chinese_dispatches(tmp_path, m
     monkeypatch.setattr(refresh_release, 'dispatch', dispatch)
     refresh_release.build_dispatches(tmp_path, datasets)
 
+    source = tmp_path/'staging/chronicles/en/README.md'
+    mirror = tmp_path/'staging/web/chronicles/en/README.md'
+    assert mirror.read_bytes() == source.read_bytes()
     for pool in datasets:
         published = tmp_path/'staging/chronicles/zh'
         assert 'Current zh review.' in (published/f'{pool}_20261204.md').read_text()

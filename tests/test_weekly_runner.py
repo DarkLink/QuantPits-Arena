@@ -11,7 +11,6 @@ import pytest
 
 from arena.runner import WeeklyCycleRunner
 from arena.reports import DualTierExporter
-from arena.contestants import ContestantRegistry
 
 
 def test_weekly_cycle_runner_mock_execution(tmp_path):
@@ -47,9 +46,11 @@ def test_weekly_cycle_runner_mock_execution(tmp_path):
 
 def test_dual_tier_exporter(tmp_path):
     """验证双层脱敏导出器输出合规性"""
-    runner = WeeklyCycleRunner(mock_mode=True)
-    registry = ContestantRegistry()
-    results = runner.run(max_cycles=1)
+    runner = WeeklyCycleRunner(anchor_date="2026-07-03", end_date="2026-07-10", mock_mode=True)
+    registry = runner.registry
+    contestants = [participant for participant in registry.list_contestants()
+                   if participant.observation_start is None]
+    results = runner.run(contestants=contestants)
 
     exporter = DualTierExporter(run_id="test_run_001", base_dir=tmp_path)
     artifacts = exporter.export(results, registry)
