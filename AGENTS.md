@@ -125,6 +125,10 @@ PYTHONPATH=. pytest tests/test_rollforward_automation.py tests/test_holiday_reba
 python scripts/audit_privacy.py
 ```
 
+#### 周度评估归档维护
+
+完成周度验收后，使用 `python3 scripts/prune_evaluation_archives.py` 预检旧评估归档，并以 `--apply` 执行已完成代次的精简。默认保留当前完整运行及一套上一发布完整快照，历史代次保留净值、统计、战报、冻结输入、入场源检查点、有效引用和完成回执。使用原生维护命令的操作锁和保留快照校验，详细规则见 [周度 SOP](docs/SEASON_ROLLFORWARD_SOP.md)。
+
 ### 5. 三大违规禁令 (Anti-Patterns)
 - 🔴 **禁令 1：严禁编写临时 ad-hoc 外挂脚本**：绝不可在 `scratch/` 或根目录下编写任何拼装更新脚本；
 - 🔴 **禁令 2：严禁增量维护时全量重跑 `pipeline`**：增量维护必须基于快照 `latest_state.pkl` 进行，重跑全量会破坏历史不可变原则；

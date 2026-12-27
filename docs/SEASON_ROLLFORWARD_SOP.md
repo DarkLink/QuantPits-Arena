@@ -55,6 +55,21 @@ systemd-run --user --scope --collect --expand-environment=no \
 
 `--expand-environment=no` 防止 systemd 提前展开内层循环变量；`--collect` 在任务结束后回收运行单元。按池输出简短完成信息，原始推理日志保存在评估代次的私有目录。每周验收后保留当前完整运行和一套上一发布完整快照；更早或重复的完整运行树仅在完成回执、发布事务与引用关系核对后精简为轻量证据。参与者分叉的源状态、冻结资产和被引用缓存继续保留，不恢复多份大体积历史副本。
 
+## 评估归档精简
+
+周度发布验收通过后，使用仓库维护命令检查并精简已经完成的评估归档：
+
+```bash
+# 默认预检，按实际硬链接关系估算可释放的空间。
+python3 scripts/prune_evaluation_archives.py
+# 执行本地归档精简。
+python3 scripts/prune_evaluation_archives.py --apply
+```
+
+命令自动识别网站当前发布代次，核对当前 `runs/`、冻结输入和完成回执，保留一套上一发布的完整快照。精简范围限于已完成代次中的旧 `legacy/runs`、`staging/runs`、`swapped_runs` 及已知诊断副本。移除其中冗余的随机批次、私有逐路径 CSV 和常规滚动检查点，保留历史净值、公共统计、战报、对照清单、冻结输入、入场源检查点、配置引用的运行树和发布回执。
+
+命令与 `rollforward` 共用操作锁。有待恢复的发布事务，或者当前与上一发布的完整快照校验失败时，停止精简。执行前验证保留批次的内容哈希，并在忽略区写入 `archive_maintenance_*.json` 记录预计及实际释放空间。已精简的旧代次保留历史研究记录，其随机批次无需恢复；重复执行只处理剩余候选文件。
+
 ## 文稿与发布终验
 
 全量历史修复必须得到明确授权，并使用原生 `refresh` 命令。它冻结旧信号与旧运行、分别生成修复回放和固定20000工程pilot，然后执行固定100000正式预算及整体发布；不能用当前预测缓存静默替换旧信号。详见 [EVALUATION_V2.md](EVALUATION_V2.md)。
@@ -70,7 +85,7 @@ systemd-run --user --scope --collect --expand-environment=no \
 完成前运行：
 
 ```bash
-PYTHONPATH=. pytest tests/test_rollforward_automation.py tests/test_holiday_rebalance.py tests/test_incremental_inference.py tests/test_execution_repair.py tests/test_statistics_precision.py tests/test_web_deploy_assets.py tests/test_web_release.py
+PYTHONPATH=. pytest tests/test_rollforward_automation.py tests/test_holiday_rebalance.py tests/test_incremental_inference.py tests/test_execution_repair.py tests/test_statistics_precision.py tests/test_web_deploy_assets.py tests/test_web_release.py tests/test_archive_pruning.py
 python3 scripts/audit_privacy.py
 ```
 

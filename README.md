@@ -8,31 +8,31 @@
 
 ## Current Repository Snapshot
 
-**2026-07-03 through 2026-12-18** across five testbeds. Each pool has **115 NAV observations / 114 return sessions** for the nine full-season contestants, **51 / 50** for G from October 9, and **36 / 35** for H from October 30. The **308 participant paths** per pool include 252 full-season paths and 56 observation paths. I, J and K are fusion models trained in June 2026. They joined through retrospective replay from the July 3 anchor at NAV **1.0000**.
+**2026-07-03 through 2026-12-25** across five testbeds. Each pool has **120 NAV observations / 119 return sessions** for the nine full-season contestants, **56 / 55** for G from October 9, and **41 / 40** for H from October 30. The **308 participant paths** per pool include 252 full-season paths and 56 observation paths. I, J and K are fusion models trained in June 2026. They joined through retrospective replay from the July 3 anchor at NAV **1.0000**.
 
-The five pools contain **5,000,000 random paths plus five deterministic references**. At the December 18 close, **626/1,260** raw cumulative p values and **226/1,260** Bonferroni-adjusted p values are below 0.05. The current tests use returns from July 3 and provide descriptive comparisons under the matched controls. See the [execution and statistical contract](docs/EVALUATION_V2.md).
+The five pools contain **5,000,000 random paths plus five deterministic references**. At the December 25 close, **583/1,260** raw cumulative p values and **213/1,260** Bonferroni-adjusted p values are below 0.05. The current tests use returns from July 3 and provide descriptive comparisons under the matched controls. See the [execution and statistical contract](docs/EVALUATION_V2.md).
 
 | Testbed | Full-season leader | NAV | Cumulative return | Latest dispatch |
 | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2536 | +25.36% | [December 18 review](chronicles/en/episode_24_weekly_review.md) |
-| CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.3042 | +30.42% | [December 18 review](chronicles/en/season_csi300_20261218.md) |
-| CSI 500 | CONTESTANT_B_eagle-5-1 | 1.3198 | +31.98% | [December 18 review](chronicles/en/season_csi500_20261218.md) |
-| CSI 800 | CONTESTANT_B_rabbit-2 | 1.2186 | +21.86% | [December 18 review](chronicles/en/season_csi800_20261218.md) |
-| CSI 1000 | CONTESTANT_B_eagle-5-1 | 1.1199 | +11.99% | [December 18 review](chronicles/en/season_csi1000_20261218.md) |
+| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2388 | +23.88% | [December 25 review](chronicles/en/episode_25_weekly_review.md) |
+| CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.3162 | +31.62% | [December 25 review](chronicles/en/season_csi300_20261225.md) |
+| CSI 500 | CONTESTANT_B_eagle-5-1 | 1.3403 | +34.03% | [December 25 review](chronicles/en/season_csi500_20261225.md) |
+| CSI 800 | CONTESTANT_B_rabbit-2 | 1.2292 | +22.92% | [December 25 review](chronicles/en/season_csi800_20261225.md) |
+| CSI 1000 | CONTESTANT_F_eagle-5-1 | 1.1462 | +14.62% | [December 25 review](chronicles/en/season_csi1000_20261225.md) |
 
-### Latest week · December 14–18
+### Latest week · December 21–25
 
-Weekly returns use the December 11 close as the anchor and the December 18 close as the cutoff. The December 11 decision was executed at the December 14 open. Five trading sessions contribute to the week.
+Weekly returns use the December 18 close as the anchor and the December 25 close as the cutoff. The December 18 decision was executed at the December 21 open. Five trading sessions contribute to the week.
 
 | Testbed | Market index | Taotie | Full-season paths positive / 252 | Weekly leader | Weekly return |
 | --- | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | +0.02% | -0.09% | 112 | CONTESTANT_A_eagle-5-1 | +2.07% |
-| CSI 300 full universe (300 stocks) | +0.02% | -0.10% | 107 | CONTESTANT_A_eagle-5-1 | +2.29% |
-| CSI 500 | -0.14% | -0.23% | 134 | CONTESTANT_I_meerkat-90 | +2.24% |
-| CSI 800 | -0.02% | -0.13% | 119 | CONTESTANT_C_meerkat-80 | +2.83% |
-| CSI 1000 | -0.09% | -0.11% | 115 | CONTESTANT_E_meerkat-50 | +3.45% |
+| csirun300 subset (246 stocks) | -2.20% | -0.02% | 103 | CONTESTANT_D_eagle-5-1 | +2.68% |
+| CSI 300 full universe (300 stocks) | -2.20% | +0.03% | 79 | CONTESTANT_J_meerkat-40 | +1.81% |
+| CSI 500 | -2.47% | -0.35% | 41 | CONTESTANT_D_eagle-5-1 | +3.02% |
+| CSI 800 | -2.27% | -0.16% | 66 | CONTESTANT_D_meerkat-10 | +1.54% |
+| CSI 1000 | -3.26% | -0.40% | 15 | CONTESTANT_F_eagle-5-1 | +5.05% |
 
-Across the five pools, **587/1,260** full-season paths gained on the week. Daily gainers numbered **1,096/1,260** on December 14 and **283/1,260** on December 18. CSI 1000 had just **3/252** daily gainers on Friday.
+Across the five pools, **304/1,260** full-season paths gained this week, down from 587 last week. D won three weekly titles. F took both titles in CSI 1000, ending B’s sweep of the cumulative standings.
 
 ### Observation participants: G and H
 
@@ -42,11 +42,11 @@ Robot returns differ by the following percentage points on matching dates.
 
 | Testbed | G−A this week | G−A since October 9 | H−G this week | H−G since October 30 | H−A since October 30 |
 | --- | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | -0.19 | +5.22 | -0.17 | -1.94 | +0.83 |
-| CSI 300 full universe (300 stocks) | -0.53 | +4.03 | +0.46 | -2.19 | +1.88 |
-| CSI 500 | +1.69 | -7.55 | -0.21 | +2.81 | -4.63 |
-| CSI 800 | +1.30 | -6.65 | -0.39 | +2.44 | -3.76 |
-| CSI 1000 | +1.76 | +0.68 | -0.86 | +1.12 | +2.50 |
+| csirun300 subset (246 stocks) | +1.70 | +6.86 | -0.48 | -2.42 | +2.05 |
+| CSI 300 full universe (300 stocks) | +0.70 | +4.65 | -0.94 | -3.14 | +1.59 |
+| CSI 500 | -0.58 | -7.69 | +0.39 | +3.06 | -4.59 |
+| CSI 800 | -2.13 | -8.29 | +1.88 | +4.36 | -3.84 |
+| CSI 1000 | -2.21 | -1.28 | -0.36 | +0.67 | -0.24 |
 
 The flagship's [Episode 13](chronicles/en/episode_13_the_three_day_trial.md) covers September 28–30, and [Episode 14](chronicles/en/episode_14_the_two_day_return.md) covers October 8–9. **September 28 had a rebalance; October 8–9 only valued the same holdings, with zero new trades.** Separate dispatches and settlements do not imply separate rebalances.
 
@@ -128,6 +128,8 @@ python cli.py rollforward --end-date "$TARGET_DATE"
 Run one inference pool at a time, followed by one roll-forward; avoid overlapping inference, evaluation and browser checks. Full five-pool monkey evaluation can take longer than the earlier two-to-three-minute estimate. Use an explicit timeout, bound CPU and memory for the host, monitor actual progress and inspect checkpoints before resuming an interrupted command. The [SOP](docs/SEASON_ROLLFORWARD_SOP.md) describes the resource and recovery checks. The legacy `scripts/infer_all_contestants.py` has a fixed historical cutoff; `infer-update` is the current incremental entry point.
 
 See the [Roll-Forward SOP](docs/SEASON_ROLLFORWARD_SOP.md), [Holiday Execution Review](docs/HOLIDAY_REBALANCE_REVIEW.md) and [Agent Instructions](AGENTS.md) for operational details.
+
+After weekly release verification, run `python3 scripts/prune_evaluation_archives.py` to estimate reclaimable local archive storage. Add `--apply` to prune completed redundant run copies while preserving the current run, one full preceding snapshot, frozen inputs, referenced assets and historical reports. The retention rules and maintenance receipt are documented in the [Roll-Forward SOP](docs/SEASON_ROLLFORWARD_SOP.md#评估归档精简).
 
 ## Local Execution and Repository Layout
 
