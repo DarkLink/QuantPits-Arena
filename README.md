@@ -8,31 +8,31 @@
 
 ## Current Repository Snapshot
 
-**2026-07-03 through 2026-12-25** across five testbeds. Each pool has **120 NAV observations / 119 return sessions** for the nine full-season contestants, **56 / 55** for G from October 9, and **41 / 40** for H from October 30. The **308 participant paths** per pool include 252 full-season paths and 56 observation paths. I, J and K are fusion models trained in June 2026. They joined through retrospective replay from the July 3 anchor at NAV **1.0000**.
+**2026-07-03 through 2026-12-31** across five testbeds. Each pool has **124 NAV observations / 123 return sessions** for the nine full-season contestants, **60 / 59** for G from October 9, and **45 / 44** for H from October 30. The **308 participant paths** per pool include 252 full-season paths and 56 observation paths. I, J and K are fusion models trained in June 2026. They joined through retrospective replay from the July 3 anchor at NAV **1.0000**.
 
-The five pools contain **5,000,000 random paths plus five deterministic references**. At the December 25 close, **583/1,260** raw cumulative p values and **213/1,260** Bonferroni-adjusted p values are below 0.05. The current tests use returns from July 3 and provide descriptive comparisons under the matched controls. See the [execution and statistical contract](docs/EVALUATION_V2.md).
+The five pools contain **5,000,000 random paths plus five deterministic references**. At the December 31 close, **583/1,260** raw cumulative p values and **204/1,260** Bonferroni-adjusted p values are below 0.05. The current tests use returns from July 3 and provide descriptive comparisons under the matched controls. See the [execution and statistical contract](docs/EVALUATION_V2.md).
 
 | Testbed | Full-season leader | NAV | Cumulative return | Latest dispatch |
 | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2388 | +23.88% | [December 25 review](chronicles/en/episode_25_weekly_review.md) |
-| CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.3162 | +31.62% | [December 25 review](chronicles/en/season_csi300_20261225.md) |
-| CSI 500 | CONTESTANT_B_eagle-5-1 | 1.3403 | +34.03% | [December 25 review](chronicles/en/season_csi500_20261225.md) |
-| CSI 800 | CONTESTANT_B_rabbit-2 | 1.2292 | +22.92% | [December 25 review](chronicles/en/season_csi800_20261225.md) |
-| CSI 1000 | CONTESTANT_F_eagle-5-1 | 1.1462 | +14.62% | [December 25 review](chronicles/en/season_csi1000_20261225.md) |
+| csirun300 subset (246 stocks) | CONTESTANT_B_eagle-5-1 | 1.2706 | +27.06% | [December 31 review](chronicles/en/episode_26_weekly_review.md) |
+| CSI 300 full universe (300 stocks) | CONTESTANT_B_rabbit-1 | 1.3324 | +33.24% | [December 31 review](chronicles/en/season_csi300_20261231.md) |
+| CSI 500 | CONTESTANT_B_eagle-5-1 | 1.3461 | +34.61% | [December 31 review](chronicles/en/season_csi500_20261231.md) |
+| CSI 800 | CONTESTANT_B_rabbit-2 | 1.2447 | +24.47% | [December 31 review](chronicles/en/season_csi800_20261231.md) |
+| CSI 1000 | CONTESTANT_F_eagle-5-1 | 1.1817 | +18.17% | [December 31 review](chronicles/en/season_csi1000_20261231.md) |
 
-### Latest week · December 21–25
+### Latest week · December 28–31
 
-Weekly returns use the December 18 close as the anchor and the December 25 close as the cutoff. The December 18 decision was executed at the December 21 open. Five trading sessions contribute to the week.
+The December 25 close set the orders for the December 28 open. The week ended on Thursday, December 31, after four sessions. With Friday, January 1 closed, the December 31 close is the decision point for the next scheduled open on Monday, January 4, 2027.
 
 | Testbed | Market index | Taotie | Full-season paths positive / 252 | Weekly leader | Weekly return |
 | --- | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | -2.20% | -0.02% | 103 | CONTESTANT_D_eagle-5-1 | +2.68% |
-| CSI 300 full universe (300 stocks) | -2.20% | +0.03% | 79 | CONTESTANT_J_meerkat-40 | +1.81% |
-| CSI 500 | -2.47% | -0.35% | 41 | CONTESTANT_D_eagle-5-1 | +3.02% |
-| CSI 800 | -2.27% | -0.16% | 66 | CONTESTANT_D_meerkat-10 | +1.54% |
-| CSI 1000 | -3.26% | -0.40% | 15 | CONTESTANT_F_eagle-5-1 | +5.05% |
+| csirun300 subset (246 stocks) | +2.13% | +1.19% | 252 | CONTESTANT_A_eagle-5-1 | +5.49% |
+| CSI 300 full universe (300 stocks) | +2.13% | +0.63% | 252 | CONTESTANT_C_koala | +4.65% |
+| CSI 500 | +2.00% | +0.39% | 245 | CONTESTANT_E_turtle | +5.38% |
+| CSI 800 | +2.09% | +0.18% | 242 | CONTESTANT_E_meerkat-40 | +4.49% |
+| CSI 1000 | +1.30% | +0.14% | 211 | CONTESTANT_E_eagle-11-2 | +6.46% |
 
-Across the five pools, **304/1,260** full-season paths gained this week, down from 587 last week. D won three weekly titles. F took both titles in CSI 1000, ending B’s sweep of the cumulative standings.
+**1,202 of 1,260** full-season paths gained over the four sessions, up from 304 last week. Both 300 pools finished with 252 gainers each. E won the weekly titles in CSI 500, 800 and 1000. B kept four cumulative titles and F retained CSI 1000.
 
 ### Observation participants: G and H
 
@@ -42,11 +42,11 @@ Robot returns differ by the following percentage points on matching dates.
 
 | Testbed | G−A this week | G−A since October 9 | H−G this week | H−G since October 30 | H−A since October 30 |
 | --- | --- | --- | --- | --- | --- |
-| csirun300 subset (246 stocks) | +1.70 | +6.86 | -0.48 | -2.42 | +2.05 |
-| CSI 300 full universe (300 stocks) | +0.70 | +4.65 | -0.94 | -3.14 | +1.59 |
-| CSI 500 | -0.58 | -7.69 | +0.39 | +3.06 | -4.59 |
-| CSI 800 | -2.13 | -8.29 | +1.88 | +4.36 | -3.84 |
-| CSI 1000 | -2.21 | -1.28 | -0.36 | +0.67 | -0.24 |
+| csirun300 subset (246 stocks) | -1.53 | +5.53 | +0.02 | -2.44 | +0.61 |
+| CSI 300 full universe (300 stocks) | -1.85 | +2.96 | +0.27 | -2.91 | +0.04 |
+| CSI 500 | +0.17 | -7.66 | -0.89 | +2.21 | -5.40 |
+| CSI 800 | +0.45 | -8.05 | -0.69 | +3.73 | -4.17 |
+| CSI 1000 | -0.80 | -1.92 | +0.04 | +0.70 | -0.95 |
 
 The flagship's [Episode 13](chronicles/en/episode_13_the_three_day_trial.md) covers September 28–30, and [Episode 14](chronicles/en/episode_14_the_two_day_return.md) covers October 8–9. **September 28 had a rebalance; October 8–9 only valued the same holdings, with zero new trades.** Separate dispatches and settlements do not imply separate rebalances.
 

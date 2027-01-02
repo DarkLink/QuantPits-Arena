@@ -1,9 +1,10 @@
 # Arena dispatch index
 
-Current results end at **2026-12-25**. Joint correction covers the current full-season paths across all five pools. Observation participants have their own entry windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
+Current results end at **2026-12-31**. Joint correction covers the current full-season paths across all five pools. Observation participants have their own entry windows. Each pool has ten random TopK/DropN specifications with 100,000 paths each, plus one deterministic reference (p N/A). Weekly returns and cumulative tests use different windows. Historical replay does not establish a pre-market commitment.
 
 ## csirun300 weekly episodes
 
+- [Episode 26 — Weekly review through 2026-12-31](episode_26_weekly_review.md)
 - [Episode 25 — Weekly review through 2026-12-25](episode_25_weekly_review.md)
 - [Episode 24 — Eagles Return to the 300 Pools](episode_24_weekly_review.md)
 - [Episode 23 — Weekly review through 2026-12-11](episode_23_weekly_review.md)
@@ -24,6 +25,10 @@ Current results end at **2026-12-25**. Joint correction covers the current full-
 
 ## Other four pools: dated dispatches
 
+- [CSI300 — review through 2026-12-31](season_csi300_20261231.md)
+- [CSI500 — review through 2026-12-31](season_csi500_20261231.md)
+- [CSI800 — review through 2026-12-31](season_csi800_20261231.md)
+- [CSI1000 — review through 2026-12-31](season_csi1000_20261231.md)
 - [CSI300 — review through 2026-12-25](season_csi300_20261225.md)
 - [CSI500 — review through 2026-12-25](season_csi500_20261225.md)
 - [CSI800 — review through 2026-12-25](season_csi800_20261225.md)
